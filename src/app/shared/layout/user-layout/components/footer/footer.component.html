@@ -70,84 +70,87 @@
     </div>
   </section>
 
-  <!-- Desktop navigation and newsletter -->
+  <!-- Navigation and newsletter -->
   <section class="emy-footer__main">
     <div class="container">
       <div class="row g-4 g-xl-5">
-        <div class="col-md-6 col-lg-3">
-          <nav aria-labelledby="footer-explore-heading">
-            <h2 class="emy-footer__heading" id="footer-explore-heading">Explore eMyshop</h2>
-            <ul class="emy-footer__links">
-              <li><a routerLink="/">Home</a></li>
-              <li><a routerLink="/products">All Products</a></li>
-              <li><a routerLink="/new-arrivals" class="emy-footer__highlight-link">New Arrivals <span class="emy-footer__tag emy-footer__tag--pink">Fresh</span></a></li>
-              <li><a routerLink="/news">News Feed</a></li>
-              <li><a routerLink="/offers">Special Offers <span class="emy-footer__tag emy-footer__tag--amber">Deals</span></a></li>
-              <li><a routerLink="/trending">Trending Products</a></li>
-            </ul>
-          </nav>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-          <nav aria-labelledby="footer-account-heading">
-            <h2 class="emy-footer__heading" id="footer-account-heading">My Account</h2>
-            <ul class="emy-footer__links emy-footer__links--chevron">
-              <li><a routerLink="/account/profile">My Profile</a></li>
-              <li><a routerLink="/account/orders">My Orders <span class="emy-footer__tag emy-footer__tag--green">3 Active</span></a></li>
-              <li><a routerLink="/account/wishlist">My Wishlist <span class="emy-footer__tag emy-footer__tag--muted">12</span></a></li>
-              <li><a routerLink="/account/cart">Shopping Cart</a></li>
-              <li><a routerLink="/account/track-orders">Order Tracking</a></li>
-              <li><a routerLink="/account/addresses">Saved Addresses</a></li>
-            </ul>
-          </nav>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-          <nav aria-labelledby="footer-support-heading">
-            <h2 class="emy-footer__heading" id="footer-support-heading">Customer Support</h2>
-            <ul class="emy-footer__links emy-footer__links--chevron">
-              <li><a routerLink="/contact">Contact Us</a></li>
-              <li><a routerLink="/help">Help Center</a></li>
-              <li><a routerLink="/faqs">FAQs</a></li>
-              <li><a routerLink="/shipping">Shipping Information</a></li>
-              <li><a routerLink="/returns">Returns &amp; Refunds</a></li>
-              <li><a routerLink="/privacy">Privacy &amp; Security</a></li>
-            </ul>
-          </nav>
-        </div>
+        @for (section of navigationSections; track section.id) {
+          <div class="col-md-6 col-lg-3">
+            <nav [attr.aria-labelledby]="'footer-' + section.id + '-heading'">
+              <div class="emy-footer__section-heading">
+                <h2 class="emy-footer__heading" [id]="'footer-' + section.id + '-heading'">
+                  {{ section.title }}
+                </h2>
+                <button class="emy-footer__section-toggle" type="button"
+                        [attr.aria-expanded]="activeAccordion === section.id"
+                        [attr.aria-controls]="'footer-' + section.id + '-links'"
+                        [attr.aria-label]="'Toggle ' + section.title + ' navigation'"
+                        [class.is-open]="activeAccordion === section.id"
+                        (click)="toggleAccordion(section.id)">
+                  <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </div>
+              <ul class="emy-footer__links"
+                  [class.emy-footer__links--chevron]="section.chevron"
+                  [class.is-open]="activeAccordion === section.id"
+                  [id]="'footer-' + section.id + '-links'">
+                @for (link of section.links; track link.route) {
+                  <li>
+                    <a [routerLink]="link.route"
+                       [class.emy-footer__highlight-link]="link.highlight">
+                      {{ link.label }}
+                      @if (link.badge) {
+                        <span class="emy-footer__tag"
+                              [class.emy-footer__tag--pink]="link.badgeTone === 'pink'"
+                              [class.emy-footer__tag--amber]="link.badgeTone === 'amber'"
+                              [class.emy-footer__tag--green]="link.badgeTone === 'green'"
+                              [class.emy-footer__tag--muted]="link.badgeTone === 'muted'">
+                          {{ link.badge }}
+                        </span>
+                      }
+                    </a>
+                  </li>
+                }
+              </ul>
+            </nav>
+          </div>
+        }
 
         <div class="col-md-6 col-lg-3">
           <div class="emy-footer__newsletter">
-            <h2 class="emy-footer__heading">Stay Updated With eMyshop</h2>
+            <h2 class="emy-footer__heading">
+              <i class="fa-solid fa-envelope me-1" aria-hidden="true"></i>
+              Stay Updated With eMyshop
+            </h2>
             <p class="emy-footer__newsletter-copy">
               Get updates about new arrivals, exclusive deals, and neighborhood favorites.
             </p>
 
-            <form class="emy-footer__form" (submit)="onNewsletterSubmit($event, desktopEmail.value, 'desktop')">
-              <label class="visually-hidden" for="desktop-email">Email address</label>
+            <form class="emy-footer__form" (submit)="onNewsletterSubmit($event, newsletterEmail.value)">
+              <label class="visually-hidden" for="newsletter-email">Email address</label>
               <div class="input-group">
                 <span class="input-group-text emy-footer__input-icon" aria-hidden="true">
-                  <i class="fa-solid fa-envelope"></i>
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                 </span>
-                <input #desktopEmail id="desktop-email" class="form-control emy-footer__input"
-                       type="email" name="desktopEmail" placeholder="Enter your email"
+                <input #newsletterEmail id="newsletter-email" class="form-control emy-footer__input"
+                       type="email" name="newsletterEmail" placeholder="Enter your email address"
                        autocomplete="email" required email>
                 <button class="btn emy-footer__subscribe-btn" type="submit">
-                  Subscribe <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
+                  <span class="emy-footer__subscribe-desktop">Subscribe</span>
+                  <span class="emy-footer__subscribe-mobile">Subscribe to Updates</span>
+                  <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
                 </button>
               </div>
               <p class="emy-footer__privacy-note">
                 <i class="fa-solid fa-shield-halved me-1" aria-hidden="true"></i>
                 We respect your privacy. Unsubscribe anytime.
               </p>
-              @if (desktopFeedback) {
-
-              <p class="emy-footer__feedback"
-                 [class.emy-footer__feedback--success]="desktopFeedbackType === 'success'"
-                 [class.emy-footer__feedback--error]="desktopFeedbackType === 'error'"
-                 role="status" aria-live="polite">{{ desktopFeedback }}</p>
+              @if (newsletterFeedback) {
+                <p class="emy-footer__feedback"
+                   [class.emy-footer__feedback--success]="newsletterFeedbackType === 'success'"
+                   [class.emy-footer__feedback--error]="newsletterFeedbackType === 'error'"
+                   role="status" aria-live="polite">{{ newsletterFeedback }}</p>
               }
-
             </form>
 
             <div class="emy-footer__hotline">
@@ -160,107 +163,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Mobile accordion navigation -->
-      <div class="emy-footer__mobile-nav">
-        <div class="accordion emy-footer__accordion" id="footerAccordion">
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button class="accordion-button" type="button"
-                      [class.collapsed]="activeAccordion !== 'explore'"
-                      [attr.aria-expanded]="activeAccordion === 'explore'"
-                      (click)="toggleAccordion('explore')">
-                <span class="emy-footer__accordion-marker"></span>Explore eMyshop
-              </button>
-            </h2>
-            <div class="accordion-collapse collapse" [class.show]="activeAccordion === 'explore'">
-              <div class="accordion-body">
-                <ul class="emy-footer__mobile-links">
-                  <li><a routerLink="/">Home</a></li>
-                  <li><a routerLink="/products">All Products</a></li>
-                  <li><a routerLink="/new-arrivals">New Arrivals</a></li>
-                  <li><a routerLink="/news">News Feed</a></li>
-                  <li><a routerLink="/offers">Special Offers</a></li>
-                  <li><a routerLink="/trending">Trending Products</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button class="accordion-button" type="button"
-                      [class.collapsed]="activeAccordion !== 'account'"
-                      [attr.aria-expanded]="activeAccordion === 'account'"
-                      (click)="toggleAccordion('account')">
-                <span class="emy-footer__accordion-marker"></span>My Account
-              </button>
-            </h2>
-            <div class="accordion-collapse collapse" [class.show]="activeAccordion === 'account'">
-              <div class="accordion-body">
-                <ul class="emy-footer__mobile-links">
-                  <li><a routerLink="/account/profile">My Profile</a></li>
-                  <li><a routerLink="/account/orders">My Orders (3 Active)</a></li>
-                  <li><a routerLink="/account/wishlist">My Wishlist (12 items)</a></li>
-                  <li><a routerLink="/account/cart">Shopping Cart</a></li>
-                  <li><a routerLink="/account/track-orders">Order Tracking</a></li>
-                  <li><a routerLink="/account/addresses">Saved Addresses</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="accordion-item">
-            <h2 class="accordion-header">
-              <button class="accordion-button" type="button"
-                      [class.collapsed]="activeAccordion !== 'support'"
-                      [attr.aria-expanded]="activeAccordion === 'support'"
-                      (click)="toggleAccordion('support')">
-                <span class="emy-footer__accordion-marker"></span>Customer Support
-              </button>
-            </h2>
-            <div class="accordion-collapse collapse" [class.show]="activeAccordion === 'support'">
-              <div class="accordion-body">
-                <ul class="emy-footer__mobile-links">
-                  <li><a routerLink="/contact">Contact Us</a></li>
-                  <li><a routerLink="/help">Help Center</a></li>
-                  <li><a routerLink="/faqs">FAQs</a></li>
-                  <li><a routerLink="/shipping">Shipping Information</a></li>
-                  <li><a routerLink="/returns">Returns &amp; Refunds</a></li>
-                  <li><a routerLink="/privacy">Privacy &amp; Security</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mobile newsletter -->
-        <div class="emy-footer__mobile-newsletter">
-          <h2 class="emy-footer__heading">
-            <i class="fa-solid fa-envelope me-1" aria-hidden="true"></i>
-            Stay Updated With eMyshop
-          </h2>
-          <p>Get updates about new arrivals, exclusive deals, and neighborhood favorites.</p>
-          <form (submit)="onNewsletterSubmit($event, mobileEmail.value, 'mobile')">
-            <label class="visually-hidden" for="mobile-email">Email address</label>
-            <input #mobileEmail id="mobile-email" class="form-control emy-footer__input"
-                   type="email" name="mobileEmail" placeholder="Enter your email address"
-                   autocomplete="email" required email>
-            <button class="btn emy-footer__subscribe-btn w-100 mt-2" type="submit">
-              Subscribe to Updates
-              <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
-            </button>
-            <p class="emy-footer__privacy-note text-center">We respect your privacy. Unsubscribe anytime.</p>
-            @if(mobileFeedback){
-    <p *class="emy-footer__feedback"
-               [class.emy-footer__feedback--success]="mobileFeedbackType === 'success'"
-               [class.emy-footer__feedback--error]="mobileFeedbackType === 'error'"
-               role="status" aria-live="polite">{{ mobileFeedback }}</p>
-            }
-
-          </form>
         </div>
       </div>
     </div>

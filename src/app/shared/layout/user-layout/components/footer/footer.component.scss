@@ -207,8 +207,12 @@ $emy-border: rgba(255, 255, 255, 0.12);
     }
   }
 
-  &__links,
-  &__mobile-links {
+  &__section-toggle,
+  &__subscribe-mobile {
+    display: none;
+  }
+
+  &__links {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -390,10 +394,6 @@ $emy-border: rgba(255, 255, 255, 0.12);
     border-radius: 0.6rem;
   }
 
-  &__mobile-nav {
-    display: none;
-  }
-
   &__trust {
     padding: 1.6rem 0;
     background: rgba($emy-navy, 0.42);
@@ -500,66 +500,68 @@ $emy-border: rgba(255, 255, 255, 0.12);
       padding: 2rem 0;
     }
 
-    &__main > .container > .row {
+    &__section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+      padding: 0.9rem 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid $emy-border;
+      border-radius: 0.75rem;
+    }
+
+    &__heading {
+      margin: 0;
+      padding: 0;
+      font-size: 0.92rem;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    &__section-toggle {
+      display: inline-grid;
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 2rem;
+      place-items: center;
+      color: #fff;
+      background: transparent;
+      border: 0;
+      border-radius: 0.4rem;
+
+      &:focus-visible {
+        outline: 2px solid $emy-pink;
+        outline-offset: 2px;
+      }
+
+      i {
+        transition: transform 0.2s ease;
+      }
+
+      &.is-open i {
+        transform: rotate(180deg);
+      }
+    }
+
+    &__links {
       display: none;
-    }
-
-    &__mobile-nav {
-      display: block;
-    }
-
-    &__accordion {
-      --bs-accordion-bg: rgba(255, 255, 255, 0.03);
-      --bs-accordion-color: #cbd5e1;
-      --bs-accordion-border-color: rgba(255, 255, 255, 0.1);
-      --bs-accordion-btn-color: #fff;
-      --bs-accordion-btn-bg: rgba(255, 255, 255, 0.03);
-      --bs-accordion-active-color: #fff;
-      --bs-accordion-active-bg: rgba(255, 255, 255, 0.05);
-      --bs-accordion-btn-focus-box-shadow: 0 0 0 0.15rem rgba(216, 27, 96, 0.2);
-
-      .accordion-item {
-        margin-bottom: 0.7rem;
-        overflow: hidden;
-        border: 1px solid $emy-border;
-        border-radius: 0.75rem;
-      }
-
-      .accordion-button {
-        gap: 0.65rem;
-        padding: 1rem;
-        font-size: 0.92rem;
-        font-weight: 700;
-        box-shadow: none;
-
-        &::after {
-          filter: brightness(0) invert(1);
-        }
-      }
-
-      .accordion-body {
-        padding: 0.25rem 1rem 1rem;
-      }
-    }
-
-    &__accordion-marker {
-      width: 5px;
-      height: 18px;
-      flex: 0 0 5px;
-      background: $emy-pink;
-      border-radius: 5px;
-    }
-
-    &__mobile-links {
-      padding-left: 0.9rem;
+      margin: 0 0 0.75rem;
+      padding: 0.25rem 1rem 0.75rem;
       border-left: 1px solid $emy-border;
+
+      &.is-open {
+        display: block;
+      }
 
       li + li {
         margin-top: 0.85rem;
       }
 
       a {
-        display: block;
+        display: flex;
         font-size: 0.83rem;
       }
 
@@ -568,12 +570,53 @@ $emy-border: rgba(255, 255, 255, 0.12);
       }
     }
 
-    &__mobile-newsletter {
-      margin-top: 1.25rem;
+    &__newsletter {
+      margin-top: 0.5rem;
       padding: 1.2rem;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 0.8rem;
+    }
+
+    &__newsletter .emy-footer__heading {
+      margin-bottom: 1rem;
+    }
+
+    &__subscribe-desktop {
+      display: none;
+    }
+
+    &__subscribe-mobile {
+      display: inline;
+    }
+
+    &__form .input-group {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.5rem 0;
+    }
+
+    &__form .input-group > .emy-footer__input-icon {
+      width: auto;
+      margin: 0;
+      border-radius: 0.375rem 0 0 0.375rem;
+    }
+
+    &__form .input-group > .emy-footer__input {
+      width: 100%;
+      margin: 0;
+      border-radius: 0 0.375rem 0.375rem 0;
+    }
+
+    &__form .input-group > .emy-footer__subscribe-btn {
+      grid-column: 1 / -1;
+      width: 100%;
+      margin: 0.25rem 0 0;
+      border-radius: 0.375rem;
+    }
+
+    &__privacy-note {
+      text-align: center;
     }
 
     &__trust {

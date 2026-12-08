@@ -1,95 +1,101 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+type FooterSectionId = 'explore' | 'account' | 'support';
+type FooterTagTone = 'pink' | 'amber' | 'green' | 'muted';
+type FeedbackType = 'success' | 'error';
+
+interface FooterLink {
+  label: string;
+  route: string;
+  badge?: string;
+  badgeTone?: FooterTagTone;
+  highlight?: boolean;
+}
+
+interface FooterSection {
+  id: FooterSectionId;
+  title: string;
+  links: FooterLink[];
+  chevron?: boolean;
+}
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
-
   readonly currentYear = new Date().getFullYear();
+  readonly navigationSections: FooterSection[] = [
+    {
+      id: 'explore',
+      title: 'Explore eMyshop',
+      links: [
+        { label: 'Home', route: '/' },
+        { label: 'All Products', route: '/products' },
+        { label: 'New Arrivals', route: '/new-arrivals', badge: 'Fresh', badgeTone: 'pink', highlight: true },
+        { label: 'News Feed', route: '/news' },
+        { label: 'Special Offers', route: '/offers', badge: 'Deals', badgeTone: 'amber' },
+        { label: 'Trending Products', route: '/trending' },
+      ],
+    },
+    {
+      id: 'account',
+      title: 'My Account',
+      chevron: true,
+      links: [
+        { label: 'My Profile', route: '/account/profile' },
+        { label: 'My Orders', route: '/account/orders', badge: '3 Active', badgeTone: 'green' },
+        { label: 'My Wishlist', route: '/account/wishlist', badge: '12', badgeTone: 'muted' },
+        { label: 'Shopping Cart', route: '/account/cart' },
+        { label: 'Order Tracking', route: '/account/track-orders' },
+        { label: 'Saved Addresses', route: '/account/addresses' },
+      ],
+    },
+    {
+      id: 'support',
+      title: 'Customer Support',
+      chevron: true,
+      links: [
+        { label: 'Contact Us', route: '/contact' },
+        { label: 'Help Center', route: '/help' },
+        { label: 'FAQs', route: '/faqs' },
+        { label: 'Shipping Information', route: '/shipping' },
+        { label: 'Returns & Refunds', route: '/returns' },
+        { label: 'Privacy & Security', route: '/privacy' },
+      ],
+    },
+  ];
 
-  activeAccordion:
-    | 'explore'
-    | 'account'
-    | 'support'
-    | null = null;
+  activeAccordion: FooterSectionId | null = null;
+  newsletterFeedback = '';
+  newsletterFeedbackType: FeedbackType = 'success';
 
-  desktopFeedback = '';
-  desktopFeedbackType: FeedbackType = 'success';
-
-  mobileFeedback = '';
-  mobileFeedbackType: FeedbackType = 'success';
-
-  // Mobile accordion toggle
-  toggleAccordion(
-    section: 'explore' | 'account' | 'support'
-  ): void {
-    this.activeAccordion =
-      this.activeAccordion === section
-        ? null
-        : section;
+  toggleAccordion(section: FooterSectionId): void {
+    this.activeAccordion = this.activeAccordion === section ? null : section;
   }
 
-  // Newsletter form submission
-  onNewsletterSubmit(
-    event: Event,
-    email: string,
-    source: NewsletterSource
-  ): void {
+  onNewsletterSubmit(event: Event, email: string): void {
     event.preventDefault();
-
-    this.subscribe(email, source);
-  }
-
-  // Newsletter validation
-  subscribe(
-    email: string,
-    source: NewsletterSource
-  ): void {
-
     const normalizedEmail = email.trim();
-
     const isValidEmail =
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail);
 
     if (!isValidEmail) {
-      this.setFeedback(
-        source,
-        'Please enter a valid email address.',
-        'error'
-      );
-
+      this.setFeedback('Please enter a valid email address.', 'error');
       return;
     }
 
     // TODO: Integrate newsletter subscription API here.
-    this.setFeedback(
-      source,
-      'Thank you for subscribing to eMyshop!',
-      'success'
-    );
+    this.setFeedback('Thank you for subscribing to eMyshop!', 'success');
   }
 
-  // Update newsletter feedback
-  private setFeedback(
-    source: NewsletterSource,
-    message: string,
-    type: FeedbackType
-  ): void {
-
-    if (source === 'desktop') {
-      this.desktopFeedback = message;
-      this.desktopFeedbackType = type;
-      return;
-    }
-
-    this.mobileFeedback = message;
-    this.mobileFeedbackType = type;
+  private setFeedback(message: string, type: FeedbackType): void {
+    this.newsletterFeedback = message;
+    this.newsletterFeedbackType = type;
   }
 }
-
-type NewsletterSource = 'desktop' | 'mobile';
-type FeedbackType = 'success' | 'error';
