@@ -53,7 +53,12 @@
 
         <button
           class="account-button"
-          (click)="toggleProfileDetail()">
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="header-account-drawer"
+          [attr.aria-expanded]="isProfileModelOpen"
+          [attr.aria-label]="isUserLoggedIn ? 'Open account menu' : 'Sign in'"
+          (click)="handleAccountButtonClick()">
           <span class="online-dot"></span>
           <span class="account-text">
             {{ isUserLoggedIn ? 'My Account' : 'Sign In' }}
@@ -74,13 +79,20 @@
 <div
   class="drawer-backdrop"
   [class.show]="isProfileModelOpen"
-  (click)="toggleProfileDetail()">
+  aria-hidden="true"
+  (click)="closeProfileDetail()">
 </div>
 
 <!-- ACCOUNT DRAWER -->
 <aside
   class="account-drawer"
-  [class.open]="isProfileModelOpen">
+  [class.open]="isProfileModelOpen"
+  [cdkTrapFocus]="isProfileModelOpen"
+  [cdkTrapFocusAutoCapture]="isProfileModelOpen"
+  [attr.role]="isProfileModelOpen ? 'dialog' : null"
+  [attr.aria-modal]="isProfileModelOpen ? 'true' : null"
+  id="header-account-drawer"
+  aria-label="Account navigation">
 
   <!-- DRAWER HEADER -->
   <div class="drawer-header">
@@ -92,8 +104,9 @@
 
     <button
       class="close-button"
-      aria-label="Close profile"
-      (click)="toggleProfileDetail()">
+      type="button"
+      aria-label="Close account menu"
+      (click)="closeProfileDetail()">
 
       <i class="fa-solid fa-xmark"></i>
 
@@ -171,56 +184,7 @@
 
     </div>
 
-    <!-- PROFILE MENU -->
-    <!-- <div class="menu-section">
-
-        <h4>MY ACCOUNT</h4>
-
-        <button class="menu-item">
-
-          <span class="menu-item-left">
-            <i class="fa-regular fa-user"></i>
-            My Profile
-          </span>
-
-          <i class="fa-solid fa-chevron-right menu-arrow"></i>
-
-        </button>
-
-        <button class="menu-item">
-
-          <span class="menu-item-left">
-            <i class="fa-solid fa-bag-shopping"></i>
-            My Orders
-          </span>
-
-          <i class="fa-solid fa-chevron-right menu-arrow"></i>
-
-        </button>
-
-        <button class="menu-item">
-
-          <span class="menu-item-left">
-            <i class="fa-regular fa-heart"></i>
-            Wishlist
-          </span>
-
-          <i class="fa-solid fa-chevron-right menu-arrow"></i>
-
-        </button>
-
-        <button class="menu-item">
-
-          <span class="menu-item-left">
-            <i class="fa-solid fa-location-dot"></i>
-            Saved Addresses
-          </span>
-
-          <i class="fa-solid fa-chevron-right menu-arrow"></i>
-
-        </button>
-
-      </div> -->
+    }
 
     @for (section of menuSections; track section.title) {
 
@@ -232,7 +196,9 @@
 
       <button
         class="menu-item"
+        type="button"
         [class.active]="activeMenu === item.name"
+        [attr.aria-current]="activeMenu === item.name ? 'page' : null"
         (click)="selectMenu(item.name,item.routerLink)">
 
         <span class="menu-item-left">
@@ -259,6 +225,7 @@
 
     }
 
+    @if (isUserLoggedIn) {
     <div class="bg-dark text-white rounded-3 p-3">
 
       <!-- Header -->
@@ -306,11 +273,13 @@
         and enjoy a better shopping experience.
       </p>
 
-      <button class="guest-button" routerLink="/login">
+      <button class="guest-button" type="button" routerLink="/login"
+        (click)="closeProfileDetail()">
         Sign In with Email
       </button>
 
-      <button class="guest-secondary-button" routerLink="/login">
+      <button class="guest-secondary-button" type="button" routerLink="/login"
+        (click)="closeProfileDetail()">
         Create an Account
       </button>
       <div class="border-top pt-4 text-start">
@@ -370,6 +339,7 @@
 
     <button
       class="signout-button"
+      type="button"
       (click)="userLogOute(isUserLoggedIn)">
 
       <i class="fa-solid"

@@ -1,5 +1,5 @@
 <main class="profile-page">
-  <div class="container-fluid profile-container py-4">
+  <div class="container-fluid profile-container">
 
     <!-- Profile header -->
     <section class="profile-hero card border-0 mb-4">
@@ -86,134 +86,78 @@
       </div>
     </section>
 
-    <div class="row g-4 align-items-start">
-      <aside class="col-lg-4 col-xl-3">
-        <div class="account-sidebar card">
-
+    <div class="row g-4 align-items-start account-layout">
+      <aside class="account-navigation col-lg-4 col-xl-3">
+        <nav class="account-sidebar card" aria-label="Account navigation">
           <div class="sidebar-group">
             <h2>My Account</h2>
-
-            <a class="sidebar-link active" href="/account/profile">
-              <i class="fa-solid fa-user"></i>
+            <a class="sidebar-link active" href="/account/profile"
+              aria-current="page">
+              <i class="fa-solid fa-user" aria-hidden="true"></i>
               <span>Personal Profile</span>
             </a>
-
             <a class="sidebar-link" href="/account/orders">
-              <i class="fa-solid fa-box"></i>
+              <i class="fa-solid fa-box" aria-hidden="true"></i>
               <span>My Orders</span>
               <span class="link-count">{{ stats.activeOrders }} Active</span>
             </a>
-
             <a class="sidebar-link" href="/account/wishlist">
-              <i class="fa-solid fa-heart"></i>
+              <i class="fa-solid fa-heart" aria-hidden="true"></i>
               <span>Wishlist</span>
               <span class="link-count">{{ stats.wishlistItems }}</span>
             </a>
-
-            <a class="sidebar-link" href="/account/addresses">
-              <i class="fa-solid fa-location-dot"></i>
+            <a class="sidebar-link" href="/account/save-address">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
               <span>Saved Addresses</span>
             </a>
-
             <a class="sidebar-link" href="/account/payments">
-              <i class="fa-solid fa-credit-card"></i>
+              <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
               <span>Payment Methods</span>
             </a>
           </div>
 
           <div class="sidebar-group">
             <h2>Shopping &amp; Orders</h2>
-
             <a class="sidebar-link" href="/cart">
-              <i class="fa-solid fa-cart-shopping"></i>
+              <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
               <span>Shopping Cart</span>
               <span class="link-count">{{ stats.cartItems }} Items</span>
             </a>
-
             <a class="sidebar-link" href="/account/tracking">
-              <i class="fa-solid fa-truck"></i>
+              <i class="fa-solid fa-truck" aria-hidden="true"></i>
               <span>Track Orders</span>
             </a>
-
             <a class="sidebar-link" href="/account/returns">
-              <i class="fa-solid fa-arrow-rotate-left"></i>
+              <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i>
               <span>Returns &amp; Refunds</span>
             </a>
-
             <a class="sidebar-link" href="/offers">
-              <i class="fa-solid fa-tag"></i>
+              <i class="fa-solid fa-tag" aria-hidden="true"></i>
               <span>Coupons &amp; Offers</span>
             </a>
           </div>
 
           <div class="sidebar-group">
             <h2>Preferences &amp; Support</h2>
-
             <a class="sidebar-link" href="/account/notifications">
-              <i class="fa-solid fa-bell"></i>
+              <i class="fa-solid fa-bell" aria-hidden="true"></i>
               <span>Notifications</span>
             </a>
-
             <a class="sidebar-link" href="/support">
-              <i class="fa-solid fa-headset"></i>
+              <i class="fa-solid fa-headset" aria-hidden="true"></i>
               <span>Customer Support</span>
             </a>
-
             <a class="sidebar-link" href="/account/settings">
-              <i class="fa-solid fa-gear"></i>
+              <i class="fa-solid fa-gear" aria-hidden="true"></i>
               <span>Account Settings</span>
             </a>
           </div>
-
-          <div class="sidebar-signout">
-            <!-- <button class="btn btn-outline-secondary w-100" type="button"
-              (click)="signOut()">
-              <i class="fa-solid fa-right-from-bracket me-2"></i>
-              Sign Out
-            </button> -->
-            <div class="drawer-footer">
-
-              <div class="footer-user">
-
-                <div class="footer-avatar">
-                  {{ isUserLoggedIn ? userDetail.userName[0] : 'G' }}
-                </div>
-
-                <div>
-                  <p>
-                    {{ isUserLoggedIn ? userDetail.userName : 'Guest User' }}
-                  </p>
-
-                  <small>
-                    {{ isUserLoggedIn ? 'Customer Account' : 'Guest Account' }}
-                  </small>
-                </div>
-
-              </div>
-
-              <button
-                class="signout-button"
-                (click)="userLogOute(isUserLoggedIn)">
-
-                <i class="fa-solid"
-                  [class.fa-right-from-bracket]="isUserLoggedIn"
-                  [class.fa-right-to-bracket]="!isUserLoggedIn">
-                </i>
-
-                {{ isUserLoggedIn ? 'Sign Out' : 'Sign In' }}
-              </button>
-            </div>
-
-          </div>
-
-        </div>
+        </nav>
       </aside>
-      <section class="col-lg-12 col-lg-12 col-xl-9">
-        <!-- Breadcrumb and view mode -->
 
+      <section class="account-content col-12 col-lg-8 col-xl-9">
         <router-outlet></router-outlet>
       </section>
-
     </div>
   </div>
 </main>

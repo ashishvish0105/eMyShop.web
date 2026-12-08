@@ -1,16 +1,16 @@
-import { Component, ElementRef, inject, Input, OnInit, ViewChild } from '@angular/core';
+import { A11yModule } from '@angular/cdk/a11y';
+import { Component, ElementRef, HostListener, inject, OnInit, ViewChild } from '@angular/core';
 import { logintype } from '../../../../../constVariable/user.const';
 import { localStorageObjName } from '../../../../../constVariable/localStorageObjName.const';
 import { LocalStarageService } from '../../../../../core/Comman/local-starage.service';
 import { Router, RouterLink } from '@angular/router';
 import { JwtDecodeService } from '../../../../../core/Comman/Jwt-decode.service';
 import { CommonModule } from '@angular/common';
-import { access } from 'fs';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [A11yModule, CommonModule, RouterLink],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
@@ -58,28 +58,28 @@ export class HeaderComponent implements OnInit {
   {
     title: 'My Account',
     items: [
-      { name: 'Personal Profile',routerLink:'profile', icon: 'fa-regular fa-user' },
-      { name: 'My Orders', routerLink:'my-oorders', icon: 'fa-solid fa-bag-shopping', badge: '3 Active' },
-      { name: 'Wishlist', routerLink:'wishlist', icon: 'fa-regular fa-heart', badge: '12' },
-      { name: 'Saved Addresses', routerLink:'saved-addresses', icon: 'fa-solid fa-location-dot' },
-      { name: 'Payment Methods', routerLink:'payment', icon: 'fa-regular fa-credit-card' }
+      { name: 'Personal Profile', routerLink: '/account/profile', icon: 'fa-regular fa-user' },
+      { name: 'My Orders', routerLink: '/account/orders', icon: 'fa-solid fa-bag-shopping', badge: '3 Active' },
+      { name: 'Wishlist', routerLink: '/account/wishlist', icon: 'fa-regular fa-heart', badge: '12' },
+      { name: 'Saved Addresses', routerLink: '/account/save-address', icon: 'fa-solid fa-location-dot' },
+      { name: 'Payment Methods', routerLink: '/account/payments', icon: 'fa-regular fa-credit-card' }
     ]
   },
   {
     title: 'Shopping & Orders',
     items: [
-      { name: 'My Shopping Cart', routerLink:'my-shopping', icon: 'fa-solid fa-cart-shopping', badge: '4 items' },
-      { name: 'Track Active Order', routerLink:'order', icon: 'fa-solid fa-truck-fast' },
-      { name: 'Returns & Refunds', routerLink:'return-refunds', icon: 'fa-solid fa-rotate-left' },
-      { name: 'Coupons & Special Promos', routerLink:'offers', icon: 'fa-solid fa-tags', badge: '2 New!' }
+      { name: 'Shopping Cart', routerLink: '/cart', icon: 'fa-solid fa-cart-shopping', badge: '4 Items' },
+      { name: 'Track Orders', routerLink: '/account/tracking', icon: 'fa-solid fa-truck-fast' },
+      { name: 'Returns & Refunds', routerLink: '/account/returns', icon: 'fa-solid fa-rotate-left' },
+      { name: 'Coupons & Offers', routerLink: '/offers', icon: 'fa-solid fa-tags', badge: '2 New!' }
     ]
   },
   {
     title: 'Preferences & Support',
     items: [
-      { name: 'Notifications', routerLink:'notifications', icon: 'fa-regular fa-bell' },
-      { name: '24/7 Customer Care', routerLink:' customer-care', icon: 'fa-solid fa-headset' },
-      { name: 'Security & Preferences', routerLink:'security', icon: 'fa-solid fa-gear' }
+      { name: 'Notifications', routerLink: '/account/notifications', icon: 'fa-regular fa-bell' },
+      { name: 'Customer Support', routerLink: '/support', icon: 'fa-solid fa-headset' },
+      { name: 'Account Settings', routerLink: '/account/settings', icon: 'fa-solid fa-gear' }
     ]
   }
 ];
@@ -139,6 +139,7 @@ export class HeaderComponent implements OnInit {
 
     this.routes.navigateByUrl('/');
     }else{
+        this.isProfileModelOpen = false;
         this.routes.navigateByUrl('/login');
     }
 
@@ -152,9 +153,38 @@ export class HeaderComponent implements OnInit {
   toggleProfileDetail() {
     this.isProfileModelOpen = !this.isProfileModelOpen;
   }
-   selectMenu(menu: string,routerLink:String): void {
+
+  handleAccountButtonClick(): void {
+    if (typeof window !== 'undefined' && window.innerWidth >= 1200) {
+      this.routes.navigateByUrl(
+        this.isUserLoggedIn ? '/account/profile' : '/login',
+      );
+      return;
+    }
+
+    this.toggleProfileDetail();
+  }
+
+  closeProfileDetail(): void {
+    this.isProfileModelOpen = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  closeProfileOnEscape(): void {
+    this.closeProfileDetail();
+  }
+
+  @HostListener('window:resize')
+  closeProfileOnDesktop(): void {
+    if (typeof window !== 'undefined' && window.innerWidth >= 1200) {
+      this.closeProfileDetail();
+    }
+  }
+
+  selectMenu(menu: string, routerLink: string): void {
     this.activeMenu = menu;
-    this.routes.navigate(['/','account',routerLink])
+    this.isProfileModelOpen = false;
+    this.routes.navigateByUrl(routerLink);
   }
 }
 
@@ -172,7 +202,7 @@ interface Category {
 }
 
 interface MenuItem {
-  routerLink:string;
+  routerLink: string;
   name: string;
   icon: string;
   badge?: string;

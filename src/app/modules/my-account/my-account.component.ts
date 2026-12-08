@@ -1,83 +1,21 @@
-import { Component, Inject, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { SnackbarService } from '../../shared/services/snackbar.service';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
-import { localStorageObjName } from '../../constVariable/localStorageObjName.const';
-import { logintype } from '../../constVariable/user.const';
-import { LocalStarageService } from '../../core/Comman/local-starage.service';
-import { UserDetailModel } from '../../shared/layout/user-layout/components/header/header.component';
+import { Router, RouterOutlet } from '@angular/router';
 @Component({
   selector: 'app-my-account',
   standalone: true,
-  imports: [RouterOutlet,RouterLink],
+  imports: [RouterOutlet],
   templateUrl: './my-account.component.html',
   styleUrl: './my-account.component.scss'
 })
 export class MyAccountComponent  {
 
-  drawerOpen = true;
-  isLoggedIn = true;
-  showSignOutModal = false;
-
-
-   stats = {
+  stats = {
     activeOrders: 0,
     wishlistItems: 0,
     cartItems: 0
   };
-
-  activeMenu = 'Personal Profile';
-
-  categories: Category[] = [
-    {
-      title: 'MEN COLLECTIONS',
-      link: "Explore Men's",
-      className: 'men-card',
-      image: 'assets/images/men-shoes.png'
-    },
-    {
-      title: 'WOMEN COLLECTIONS',
-      link: "Explore Women's",
-      className: 'women-card',
-      image: 'assets/images/women-shoes.png'
-    },
-    {
-      title: 'SPORTS & PERFORMANCE',
-      link: 'Explore Sports',
-      className: 'sports-card',
-      image: 'assets/images/sports-shoes.png'
-    }
-  ];
-
-  menuSections: MenuSection[] = [
-    {
-      title: 'My Account',
-      items: [
-        { name: 'Personal Profile', icon: 'bi-person' },
-        { name: 'My Orders', icon: 'bi-bag', badge: '3 Active' },
-        { name: 'Wishlist', icon: 'bi-heart', badge: '12' },
-        { name: 'Saved Addresses', icon: 'bi-geo-alt' },
-        { name: 'Payment Methods', icon: 'bi-credit-card' }
-      ]
-    },
-    {
-      title: 'Shopping & Orders',
-      items: [
-        { name: 'My Shopping Cart', icon: 'bi-cart', badge: '4 items' },
-        { name: 'Track Active Order', icon: 'bi-truck' },
-        { name: 'Returns & Refunds', icon: 'bi-arrow-repeat' },
-        { name: 'Coupons & Special Promos', icon: 'bi-tag', badge: '2 New!' }
-      ]
-    },
-    {
-      title: 'Preferences & Support',
-      items: [
-        { name: 'Notifications', icon: 'bi-bell' },
-        { name: '24/7 Customer Care', icon: 'bi-headset' },
-        { name: 'Security & Preferences', icon: 'bi-gear' }
-      ]
-    }
-  ];
 
   profile: CustomerProfile = {
       firstName: 'Ashish',
@@ -164,11 +102,6 @@ export class MyAccountComponent  {
       new: '',
       confirm: ''
     };
-        isUserLoggedIn: boolean = false;
-         userDetail: UserDetailModel = {
-              userName: 'ashish0111',
-              userRoll: 'Devloper',
-            };
     isEditing = false;
     showCurrentPassword = false;
     showNewPassword = false;
@@ -243,23 +176,6 @@ export class MyAccountComponent  {
     }
 
 
-    constructor(private _LocalStarageService:LocalStarageService) {}
-
-      ngOnInit() {
-        const userRoles: unknown = this._LocalStarageService.getObjLocalStorage(
-          localStorageObjName.userRoles,
-        );
-        const legacyUser = this._LocalStarageService.getObjLocalStorage(
-          localStorageObjName.currentUserObj,
-        );
-        const loginType = Array.isArray(userRoles)
-          && userRoles.some(
-            (role): role is string =>
-              typeof role === 'string' && role.toLowerCase() === logintype.customer,
-          )
-          ? logintype.customer
-          : legacyUser?.loginType;
-      }
     enableEdit(): void {
       this.originalProfile = { ...this.profile };
       this.isEditing = true;
@@ -273,23 +189,6 @@ export class MyAccountComponent  {
       this.originalProfile = null;
       this.isEditing = false;
     }
-    private localStarageService = inject(LocalStarageService);
-        private routes = inject(Router);
-  userLogOute(isUserLoggedIn:boolean) {
-    if(isUserLoggedIn){
-    localStorage.removeItem('CurrentUser');
-    localStorage.removeItem('UserRegister');
-
-    this.isUserLoggedIn = false;
-
-    this.localStarageService.clearLocalStorage();
-
-    this.routes.navigateByUrl('/');
-    }else{
-        this.routes.navigateByUrl('/login');
-    }
-
-  }
     saveProfile(): void {
       const hasRequiredFields =
         this.profile.firstName.trim().length > 0 &&
@@ -384,11 +283,6 @@ export class MyAccountComponent  {
       );
     }
 
-    signOut(): void {
-      // TODO: Call your authentication service to sign the customer out.
-      this.showToast('Connect this button to your authentication sign-out method.');
-    }
-
     createStoreEvent(){
       this.router.navigate(['/store']);;
     }
@@ -411,28 +305,6 @@ export class MyAccountComponent  {
       this.snackbarService.success(message);
     }
 }
-
-
-interface Category {
-  title: string;
-  link: string;
-  className: string;
-  image: string;
-}
-
-interface MenuItem {
-  name: string;
-  icon: string;
-  badge?: string;
-}
-
-interface MenuSection {
-  title: string;
-  items: MenuItem[];
-}
-
-
-
 
 
 type NotificationKey =
