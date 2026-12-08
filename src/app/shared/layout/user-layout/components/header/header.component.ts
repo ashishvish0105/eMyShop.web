@@ -45,7 +45,7 @@ export class HeaderComponent implements OnInit {
       {
         menuId: 3,
         menuName: 'Contact',
-        routerLink: 'contactUs',
+        routerLink: 'contact',
          access: logintype.customer,
       },
     ];

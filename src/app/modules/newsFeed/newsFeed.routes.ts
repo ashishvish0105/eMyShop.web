@@ -5,7 +5,7 @@ import { NewsFeedMainSectionComponent } from './news-feed-main-section/news-feed
 export const newsRoutes: Routes = [
   {
     path: '',
-    component: NewsFeedMainSectionComponent,
-    children: [{ path: '', component: NewsFeedComponent }],
+    component: NewsFeedComponent,
+    children: [{ path: '', component: NewsFeedMainSectionComponent }],
   },
 ];

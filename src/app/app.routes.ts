@@ -50,13 +50,34 @@ export const routes: Routes = [
       children: [
         {
           path: '',
-          redirectTo: 'Product',
+          redirectTo: 'product',
           pathMatch: 'full',
         },
       {
-        path: 'Product',
+        path: 'product',
         component:ProductPageComponent,
         data: { staticInfo: 'Some Config Data' } // Static route data
+      },
+      {
+        path: 'Product',
+        redirectTo: 'product',
+        pathMatch: 'full',
+      },
+      {
+        path: 'newsFeed',
+        loadChildren: () =>
+          import('./modules/newsFeed/newsFeed.routes').then((module) => module.newsRoutes),
+      },
+      {
+        path: 'contact',
+        loadComponent: () =>
+          import('./modules/contact-us/main-contact-us-section/main-contact-us-section.component')
+            .then((module) => module.MainContactUsSectionComponent),
+      },
+      {
+        path: 'contactUs',
+        redirectTo: 'contact',
+        pathMatch: 'full',
       },
       {
           path:'account',
