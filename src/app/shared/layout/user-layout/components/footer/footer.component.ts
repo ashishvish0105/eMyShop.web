@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 type FooterSectionId = 'explore' | 'account' | 'support';
@@ -20,6 +20,23 @@ interface FooterSection {
   chevron?: boolean;
 }
 
+interface FooterSocialLink {
+  name: string;
+  url: string;
+  icon: string;
+}
+
+interface FooterTrustBenefit {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+interface FooterLegalLink {
+  label: string;
+  route: string;
+}
+
 @Component({
   selector: 'app-footer',
   standalone: true,
@@ -30,6 +47,36 @@ interface FooterSection {
 })
 export class FooterComponent {
   readonly currentYear = new Date().getFullYear();
+  readonly socialLinks: FooterSocialLink[] = [
+    { name: 'Facebook', url: 'https://facebook.com', icon: 'fa-brands fa-facebook-f' },
+    { name: 'Instagram', url: 'https://instagram.com', icon: 'fa-brands fa-instagram' },
+    { name: 'X', url: 'https://x.com', icon: 'fa-brands fa-x-twitter' },
+    { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'fa-brands fa-linkedin-in' },
+    { name: 'YouTube', url: 'https://youtube.com', icon: 'fa-brands fa-youtube' },
+    { name: 'Pinterest', url: 'https://pinterest.com', icon: 'fa-brands fa-pinterest-p' },
+  ];
+  readonly trustBenefits: FooterTrustBenefit[] = [
+    {
+      title: 'Easy Shopping',
+      description: 'Simple and convenient shopping experience.',
+      icon: 'fa-solid fa-bag-shopping',
+    },
+    {
+      title: 'Customer Support',
+      description: "We're here whenever you need assistance.",
+      icon: 'fa-solid fa-headset',
+    },
+    {
+      title: 'Exclusive Offers',
+      description: 'Discover exciting deals and special offers.',
+      icon: 'fa-solid fa-tags',
+    },
+  ];
+  readonly legalLinks: FooterLegalLink[] = [
+    { label: 'Privacy Policy', route: '/privacy-policy' },
+    { label: 'Terms & Conditions', route: '/terms' },
+    { label: 'Refund Policy', route: '/refund-policy' },
+  ];
   readonly navigationSections: FooterSection[] = [
     {
       id: 'explore',
@@ -71,12 +118,12 @@ export class FooterComponent {
     },
   ];
 
-  activeAccordion: FooterSectionId | null = null;
-  newsletterFeedback = '';
-  newsletterFeedbackType: FeedbackType = 'success';
+  readonly activeAccordion = signal<FooterSectionId | null>(null);
+  readonly newsletterFeedback = signal('');
+  readonly newsletterFeedbackType = signal<FeedbackType>('success');
 
   toggleAccordion(section: FooterSectionId): void {
-    this.activeAccordion = this.activeAccordion === section ? null : section;
+    this.activeAccordion.update((active) => active === section ? null : section);
   }
 
   onNewsletterSubmit(event: Event, email: string): void {
@@ -95,7 +142,7 @@ export class FooterComponent {
   }
 
   private setFeedback(message: string, type: FeedbackType): void {
-    this.newsletterFeedback = message;
-    this.newsletterFeedbackType = type;
+    this.newsletterFeedback.set(message);
+    this.newsletterFeedbackType.set(type);
   }
 }
