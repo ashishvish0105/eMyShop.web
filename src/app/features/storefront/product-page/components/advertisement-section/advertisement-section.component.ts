@@ -98,12 +98,14 @@ export class AdvertisementSectionComponent {
   ctaCards = [
     {
       subtitle: 'Adidas Shoes',
-      title: 'The Summer Sale Off 50%',
+      title: 'Summer Sale: Up to 50% Off',
+      description: 'Discover lightweight favorites made for sunny days, easy miles and everyday comfort.',
       image: 'https://i.postimg.cc/28MQ7kR4/cta-1.jpg'
     },
     {
       subtitle: 'Nike Shoes',
-      title: 'Makes Yourself Keep Sporty',
+      title: 'Stay Sporty, Every Day',
+      description: 'Performance-inspired footwear that keeps you moving from workouts to weekends.',
       image: 'https://i.postimg.cc/DwfSGRmJ/cta-2.jpg'
     }
   ];
@@ -120,22 +122,22 @@ export class AdvertisementSectionComponent {
       title: 'Free Shipping',
       text: 'All orders over',
       highlight: '$150.00',
-      image: 'https://i.postimg.cc/nV3dD9Fv/service-1.png'
+      icon: 'fa-solid fa-truck-fast'
     },
     {
       title: 'Quick Payment',
       text: '100% Secure Payment',
-      image: 'https://i.postimg.cc/13v6Wwdv/service-2.png'
+      icon: 'fa-solid fa-credit-card'
     },
     {
       title: 'Free Returns',
       text: 'Money back in 30 days',
-      image: 'https://i.postimg.cc/pd7jvxRr/service-3.png'
+      icon: 'fa-solid fa-rotate-left'
     },
     {
       title: '24/7 Support',
       text: 'Get Quick Support',
-      image: 'https://i.postimg.cc/GmGVG3gK/service-4.png'
+      icon: 'fa-solid fa-headset'
     }
   ];
 

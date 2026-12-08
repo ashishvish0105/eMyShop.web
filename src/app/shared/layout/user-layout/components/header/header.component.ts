@@ -42,12 +42,6 @@ export class HeaderComponent implements OnInit {
         routerLink: 'newsFeed',
          access: logintype.customer,
       },
-      {
-        menuId: 3,
-        menuName: 'Contact',
-        routerLink: 'contact',
-         access: logintype.customer,
-      },
     ];
 
     menuSections: MenuSection[] = [

@@ -112,24 +112,41 @@
 
     <!-- CTA -->
 
-    <section class="section cta">
+    <section class="section cta" aria-labelledby="cta-section-title">
       <div class="container">
+        <header class="cta-heading">
+          <p class="cta-eyebrow">Featured offers</p>
+          <h2 class="cta-section-title" id="cta-section-title">
+            Find your next favorite pair
+          </h2>
+          <p class="cta-section-description">
+            Explore seasonal styles and performance picks, selected for wherever the day takes you.
+          </p>
+        </header>
+
         <ul class="cta-list">
 
           <li *ngFor="let card of ctaCards">
-            <div class="cta-card"
-              [style.backgroundImage]="'url(' + card.image + ')'">
+            <article class="cta-card">
+              <img
+                class="cta-card-image"
+                [src]="card.image"
+                alt=""
+                loading="lazy">
 
-              <p class="card-subtitle">{{ card.subtitle }}</p>
+              <div class="cta-card-content">
+                <p class="card-subtitle">{{ card.subtitle }}</p>
 
-              <h3 class="card-title">{{ card.title }}</h3>
+                <h3 class="card-title">{{ card.title }}</h3>
 
-              <a href="#" class="btn btn-link">
-                <span>Shop Now</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
+                <p class="cta-card-description">{{ card.description }}</p>
 
-            </div>
+                <a href="#" class="btn btn-link">
+                  <span>Shop Now</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
           </li>
 
         </ul>
@@ -253,7 +270,7 @@
             <div class="service-card">
 
               <div class="card-icon">
-                <img [src]="service.image" [alt]="service.title">
+                <i [class]="service.icon" aria-hidden="true"></i>
               </div>
 
               <div>
