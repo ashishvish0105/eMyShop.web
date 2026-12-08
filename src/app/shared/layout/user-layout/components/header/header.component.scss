@@ -12,17 +12,20 @@ $border-color: #e9edf1;
 $global-radius: 50px;
 $transition: all 0.3s ease;
 
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: block;
+}
+
 
 // ==========================================
 // MAIN HEADER
 // ==========================================
 
 .main-header {
-  position: sticky;
-  top: 0;
-  left: 0;
   width: 100%;
-  z-index: 999;
   padding: 12px 0;
   background: radial-gradient(#cbd5e1 1px, transparent 1px), linear-gradient( 135deg, #f1f5f9, #f8fafc, #eff6ff);
   background-size: 24px 24px, cover;
