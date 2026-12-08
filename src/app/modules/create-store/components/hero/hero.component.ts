@@ -1,11 +1,12 @@
-import { Component, EventEmitter, output, Output,inject } from '@angular/core';
+import { Component, EventEmitter, output, Output,inject, ViewEncapsulation } from '@angular/core';
 import{Router} from '@angular/router'
 @Component({
   selector: 'app-hero',
   standalone: true,
   imports: [],
   templateUrl: './hero.component.html',
-  styleUrl: './hero.component.scss'
+  styleUrl: './hero.component.scss',
+  // encapsulation: ViewEncapsulation.ShadowDom
 })
 export class HeroComponent {
   egisterClick = output<void>();

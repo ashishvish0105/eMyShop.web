@@ -119,9 +119,12 @@
 }
 
 .hero-primary-btn {
-  background: #d9a85c;
-  color: #173d35;
-  border: 1px solid #d9a85c;
+  background: linear-gradient(
+      to bottom right,
+      var(--brand-navy),
+      var(--brand-navy-dark),
+      #d50068);
+  color: #ffffff;
   box-shadow: 0 5px 15px rgba(217, 168, 92, 0.2);
 
   i {
@@ -130,8 +133,11 @@
   }
 
   &:hover {
-    background: #c59448;
-    border-color: #c59448;
+    background:linear-gradient(
+      to bottom right,
+      var(--brand-navy),
+      var(--brand-navy-dark),
+      var(--brand-blue-dark));
     color: #ffffff;
 
     i {

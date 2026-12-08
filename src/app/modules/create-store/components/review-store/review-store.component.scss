@@ -5,25 +5,25 @@
 
 // Brand colors
 
-$brand-navy: #0F294A;
-$brand-blue: #2563EB;
-$brand-green: #10B981;
+$brand-navy: var(--brand-navy);
+$brand-blue: var(--brand-blue);
+$brand-green: var(--brand-green);
 
-$success: #00885D;
-$success-container: #BEFFDB;
-$success-text: #003824;
+$success: var(--success);
+$success-container: var(--success-container);
+$success-text: var(--on-success-container);
 
-$light-background: #F7FAFE;
-$surface-white: #FFFFFF;
-$surface-low: #F1F4F8;
-$surface-container: #EBEEF2;
+$light-background: var(--background);
+$surface-white: var(--surface-container-lowest);
+$surface-low: var(--surface-container-low);
+$surface-container: var(--surface-container);
 
-$text-primary: #181C1F;
-$text-secondary: #44474E;
-$text-muted: #74777F;
+$text-primary: var(--on-surface);
+$text-secondary: var(--on-surface-variant);
+$text-muted: var(--outline);
 
-$border-color: #C4C6CF;
-$navy-tint: #EBF1FF;
+$border-color: var(--outline-variant);
+$navy-tint: var(--navy-tint);
 
 $border-radius: 12px;
 $transition: 150ms ease-out;
@@ -52,7 +52,7 @@ $transition: 150ms ease-out;
 .store-header {
   z-index: 1000;
   background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba($border-color, 0.5);
+  border-bottom: 1px solid var(--outline-variant-50);
   backdrop-filter: blur(10px);
 
   .header-content {
@@ -169,7 +169,7 @@ $transition: 150ms ease-out;
   padding: 32px;
 
   background: $surface-white;
-  border: 1px solid rgba($border-color, 0.6);
+  border: 1px solid var(--outline-variant-60);
   border-radius: 16px;
 
   box-shadow: 0 2px 8px rgba(15, 41, 74, 0.04);
@@ -278,7 +278,7 @@ $transition: 150ms ease-out;
 
   background: $surface-white;
 
-  border: 1px solid rgba($border-color, 0.6);
+  border: 1px solid var(--outline-variant-60);
   border-radius: 16px;
 
   box-shadow: 0 2px 8px rgba(15, 41, 74, 0.04);
@@ -469,7 +469,7 @@ $transition: 150ms ease-out;
 
   padding: 12px;
 
-  border: 1px solid rgba($border-color, 0.6);
+  border: 1px solid var(--outline-variant-60);
   border-radius: 10px;
 }
 
@@ -602,7 +602,7 @@ $transition: 150ms ease-out;
     }
 
     &:focus {
-      box-shadow: 0 0 0 3px rgba($brand-blue, 0.15);
+      box-shadow: 0 0 0 3px var(--brand-blue-15);
     }
   }
 }

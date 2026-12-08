@@ -251,9 +251,7 @@ position: absolute;
 }
 
 .sidebar-signout {
-  margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid #f1f5f9;
 }
 
 .profile-content { display: grid; gap: 1.25rem; }
@@ -557,4 +555,81 @@ position: absolute;
   .security-banner { align-items: flex-start; flex-direction: column; }
   .security-banner .btn { width: 100%; }
   .confirm-dialog { padding: 1.25rem; }
+}
+
+$primary-color: #384959;
+$secondary-color: #C70255;
+$white: #ffffff;
+$text-color: #273746;
+$muted-color: #87919b;
+$border-color: #e9edf1;
+$global-radius: 50px;
+$transition: all 0.3s ease;
+
+// ==========================================
+// DRAWER FOOTER
+// ==========================================
+
+.drawer-footer {
+  padding-top: 15px;
+  border-top: 1px solid $border-color;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  .footer-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+
+    .footer-avatar {
+      height: 40px;
+      width: 40px;
+      flex-shrink: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #f0e7eb;
+      color: $secondary-color;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 13px;
+      font-weight: 600;
+      color: $text-color;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      font-size: 11px;
+      color: $muted-color;
+    }
+  }
+
+  .signout-button {
+    border: none;
+    background: #fff0f3;
+    color: $secondary-color;
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    i {
+      margin-right: 5px;
+    }
+
+    &:hover {
+      background: $secondary-color;
+      color: $white;
+    }
+  }
 }

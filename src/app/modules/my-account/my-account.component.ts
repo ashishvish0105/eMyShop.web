@@ -2,7 +2,10 @@ import { Component, Inject, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { SnackbarService } from '../../shared/services/snackbar.service';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
-
+import { localStorageObjName } from '../../constVariable/localStorageObjName.const';
+import { logintype } from '../../constVariable/user.const';
+import { LocalStarageService } from '../../core/Comman/local-starage.service';
+import { UserDetailModel } from '../../shared/layout/user-layout/components/header/header.component';
 @Component({
   selector: 'app-my-account',
   standalone: true,
@@ -10,11 +13,12 @@ import { Router, RouterLink, RouterOutlet } from '@angular/router';
   templateUrl: './my-account.component.html',
   styleUrl: './my-account.component.scss'
 })
-export class MyAccountComponent {
+export class MyAccountComponent  {
 
   drawerOpen = true;
   isLoggedIn = true;
   showSignOutModal = false;
+
 
    stats = {
     activeOrders: 0,
@@ -160,7 +164,11 @@ export class MyAccountComponent {
       new: '',
       confirm: ''
     };
-
+        isUserLoggedIn: boolean = false;
+         userDetail: UserDetailModel = {
+              userName: 'ashish0111',
+              userRoll: 'Devloper',
+            };
     isEditing = false;
     showCurrentPassword = false;
     showNewPassword = false;
@@ -234,6 +242,24 @@ export class MyAccountComponent {
       }
     }
 
+
+    constructor(private _LocalStarageService:LocalStarageService) {}
+
+      ngOnInit() {
+        const userRoles: unknown = this._LocalStarageService.getObjLocalStorage(
+          localStorageObjName.userRoles,
+        );
+        const legacyUser = this._LocalStarageService.getObjLocalStorage(
+          localStorageObjName.currentUserObj,
+        );
+        const loginType = Array.isArray(userRoles)
+          && userRoles.some(
+            (role): role is string =>
+              typeof role === 'string' && role.toLowerCase() === logintype.customer,
+          )
+          ? logintype.customer
+          : legacyUser?.loginType;
+      }
     enableEdit(): void {
       this.originalProfile = { ...this.profile };
       this.isEditing = true;
@@ -247,7 +273,23 @@ export class MyAccountComponent {
       this.originalProfile = null;
       this.isEditing = false;
     }
+    private localStarageService = inject(LocalStarageService);
+        private routes = inject(Router);
+  userLogOute(isUserLoggedIn:boolean) {
+    if(isUserLoggedIn){
+    localStorage.removeItem('CurrentUser');
+    localStorage.removeItem('UserRegister');
 
+    this.isUserLoggedIn = false;
+
+    this.localStarageService.clearLocalStorage();
+
+    this.routes.navigateByUrl('/');
+    }else{
+        this.routes.navigateByUrl('/login');
+    }
+
+  }
     saveProfile(): void {
       const hasRequiredFields =
         this.profile.firstName.trim().length > 0 &&

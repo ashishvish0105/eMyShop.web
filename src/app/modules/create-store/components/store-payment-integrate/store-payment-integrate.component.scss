@@ -6,8 +6,8 @@
 
 .verification-page {
   min-height: 100vh;
-  background: #f7fafe;
-  color: #181c1f;
+  background: var(--background);
+  color: var(--on-surface);
 }
 
 /* Header */
@@ -17,7 +17,7 @@
   top: 0;
   z-index: 100;
   background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid #e0e3e7;
+  border-bottom: 1px solid var(--surface-container-highest);
 }
 
 .header-content {
@@ -34,15 +34,15 @@
   gap: 10px;
   padding: 10px 14px;
   border-radius: 8px;
-  background: #f1f4f8;
-  color: #0f294a;
+  background: var(--surface-container-low);
+  color: var(--brand-navy);
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
   transition: 0.2s;
 
   &:hover {
-    background: #ebf1ff;
+    background: var(--navy-tint);
   }
 }
 
@@ -50,7 +50,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #0f294a;
+  color: var(--brand-navy);
   font-size: 19px;
   font-weight: 700;
 }
@@ -62,13 +62,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0f294a;
+  background: var(--brand-navy);
   color: #fff;
 }
 
 .status-pill {
-  background: #ebf1ff;
-  color: #0f294a;
+  background: var(--navy-tint);
+  color: var(--brand-navy);
   padding: 7px 14px;
   border-radius: 30px;
   font-size: 12px;
@@ -88,7 +88,7 @@
   margin-bottom: 32px;
 
   h1 {
-    color: #0f294a;
+    color: var(--brand-navy);
     font-size: 34px;
     font-weight: 800;
     margin-bottom: 10px;
@@ -96,7 +96,7 @@
   }
 
   p {
-    color: #74777f;
+    color: var(--outline);
     font-size: 15px;
     line-height: 1.7;
     margin: 0;
@@ -107,7 +107,7 @@
 
 .verification-card {
   background: #fff;
-  border: 1px solid #e0e3e7;
+  border: 1px solid var(--surface-container-highest);
   border-radius: 14px;
   padding: 24px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
@@ -121,7 +121,7 @@
   margin-bottom: 22px;
 
   h2 {
-    color: #0f294a;
+    color: var(--brand-navy);
     font-size: 19px;
     font-weight: 700;
     margin: 0;
@@ -132,8 +132,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #beffdb;
-  color: #003824;
+  background: var(--success-container);
+  color: var(--on-success-container);
   padding: 5px 10px;
   border-radius: 30px;
   font-size: 11px;
@@ -146,7 +146,7 @@
 }
 
 .form-label {
-  color: #0f294a;
+  color: var(--brand-navy);
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 8px;
@@ -154,13 +154,13 @@
 
 .form-control {
   min-height: 45px;
-  border: 1px solid #c4c6cf;
+  border: 1px solid var(--outline-variant);
   border-radius: 8px;
   padding: 10px 13px;
   font-size: 14px;
 
   &:focus {
-    border-color: #2563eb;
+    border-color: var(--brand-blue);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
   }
 
@@ -179,44 +179,44 @@
   align-items: flex-start;
   justify-content: center;
   padding: 20px;
-  border: 2px dashed #c4c6cf;
+  border: 2px dashed var(--outline-variant);
   border-radius: 12px;
-  background: #f7fafe;
+  background: var(--background);
   transition: all 0.2s;
 
   &:hover {
-    border-color: #2563eb;
+    border-color: var(--brand-blue);
   }
 
   h5 {
-    color: #0f294a;
+    color: var(--brand-navy);
     font-size: 16px;
     font-weight: 700;
     margin: 12px 0 5px;
   }
 
   p {
-    color: #74777f;
+    color: var(--outline);
     font-size: 13px;
     line-height: 1.5;
     margin-bottom: 15px;
   }
 
   small {
-    color: #74777f;
+    color: var(--outline);
     font-size: 11px;
     margin-top: 10px;
   }
 }
 
 .upload-icon {
-  color: #2563eb;
+  color: var(--brand-blue);
   font-size: 30px;
 }
 
 .upload-complete {
   background: #f0fff6;
-  border-color: #00885d;
+  border-color: var(--success);
   border-style: solid;
 }
 
@@ -232,8 +232,8 @@
   align-items: center;
   gap: 8px;
   padding: 10px;
-  background: #beffdb;
-  color: #003824;
+  background: var(--success-container);
+  color: var(--on-success-container);
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
@@ -266,14 +266,14 @@
   align-items: flex-start;
   gap: 10px;
   padding: 13px;
-  background: #ebf1ff;
+  background: var(--navy-tint);
   border-radius: 8px;
-  color: #0f294a;
+  color: var(--brand-navy);
   font-size: 12px;
   line-height: 1.6;
 
   i {
-    color: #2563eb;
+    color: var(--brand-blue);
     font-size: 17px;
     margin-top: 2px;
   }
@@ -285,18 +285,18 @@
   min-height: 52px;
   border: none;
   border-radius: 8px;
-  background: #2563eb;
+  background: var(--brand-blue);
   font-size: 15px;
   font-weight: 700;
   transition: 0.2s;
 
   &:hover:not(:disabled) {
-    background: #0051d5;
+    background: var(--brand-blue-dark);
     transform: translateY(-1px);
   }
 
   &:disabled {
-    background: #00885d;
+    background: var(--success);
     opacity: 1;
   }
 }
@@ -305,7 +305,7 @@
 
 .checklist-card {
   h2 {
-    color: #0f294a;
+    color: var(--brand-navy);
     font-size: 19px;
     font-weight: 700;
     margin-bottom: 22px;
@@ -325,7 +325,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  color: #74777f;
+  color: var(--outline);
   font-size: 14px;
   line-height: 1.5;
 
@@ -336,10 +336,10 @@
   }
 
   &.completed {
-    color: #0f294a;
+    color: var(--brand-navy);
 
     i {
-      color: #00885d;
+      color: var(--success);
     }
   }
 }
@@ -348,19 +348,19 @@
 
 .security-card {
   background: #fff;
-  border: 1px solid #e0e3e7;
+  border: 1px solid var(--surface-container-highest);
   border-radius: 14px;
   padding: 22px;
 
   h3 {
-    color: #0f294a;
+    color: var(--brand-navy);
     font-size: 16px;
     font-weight: 700;
     margin: 12px 0 8px;
   }
 
   p {
-    color: #74777f;
+    color: var(--outline);
     font-size: 13px;
     line-height: 1.7;
     margin: 0;
@@ -371,8 +371,8 @@
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: #ebf1ff;
-  color: #2563eb;
+  background: var(--navy-tint);
+  color: var(--brand-blue);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -382,8 +382,8 @@
 /* Success Card */
 
 .success-card {
-  background: #beffdb;
-  color: #003824;
+  background: var(--success-container);
+  color: var(--on-success-container);
   border-radius: 14px;
   padding: 22px;
 
@@ -401,7 +401,7 @@
 
   i {
     font-size: 23px;
-    color: #00885d;
+    color: var(--success);
   }
 
   h3 {
@@ -412,7 +412,7 @@
 }
 
 .continue-btn {
-  background: #0f294a;
+  background: var(--brand-navy);
   color: #fff;
   padding: 12px;
   border-radius: 8px;
@@ -420,7 +420,7 @@
   font-weight: 600;
 
   &:hover {
-    background: #2563eb;
+    background: var(--brand-blue);
     color: #fff;
   }
 }

@@ -86,12 +86,8 @@
       </div>
     </section>
 
-    <!-- Account layout -->
-             <!-- <app-breadcumb breadcumbType="mordenWithoutTitle"
-          class="mb-4"></app-breadcumb> -->
-
     <div class="row g-4 align-items-start">
-      <!-- <aside class="col-lg-4 col-xl-3">
+      <aside class="col-lg-4 col-xl-3">
         <div class="account-sidebar card">
 
           <div class="sidebar-group">
@@ -170,15 +166,48 @@
           </div>
 
           <div class="sidebar-signout">
-            <button class="btn btn-outline-secondary w-100" type="button"
+            <!-- <button class="btn btn-outline-secondary w-100" type="button"
               (click)="signOut()">
               <i class="fa-solid fa-right-from-bracket me-2"></i>
               Sign Out
-            </button>
+            </button> -->
+            <div class="drawer-footer">
+
+              <div class="footer-user">
+
+                <div class="footer-avatar">
+                  {{ isUserLoggedIn ? userDetail.userName[0] : 'G' }}
+                </div>
+
+                <div>
+                  <p>
+                    {{ isUserLoggedIn ? userDetail.userName : 'Guest User' }}
+                  </p>
+
+                  <small>
+                    {{ isUserLoggedIn ? 'Customer Account' : 'Guest Account' }}
+                  </small>
+                </div>
+
+              </div>
+
+              <button
+                class="signout-button"
+                (click)="userLogOute(isUserLoggedIn)">
+
+                <i class="fa-solid"
+                  [class.fa-right-from-bracket]="isUserLoggedIn"
+                  [class.fa-right-to-bracket]="!isUserLoggedIn">
+                </i>
+
+                {{ isUserLoggedIn ? 'Sign Out' : 'Sign In' }}
+              </button>
+            </div>
+
           </div>
 
         </div>
-      </aside> -->
+      </aside>
       <section class="col-lg-12 col-lg-12 col-xl-9">
         <!-- Breadcrumb and view mode -->
 

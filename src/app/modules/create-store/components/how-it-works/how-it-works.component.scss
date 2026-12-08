@@ -4,8 +4,8 @@
 // ======================================
 
 $primary-color: #142b49;
-$secondary-color: #2563eb;
-$success-color: #10b981;
+$secondary-color: var(--brand-blue);
+$success-color: var(--brand-green);
 
 $text-color: #526174;
 $border-color: #e5e9ef;
@@ -79,7 +79,7 @@ $success-bg: #d9f5e8;
     &:hover {
       transform: translateY(-5px);
       box-shadow: 0 10px 25px rgba(20, 43, 73, 0.10);
-      border-color: rgba($secondary-color, 0.3);
+      border-color: var(--brand-blue-30);
     }
 
     h3 {
@@ -130,7 +130,7 @@ $success-bg: #d9f5e8;
     justify-content: center;
     padding: 6px 13px;
     border-radius: 50px;
-    background: #f1f4f8;
+    background: var(--surface-container-low);
     color: $primary-color;
     font-size: 13px;
     font-family: monospace;

@@ -4,34 +4,34 @@
 // ========================================
 
 // Brand Colors
-$brand-navy: #0F294A;
-$brand-blue: #2563EB;
-$brand-green: #10B981;
-$success: #00885D;
+$brand-navy: var(--brand-navy);
+$brand-blue: var(--brand-blue);
+$brand-green: var(--brand-green);
+$success: var(--success);
 
-$primary: #00142F;
-$secondary: #0051D5;
+$primary: var(--brand-navy-dark);
+$secondary: var(--brand-blue-dark);
 
-$background: #F7FAFE;
-$surface: #FFFFFF;
-$surface-low: #F1F4F8;
-$surface-container: #EBEEF2;
+$background: var(--background);
+$surface: var(--surface-container-lowest);
+$surface-low: var(--surface-container-low);
+$surface-container: var(--surface-container);
 
-$text-primary: #181C1F;
-$text-secondary: #44474E;
-$text-muted: #74777F;
+$text-primary: var(--on-surface);
+$text-secondary: var(--on-surface-variant);
+$text-muted: var(--outline);
 
-$border-color: #C4C6CF;
+$border-color: var(--outline-variant);
 
-$success-bg: #BEFFDB;
-$success-text: #003824;
+$success-bg: var(--success-container);
+$success-text: var(--on-success-container);
 
-$navy-tint: #EBF1FF;
+$navy-tint: var(--navy-tint);
 
-$radius-sm: 6px;
-$radius-md: 12px;
-$radius-lg: 16px;
-$radius-xl: 24px;
+$radius-sm: var(--radius-sm);
+$radius-md: var(--radius-md);
+$radius-lg: var(--radius-lg);
+$radius-xl: var(--radius-xl);
 
 
 // ========================================
@@ -238,7 +238,7 @@ $radius-xl: 24px;
   justify-content: space-between;
   gap: 12px;
   background: $surface;
-  border-bottom: 1px solid rgba($border-color, 0.6);
+  border-bottom: 1px solid var(--outline-variant-60);
 }
 
 .browser-url {
@@ -283,7 +283,7 @@ $radius-xl: 24px;
   gap: 16px;
   flex-wrap: wrap;
   background: $surface;
-  border-bottom: 1px solid rgba($border-color, 0.5);
+  border-bottom: 1px solid var(--outline-variant-50);
 }
 
 .store-info {
@@ -532,7 +532,7 @@ $radius-xl: 24px;
   flex-direction: column;
   gap: 12px;
   background: $surface;
-  border: 1px solid rgba($border-color, 0.6);
+  border: 1px solid var(--outline-variant-60);
   border-radius: $radius-md;
   transition: 200ms ease;
 

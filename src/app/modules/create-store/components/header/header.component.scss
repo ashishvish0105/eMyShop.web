@@ -1,13 +1,21 @@
 
 // NearShop Header Variables
 $nearshop-navy: #142b49;
-$nearshop-secondary: #2563eb;
-$nearshop-secondary-hover: #1d4ed8;
+$nearshop-secondary: linear-gradient(
+      to bottom right,
+      var(--brand-navy),
+      var(--brand-navy-dark),
+      var(--brand-blue-dark));
+$nearshop-secondary-hover: linear-gradient(
+      to bottom right,
+      var(--brand-navy),
+      var(--brand-navy-dark),
+      #d50068);
 $nearshop-text: #526174;
 $nearshop-border: #e5e9ef;
 $nearshop-background: #ffffff;
 $nearshop-mobile-bg: #f8fafc;
-$nearshop-green: #10b981;
+$nearshop-green: var(--brand-green);
 
 // Header
 .nearshop-header {

@@ -1,12 +1,12 @@
 
 .storefront {
-  background: #f7fafe;
-  color: #181c1f;
+  background: var(--background);
+  color: var(--on-surface);
   min-height: 100vh;
 }
 
 .hero-section {
-  background: #0f294a;
+  background: var(--brand-navy);
   color: #fff;
   padding: 65px 0;
 }
@@ -36,8 +36,8 @@
 }
 
 .status-badge {
-  background: #beffdb;
-  color: #003824;
+  background: var(--success-container);
+  color: var(--on-success-container);
 }
 
 .rating-badge {
@@ -71,7 +71,7 @@
 }
 
 .fulfillment-options .btn.active {
-  background: #2563eb;
+  background: var(--brand-blue);
   color: #fff;
 }
 
@@ -87,18 +87,18 @@
 }
 
 .category-btn {
-  border: 1px solid #c4c6cf;
+  border: 1px solid var(--outline-variant);
   border-radius: 30px;
   padding: 9px 18px;
-  background: #fff;
-  color: #44474e;
+  background: var(--surface-container-lowest);
+  color: var(--on-surface-variant);
   font-size: 14px;
 }
 
 .category-btn.active {
-  background: #2563eb;
+  background: var(--brand-blue);
   color: #fff;
-  border-color: #2563eb;
+  border-color: var(--brand-blue);
 }
 
 .search-input {
@@ -107,8 +107,8 @@
 }
 
 .product-card {
-  background: #fff;
-  border: 1px solid #e0e3e7;
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--surface-container-highest);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
@@ -123,7 +123,7 @@
   width: 100%;
   height: 200px;
   object-fit: cover;
-  background: #f1f4f8;
+  background: var(--surface-container-low);
 }
 
 .product-content {
@@ -134,28 +134,28 @@
 }
 
 .product-category {
-  color: #2563eb;
+  color: var(--brand-blue);
   font-size: 12px;
   font-weight: 600;
   text-transform: capitalize;
 }
 
 .stock-badge {
-  color: #00885d;
-  background: #beffdb;
+  color: var(--success);
+  background: var(--success-container);
   padding: 3px 9px;
   border-radius: 20px;
   font-size: 11px;
 }
 
 .product-content h5 {
-  color: #0f294a;
+  color: var(--brand-navy);
   font-size: 17px;
   font-weight: 700;
 }
 
 .product-description {
-  color: #74777f;
+  color: var(--outline);
   font-size: 13px;
   line-height: 1.6;
   flex-grow: 1;
@@ -165,19 +165,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid #ebeef2;
+  border-top: 1px solid var(--surface-container);
   padding-top: 15px;
   margin-top: 12px;
 }
 
 .product-footer strong {
-  color: #0f294a;
+  color: var(--brand-navy);
   font-size: 17px;
 }
 
 .btn-primary {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
 }
 
 .bag-floating-btn {
@@ -185,7 +185,7 @@
   bottom: 25px;
   right: 25px;
   z-index: 1000;
-  background: #2563eb;
+  background: var(--brand-blue);
   color: #fff;
   border: none;
   border-radius: 30px;
@@ -198,7 +198,7 @@
   justify-content: center;
   align-items: center;
   background: #fff;
-  color: #0f294a;
+  color: var(--brand-navy);
   border-radius: 50%;
   min-width: 23px;
   height: 23px;
@@ -236,13 +236,13 @@
 }
 
 .bag-header h4 {
-  color: #0f294a;
+  color: var(--brand-navy);
   font-weight: 700;
   margin: 0;
 }
 
 .empty-bag {
-  color: #74777f;
+  color: var(--outline);
   line-height: 1.6;
 }
 
@@ -256,14 +256,14 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  background: #f1f4f8;
+  background: var(--surface-container-low);
   border-radius: 10px;
   padding: 14px;
   margin-bottom: 12px;
 }
 
 .cart-item h6 {
-  color: #0f294a;
+  color: var(--brand-navy);
   font-weight: 600;
 }
 
