@@ -1,10 +1,11 @@
 
-<header class="nearshop-header sticky-top">
+<header class="nearshop-header" id="top">
   <div class="container-fluid nearshop-container">
     <div class="d-flex align-items-center justify-content-between gap-3">
 
       <!-- Logo -->
-      <a href="#top" class="nearshop-brand d-flex align-items-center gap-2 text-decoration-none">
+      <a href="#top" class="nearshop-brand d-flex align-items-center gap-2 text-decoration-none"
+         (click)="closeMenu()">
         <div class="nearshop-logo d-flex align-items-center justify-content-center">
           <svg width="20" height="20" viewBox="0 0 24 24"
                fill="none" aria-hidden="true">
@@ -27,68 +28,59 @@
         <span class="nearshop-brand-name">NearShop</span>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="nearshop-nav d-none d-lg-flex align-items-center gap-4"
-           aria-label="Primary navigation">
+      @if (showLandingNavigation()) {
+        <!-- Desktop Navigation -->
+        <nav class="nearshop-nav d-none d-lg-flex align-items-center gap-4"
+             aria-label="Landing page sections">
+          <a [routerLink]="['/store/leading']" fragment="how-it-works" (click)="closeMenu()">How It Works</a>
+          <a [routerLink]="['/store/leading']" fragment="benefits" (click)="closeMenu()">Benefits</a>
+          <a [routerLink]="['/store/leading']" fragment="dashboard" (click)="closeMenu()">Dashboard</a>
+          <a [routerLink]="['/store/leading']" fragment="trust" (click)="closeMenu()">Local Impact</a>
+        </nav>
 
-        <a href="#how-it-works">How It Works</a>
-        <a href="#benefits">Benefits</a>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#trust">Local Impact</a>
+        <!-- Header Actions -->
+        <div class="d-flex align-items-center gap-2">
+          <button type="button"
+                  class="btn nearshop-register-btn d-none d-sm-inline-flex"
+                  (click)="openRegister()">
+            Register Your Shop
+          </button>
 
-      </nav>
+          <!-- Mobile Toggle -->
+          <button class="btn nearshop-mobile-toggle d-lg-none"
+                  type="button"
+                  aria-controls="nearshopMobileMenu"
+                  [attr.aria-expanded]="menuOpen()"
+                  [attr.aria-label]="menuOpen() ? 'Close navigation' : 'Open navigation'"
+                  (click)="toggleMenu()">
+            <i class="fa-solid"
+               [class.fa-bars]="!menuOpen()"
+               [class.fa-xmark]="menuOpen()"
+               aria-hidden="true"></i>
+          </button>
+        </div>
+      }
+    </div>
 
-      <!-- Header Actions -->
-      <div class="d-flex align-items-center gap-2">
-
-        <button type="button"
-                class="btn nearshop-register-btn d-none d-sm-inline-flex"
-                data-open-register>
-          Register Your Shop
-        </button>
-
-        <!-- Mobile Toggle -->
-        <button class="btn nearshop-mobile-toggle d-lg-none"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#nearshopMobileMenu"
-                aria-controls="nearshopMobileMenu"
-                aria-expanded="false"
-                aria-label="Toggle navigation">
-
-          <svg width="24" height="24" viewBox="0 0 24 24"
-               fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round">
-            <path d="M4 6H20"></path>
-            <path d="M4 12H20"></path>
-            <path d="M4 18H20"></path>
-          </svg>
-
-        </button>
-
+    @if (showLandingNavigation()) {
+      <!-- Mobile Navigation -->
+      <div class="nearshop-mobile-menu"
+           [class.mobile-open]="menuOpen()"
+           id="nearshopMobileMenu">
+        <nav class="d-flex flex-column gap-3"
+             aria-label="Landing page sections">
+          <a [routerLink]="['/store/leading']" fragment="how-it-works" (click)="closeMenu()">How It Works</a>
+          <a [routerLink]="['/store/leading']" fragment="benefits" (click)="closeMenu()">Benefits</a>
+          <a [routerLink]="['/store/leading']" fragment="dashboard" (click)="closeMenu()">Dashboard</a>
+          <a [routerLink]="['/store/leading']" fragment="trust" (click)="closeMenu()">Local Impact</a>
+          <button type="button"
+                  class="btn nearshop-register-btn d-sm-none"
+                  (click)="openRegister()">
+            Register Your Shop
+          </button>
+        </nav>
       </div>
-    </div>
-
-    <!-- Mobile Navigation -->
-    <div class="collapse nearshop-mobile-menu" id="nearshopMobileMenu">
-
-      <nav class="d-flex flex-column gap-3"
-           aria-label="Mobile navigation">
-
-        <a href="#how-it-works">How It Works</a>
-        <a href="#benefits">Benefits</a>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#trust">Local Impact</a>
-
-        <button type="button"
-                class="btn nearshop-register-btn d-sm-none"
-                data-open-register>
-          Register Your Shop
-        </button>
-
-      </nav>
-
-    </div>
+    }
 
   </div>
 </header>
