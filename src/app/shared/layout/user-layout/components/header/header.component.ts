@@ -1,27 +1,23 @@
 import { A11yModule } from '@angular/cdk/a11y';
-import { Component, ElementRef, HostListener, inject, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, inject, OnInit } from '@angular/core';
 import { logintype } from '../../../../../constVariable/user.const';
 import { localStorageObjName } from '../../../../../constVariable/localStorageObjName.const';
 import { LocalStarageService } from '../../../../../core/Comman/local-starage.service';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { JwtDecodeService } from '../../../../../core/Comman/Jwt-decode.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [A11yModule, CommonModule, RouterLink],
+  imports: [A11yModule, CommonModule, RouterLink, RouterLinkActive],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit {
     isUserLoggedIn: boolean = false;
     logoName: string = 'eMyshop';
-    @ViewChild('headerScroll') headerScroll!: ElementRef;
-    @ViewChild('viewProfileLoginDetail') viewProfileLoginDetail!: ElementRef;
     isProfileModelOpen: boolean = false;
-    activeItemName: string = '';
-      activeMenu = 'Personal Profile';
     isMobileMenuOpen: boolean = false;
 
     userDetail: UserDetailModel = {
@@ -61,24 +57,24 @@ export class HeaderComponent implements OnInit {
       { name: 'Personal Profile', routerLink: '/account/profile', icon: 'fa-regular fa-user' },
       { name: 'My Orders', routerLink: '/account/orders', icon: 'fa-solid fa-bag-shopping', badge: '3 Active' },
       { name: 'Wishlist', routerLink: '/account/wishlist', icon: 'fa-regular fa-heart', badge: '12' },
-      { name: 'Saved Addresses', routerLink: '/account/save-address', icon: 'fa-solid fa-location-dot' },
-      { name: 'Payment Methods', routerLink: '/account/payments', icon: 'fa-regular fa-credit-card' }
+      { name: 'Saved Addresses', routerLink: '/account/addresses', icon: 'fa-solid fa-location-dot' },
+      { name: 'Payment Methods', routerLink: '/account/payment-methods', icon: 'fa-regular fa-credit-card' }
     ]
   },
   {
     title: 'Shopping & Orders',
     items: [
-      { name: 'Shopping Cart', routerLink: '/cart', icon: 'fa-solid fa-cart-shopping', badge: '4 Items' },
-      { name: 'Track Orders', routerLink: '/account/tracking', icon: 'fa-solid fa-truck-fast' },
+      { name: 'Shopping Cart', routerLink: '/account/cart', icon: 'fa-solid fa-cart-shopping', badge: '4 Items' },
+      { name: 'Track Orders', routerLink: '/account/track-orders', icon: 'fa-solid fa-truck-fast' },
       { name: 'Returns & Refunds', routerLink: '/account/returns', icon: 'fa-solid fa-rotate-left' },
-      { name: 'Coupons & Offers', routerLink: '/offers', icon: 'fa-solid fa-tags', badge: '2 New!' }
+      { name: 'Coupons & Offers', routerLink: '/account/coupons', icon: 'fa-solid fa-tags', badge: '2 New!' }
     ]
   },
   {
     title: 'Preferences & Support',
     items: [
       { name: 'Notifications', routerLink: '/account/notifications', icon: 'fa-regular fa-bell' },
-      { name: 'Customer Support', routerLink: '/support', icon: 'fa-solid fa-headset' },
+      { name: 'Customer Support', routerLink: '/account/support', icon: 'fa-solid fa-headset' },
       { name: 'Account Settings', routerLink: '/account/settings', icon: 'fa-solid fa-gear' }
     ]
   }
@@ -145,11 +141,6 @@ export class HeaderComponent implements OnInit {
 
   }
 
-  activeMenuItem(urlName: string) {
-    this.activeItemName = urlName;
-    this.routes.navigateByUrl('/' + urlName);
-  }
-
   toggleProfileDetail() {
     this.isProfileModelOpen = !this.isProfileModelOpen;
   }
@@ -181,11 +172,6 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  selectMenu(menu: string, routerLink: string): void {
-    this.activeMenu = menu;
-    this.isProfileModelOpen = false;
-    this.routes.navigateByUrl(routerLink);
-  }
 }
 
 export interface UserDetailModel {
@@ -193,13 +179,6 @@ export interface UserDetailModel {
   userRoll: string;
 }
 
-
-interface Category {
-  title: string;
-  link: string;
-  className: string;
-  image: string;
-}
 
 interface MenuItem {
   routerLink: string;

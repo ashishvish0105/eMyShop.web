@@ -446,14 +446,6 @@ export class PersonalProfileComponent implements OnInit {
     this.requestAccountDeletion();
   }
 
-  signOut(): void {
-    // TODO: Connect your authentication sign-out method.
-
-    this.showToast(
-      'Connect this button to your authentication sign-out method.'
-    );
-  }
-
   private showToast(message: string): void {
     this.snackbarService.success(message);
   }

@@ -1,5 +1,5 @@
 
-<header #headerScroll class="main-header">
+<header class="main-header">
   <div class="container-fluid header-container">
 
     <nav class="navbar navbar-expand-lg">
@@ -34,12 +34,13 @@
           @for (item of menuNameList; track item.menuId) {
           <li
             class="nav-item"
-            [class.active]="activeItemName === item.routerLink"
-            (click)="activeMenuItem(item.routerLink); isMobileMenuOpen = false">
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="isMobileMenuOpen = false">
 
-            <span class="nav-link">
+            <a class="nav-link" [routerLink]="['/', item.routerLink]">
               {{ item.menuName }}
-            </span>
+            </a>
 
           </li>
           }
@@ -179,7 +180,7 @@
 
       <div class="membership-footer">
         <span>Next Reward: $15 Discount</span>
-        <a href="#">View Perks</a>
+        <a routerLink="/account/coupons" (click)="closeProfileDetail()">View Perks</a>
       </div>
 
     </div>
@@ -194,12 +195,13 @@
 
       @for (item of section.items; track item.name) {
 
-      <button
+      <a
         class="menu-item"
-        type="button"
-        [class.active]="activeMenu === item.name"
-        [attr.aria-current]="activeMenu === item.name ? 'page' : null"
-        (click)="selectMenu(item.name,item.routerLink)">
+        [routerLink]="item.routerLink"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        (click)="closeProfileDetail()">
 
         <span class="menu-item-left">
 
@@ -217,7 +219,7 @@
         <i class="fa-solid fa-chevron-right menu-arrow"></i>
         }
 
-      </button>
+      </a>
 
       }
 
@@ -246,8 +248,9 @@
       </p>
 
       <!-- Action Link -->
-      <a href="#"
+      <a routerLink="/account/returns"
         class="d-inline-flex align-items-center gap-1 text-decoration-none fw-semibold pt-1"
+        (click)="closeProfileDetail()"
         style="color: #a5b4fc; font-size: 12px;">
 
         Start a Quick Exchange

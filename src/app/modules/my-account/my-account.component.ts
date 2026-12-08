@@ -1,11 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { SnackbarService } from '../../shared/services/snackbar.service';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthGuardService } from '../../core/guards/auth-guard.service';
 @Component({
   selector: 'app-my-account',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './my-account.component.html',
   styleUrl: './my-account.component.scss'
 })
@@ -109,8 +110,13 @@ export class MyAccountComponent  {
     showDeleteConfirmation = false;
     private snackbarService = inject(SnackbarService);
     private router = inject(Router)
+    private authGuardService = inject(AuthGuardService);
 
     private originalProfile: CustomerProfile | null = null;
+
+    signOut(): void {
+      this.authGuardService.logout();
+    }
 
     get fullName(): string {
       return `${this.profile.firstName} ${this.profile.lastName}`.trim();
