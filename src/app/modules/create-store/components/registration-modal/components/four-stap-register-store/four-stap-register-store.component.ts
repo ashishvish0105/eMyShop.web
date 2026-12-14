@@ -14,6 +14,14 @@ export interface StoreCategory {
   popular?: boolean;
 }
 
+export interface PaymentMethodOption {
+  id: 'cash' | 'card' | 'upi' | 'wallet';
+  title: string;
+  subtitle: string;
+  description: string;
+  icon: string;
+}
+
 @Component({
   selector: 'app-four-stap-register-store',
   standalone: true,
@@ -44,6 +52,7 @@ export class FourStapRegisterStoreComponent implements OnInit {
   readonly isSubmitted = signal(false);
   readonly submitSuccess = signal('');
   readonly submitError = signal('');
+  readonly paymentError = signal('');
 
   readonly categories: StoreCategory[] = [
     { id: 'electronics', title: 'Electronics', description: 'Smartphones, laptops, smart home devices, and accessories.', icon: 'fa-solid fa-laptop', subtitle: 'Popular choice', popular: true },
@@ -62,7 +71,15 @@ export class FourStapRegisterStoreComponent implements OnInit {
     { id: 1, title: 'Category' },
     { id: 2, title: 'Store Info' },
     { id: 3, title: 'Location & Contact' },
-    { id: 4, title: 'Review & Launch' }
+    { id: 4, title: 'Payments' },
+    { id: 5, title: 'Review & Launch' }
+  ];
+
+  readonly paymentMethods: PaymentMethodOption[] = [
+    { id: 'cash', title: 'Cash', subtitle: 'In-store', description: 'Accept cash payments at the counter.', icon: 'fa-solid fa-money-bill-wave' },
+    { id: 'card', title: 'Debit / Credit Card', subtitle: 'Online & in-store', description: 'Accept secure card payments at checkout.', icon: 'fa-solid fa-credit-card' },
+    { id: 'upi', title: 'UPI', subtitle: 'Popular in India', description: 'Accept instant UPI payments using a QR or payment link.', icon: 'fa-solid fa-mobile-screen-button' },
+    { id: 'wallet', title: 'Digital Wallet', subtitle: 'Online wallet', description: 'Accept supported customer digital wallets.', icon: 'fa-solid fa-wallet' }
   ];
 
   readonly filteredCategories = computed(() => {
@@ -75,7 +92,7 @@ export class FourStapRegisterStoreComponent implements OnInit {
 
   readonly categoryCount = computed(() => this.filteredCategories().length);
   readonly selectedCategoryData = computed(() => this.selectedCategory());
-  readonly progressWidth = computed(() => `${((this.currentStep() - 1) / 3) * 100}%`);
+  readonly progressWidth = computed(() => `${((this.currentStep() - 1) / 4) * 100}%`);
 
   readonly storeForm = this.fb.group({
     storeName: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(60)]],
@@ -99,12 +116,45 @@ export class FourStapRegisterStoreComponent implements OnInit {
     storePickup: [false]
   });
 
+  readonly paymentForm = this.fb.group({
+    cash: [false],
+    card: [false],
+    upi: [true],
+    wallet: [false],
+    currency: ['INR', Validators.required],
+    generateQr: [true],
+    digitalReceipts: [true]
+  });
+
   get f() { return this.storeForm.controls; }
   get l() { return this.locationForm.controls; }
   get previewName(): string { return this.storeForm.controls.storeName.value?.trim() || 'My Online Store'; }
   get previewTagline(): string { return this.storeForm.controls.tagline.value?.trim() || 'Online Store Tagline'; }
   get previewDescription(): string { return this.storeForm.controls.description.value?.trim() || 'Add your store description here.'; }
   get descriptionCount(): number { return this.storeForm.controls.description.value?.length ?? 0; }
+  get paymentCount(): number {
+    return this.paymentMethods.filter(method =>
+      this.paymentForm.controls[method.id].value === true
+    ).length;
+  }
+  get activePaymentMethods(): PaymentMethodOption[] {
+    return this.paymentMethods.filter(method =>
+      this.paymentForm.controls[method.id].value === true
+    );
+  }
+  get enabledPaymentTitles(): string {
+    return this.activePaymentMethods.map(method => method.title).join(', ');
+  }
+  get previewTotal(): string {
+    const currency = this.paymentForm.controls.currency.value ?? 'INR';
+    const labels: Record<string, string> = {
+      INR: '₹1,499.00',
+      USD: '$149.00',
+      EUR: '€149.00',
+      GBP: '£149.00'
+    };
+    return labels[currency] ?? labels['INR'];
+  }
 
   ngOnInit(): void {
     this.loadDraft();
@@ -127,7 +177,7 @@ export class FourStapRegisterStoreComponent implements OnInit {
   }
 
   goToStep(step: number): void {
-    if (step < 1 || step > 4 || this.isSubmitting()) return;
+    if (step < 1 || step > 5 || this.isSubmitting()) return;
 
     if (step <= this.currentStep()) {
       this.currentStep.set(step);
@@ -153,6 +203,19 @@ export class FourStapRegisterStoreComponent implements OnInit {
       } else {
         this.currentStep.set(4);
       }
+    } else if (step === 5 && this.selectedCategory()) {
+      if (this.storeForm.invalid) {
+        this.storeForm.markAllAsTouched();
+        this.currentStep.set(2);
+      } else if (this.locationForm.invalid) {
+        this.locationForm.markAllAsTouched();
+        this.currentStep.set(3);
+      } else if (this.paymentCount === 0) {
+        this.paymentError.set('Enable at least one payment method.');
+        this.currentStep.set(4);
+      } else {
+        this.currentStep.set(5);
+      }
     }
   }
 
@@ -175,14 +238,25 @@ export class FourStapRegisterStoreComponent implements OnInit {
   backToStoreInfo(): void { this.currentStep.set(2); }
 
   continueToReview(): void {
+    if (this.paymentCount === 0) {
+      this.paymentError.set('Enable at least one payment method.');
+      return;
+    }
+    this.paymentError.set('');
+    this.currentStep.set(5);
+  }
+
+  continueToPayment(): void {
     if (this.locationForm.invalid) {
       this.locationForm.markAllAsTouched();
       return;
     }
+    this.paymentError.set('');
     this.currentStep.set(4);
   }
 
   backToLocation(): void { this.currentStep.set(3); }
+  backToPayment(): void { this.currentStep.set(4); }
 
   getCurrentLocation(): void {
     this.locationError.set('');
@@ -236,6 +310,7 @@ export class FourStapRegisterStoreComponent implements OnInit {
       category: this.selectedCategory(),
       storeInfo: this.storeForm.getRawValue(),
       locationInfo: this.locationForm.getRawValue(),
+      paymentInfo: this.paymentForm.getRawValue(),
       gps: {
         enabled: this.gpsEnabled(),
         latitude: this.latitude(),
@@ -268,18 +343,30 @@ export class FourStapRegisterStoreComponent implements OnInit {
       if (draft.locationInfo && typeof draft.locationInfo === 'object') {
         this.locationForm.patchValue(draft.locationInfo);
       }
+      if (draft.paymentInfo && typeof draft.paymentInfo === 'object') {
+        this.paymentForm.patchValue(draft.paymentInfo);
+      }
       if (draft.gps && typeof draft.gps === 'object') {
         this.gpsEnabled.set(draft.gps.enabled === true);
         this.latitude.set(typeof draft.gps.latitude === 'number' ? draft.gps.latitude : null);
         this.longitude.set(typeof draft.gps.longitude === 'number' ? draft.gps.longitude : null);
       }
 
-      let restoredStep = Number.isInteger(draft.currentStep) ? draft.currentStep : 1;
-      if (!this.selectedCategory()) restoredStep = 1;
-      else if (restoredStep >= 3 && this.storeForm.invalid) restoredStep = 2;
-      else if (restoredStep === 4 && this.locationForm.invalid) restoredStep = 3;
-      this.currentStep.set(Math.max(1, Math.min(4, restoredStep)));
-      this.draftStatus.set('Saved draft restored');
+   let restoredStep = Number.isInteger(draft.currentStep)
+  ? draft.currentStep
+  : 1;
+
+if (!this.selectedCategory()) {
+  restoredStep = 1;
+} else if (restoredStep >= 3 && this.storeForm.invalid) {
+  restoredStep = 2;
+} else if (restoredStep >= 4 && this.locationForm.invalid) {
+  restoredStep = 3;
+} else if (restoredStep >= 5 && this.paymentCount === 0) {
+  restoredStep = 4;
+}
+
+this.currentStep.set(Math.max(1, Math.min(5, restoredStep)));
     } catch {
       this.draftStatus.set('Saved draft could not be restored.');
     }
@@ -309,18 +396,34 @@ export class FourStapRegisterStoreComponent implements OnInit {
       this.currentStep.set(3);
       return;
     }
+    if (this.paymentCount === 0) {
+      this.paymentError.set('Enable at least one payment method.');
+      this.currentStep.set(4);
+      return;
+    }
 
-    const registrationData = {
-      category: this.selectedCategory(),
-      storeInfo: this.storeForm.getRawValue(),
-      locationInfo: this.locationForm.getRawValue(),
-      gps: {
-        enabled: this.gpsEnabled(),
-        latitude: this.latitude(),
-        longitude: this.longitude()
-      },
-      submittedAt: new Date().toISOString()
-    };
+const registrationData = {
+  category: this.selectedCategory(),
+
+  storeInfo: this.storeForm.getRawValue(),
+
+  locationInfo: this.locationForm.getRawValue(),
+
+  paymentInfo: {
+    ...this.paymentForm.getRawValue(),
+    enabledMethods: this.activePaymentMethods.map(
+      method => method.id
+    )
+  },
+
+  gps: {
+    enabled: this.gpsEnabled(),
+    latitude: this.latitude(),
+    longitude: this.longitude()
+  },
+
+  submittedAt: new Date().toISOString()
+};
 
     this.isSubmitting.set(true);
     this.http.post(`${environment.BaseUrl}Store/InsertStore`, registrationData).pipe(
@@ -341,6 +444,15 @@ export class FourStapRegisterStoreComponent implements OnInit {
   cancelSetup(): void {
     this.storeForm.reset();
     this.locationForm.reset({ country: 'India', homeDelivery: true, storePickup: false });
+    this.paymentForm.reset({
+      cash: false,
+      card: false,
+      upi: true,
+      wallet: false,
+      currency: 'INR',
+      generateQr: true,
+      digitalReceipts: true
+    });
     this.selectedCategory.set(null);
     this.searchTerm.set('');
     this.currentStep.set(1);

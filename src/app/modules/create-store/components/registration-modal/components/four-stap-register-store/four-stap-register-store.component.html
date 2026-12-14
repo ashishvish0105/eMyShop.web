@@ -6,38 +6,40 @@
           <div class="step-track-active" [style.width]="progressWidth()"></div>
         </div>
         @for (step of stepItems; track step.id) {
-          <button
-            type="button"
-            class="step-item"
-            [class.active]="currentStep() === step.id"
-            [class.completed]="currentStep() > step.id"
-            [attr.aria-current]="currentStep() === step.id ? 'step' : null"
-            (click)="goToStep(step.id)">
-            <span class="step-circle">
-              @if (currentStep() > step.id) {
-                <i class="fa-solid fa-check" aria-hidden="true"></i>
-              } @else {
-                {{ step.id }}
-              }
-            </span>
-            <span>{{ step.title }}</span>
-          </button>
+        <button
+          type="button"
+          class="step-item"
+          [class.active]="currentStep() === step.id"
+          [class.completed]="currentStep() > step.id"
+          [attr.aria-current]="currentStep() === step.id ? 'step' : null"
+          (click)="goToStep(step.id)">
+          <span class="step-circle">
+            @if (currentStep() > step.id) {
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            } @else {
+            {{ step.id }}
+            }
+          </span>
+          <span>{{ step.title }}</span>
+        </button>
         }
       </div>
     </section>
 
     @if (draftStatus()) {
-      <div class="draft-status" role="status">{{ draftStatus() }}</div>
+    <div class="draft-status" role="status">{{ draftStatus() }}</div>
     }
 
     @if (currentStep() === 1) {
-      <ng-container [ngTemplateOutlet]="categoryTemplate"></ng-container>
+    <ng-container [ngTemplateOutlet]="categoryTemplate"></ng-container>
     } @else if (currentStep() === 2) {
-      <ng-container [ngTemplateOutlet]="storeInfoTemplate"></ng-container>
+    <ng-container [ngTemplateOutlet]="storeInfoTemplate"></ng-container>
     } @else if (currentStep() === 3) {
-      <ng-container [ngTemplateOutlet]="locationContactTemplate"></ng-container>
+    <ng-container [ngTemplateOutlet]="locationContactTemplate"></ng-container>
+    } @else if (currentStep() === 4) {
+    <ng-container [ngTemplateOutlet]="paymentTemplate"></ng-container>
     } @else {
-      <ng-container [ngTemplateOutlet]="reviewLaunchTemplate"></ng-container>
+    <ng-container [ngTemplateOutlet]="reviewLaunchTemplate"></ng-container>
     }
   </div>
 </main>
@@ -46,7 +48,8 @@
   <section class="heading-section">
     <div class="heading-content">
       <h1>Choose Your Store Category</h1>
-      <p>Select the category that best describes the products you want to sell.</p>
+      <p>Select the category that best describes the products you want to
+        sell.</p>
     </div>
     <div class="search-section">
       <div class="search-box">
@@ -59,77 +62,89 @@
           (input)="onSearchChange($any($event.target).value)"
           aria-label="Search store categories">
       </div>
-      <span class="available-badge"><strong>{{ categoryCount() }}</strong> Available</span>
+      <span class="available-badge"><strong>{{ categoryCount() }}</strong>
+        Available</span>
     </div>
   </section>
 
   <section class="category-grid" aria-label="Store categories">
     @for (category of filteredCategories(); track category.id) {
-      <article
-        class="category-card"
-        [class.selected-card]="selectedCategory()?.id === category.id"
-        (click)="selectCategory(category)"
-        (keydown.enter)="selectCategory(category)"
-        (keydown.space)="selectCategory(category)"
-        tabindex="0"
-        role="button"
-        [attr.aria-pressed]="selectedCategory()?.id === category.id">
-        <div class="check-pill" [class.checked]="selectedCategory()?.id === category.id">
-          <i class="fa-solid fa-check" aria-hidden="true"></i>
-        </div>
-        <div class="category-card-content">
-          <div class="category-icon" [class.active-icon]="selectedCategory()?.id === category.id">
-            <i [class]="category.icon" aria-hidden="true"></i>
-          </div>
-          <h3>{{ category.title }}</h3>
-          <p>{{ category.description }}</p>
-        </div>
-        <div class="category-card-footer" [class.active-footer]="selectedCategory()?.id === category.id">
-          <span>{{ category.subtitle }}</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </div>
-      </article>
-    } @empty {
-      <div class="empty-state">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <h4>No categories found</h4>
-        <p>Try another search.</p>
-        <button type="button" class="btn btn-outline-primary btn-sm" (click)="onSearchChange('')">Clear Search</button>
+    <article
+      class="category-card"
+      [class.selected-card]="selectedCategory()?.id === category.id"
+      (click)="selectCategory(category)"
+      (keydown.enter)="selectCategory(category)"
+      (keydown.space)="selectCategory(category)"
+      tabindex="0"
+      role="button"
+      [attr.aria-pressed]="selectedCategory()?.id === category.id">
+      <div class="check-pill"
+        [class.checked]="selectedCategory()?.id === category.id">
+        <i class="fa-solid fa-check" aria-hidden="true"></i>
       </div>
+      <div class="category-card-content">
+        <div class="category-icon"
+          [class.active-icon]="selectedCategory()?.id === category.id">
+          <i [class]="category.icon" aria-hidden="true"></i>
+        </div>
+        <h3>{{ category.title }}</h3>
+        <p>{{ category.description }}</p>
+      </div>
+      <div class="category-card-footer"
+        [class.active-footer]="selectedCategory()?.id === category.id">
+        <span>{{ category.subtitle }}</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </div>
+    </article>
+    } @empty {
+    <div class="empty-state">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <h4>No categories found</h4>
+      <p>Try another search.</p>
+      <button type="button" class="btn btn-outline-primary btn-sm"
+        (click)="onSearchChange('')">Clear Search</button>
+    </div>
     }
   </section>
 
   <section class="custom-category-section">
     <div class="custom-category-content">
-      <div class="custom-category-icon"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i></div>
+      <div class="custom-category-icon"><i class="fa-regular fa-lightbulb"
+          aria-hidden="true"></i></div>
       <div class="custom-category-text">
         <h4>Can't find your exact industry?</h4>
         <p>Request a custom template tailored to your business.</p>
         @if (customTemplateRequested()) {
-          <p class="custom-request-status">Custom template request saved for follow-up.</p>
+        <p class="custom-request-status">Custom template request saved for
+          follow-up.</p>
         }
       </div>
     </div>
-    <button type="button" class="btn custom-template-btn" (click)="requestCustomTemplate()">Request Custom Template</button>
+    <button type="button" class="btn custom-template-btn"
+      (click)="requestCustomTemplate()">Request Custom Template</button>
   </section>
 
   <section class="bottom-action-wrapper">
     <div class="bottom-action-bar">
       <div class="bottom-left-actions">
         <button type="button" class="cancel-button" (click)="cancelSetup()">
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Cancel Setup</span>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Cancel
+            Setup</span>
         </button>
-        <button type="button" class="btn save-draft-button" (click)="saveDraft()">Save as Draft</button>
+        <button type="button" class="btn save-draft-button"
+          (click)="saveDraft()">Save as Draft</button>
       </div>
       <div class="bottom-right-actions">
         @if (selectedCategoryData(); as category) {
-          <div class="selected-status d-none d-sm-inline-flex">
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-            <span>Selected: {{ category.title }}</span>
-          </div>
+        <div class="selected-status d-none d-sm-inline-flex">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          <span>Selected: {{ category.title }}</span>
+        </div>
         }
-        <button type="button" class="btn continue-button" [disabled]="!selectedCategory()" (click)="continueToStoreInfo()">
-          <span>Continue to Store Info</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <button type="button" class="btn continue-button"
+          [disabled]="!selectedCategory()" (click)="continueToStoreInfo()">
+          <span>Continue to Store Info</span><i class="fa-solid fa-arrow-right"
+            aria-hidden="true"></i>
         </button>
       </div>
     </div>
@@ -145,7 +160,8 @@
   </section>
 
   <div class="selected-category-recap">
-    <span>Selected Category: <strong>{{ selectedCategory()?.title }}</strong></span>
+    <span>Selected Category: <strong>{{ selectedCategory()?.title
+        }}</strong></span>
     <button type="button" (click)="backToCategory()">Change</button>
   </div>
 
@@ -156,33 +172,44 @@
           <h2>Store Identity</h2>
           <div class="form-field">
             <label for="storeName">Store Name *</label>
-            <input id="storeName" type="text" formControlName="storeName" placeholder="e.g. Acme Studio" class="form-control">
+            <input id="storeName" type="text" formControlName="storeName"
+              placeholder="e.g. Acme Studio" class="form-control">
             @if (f.storeName.touched && f.storeName.invalid) {
-              <small class="text-danger">Store name is required (3–60 characters).</small>
+            <small class="text-danger">Store name is required (3–60
+              characters).</small>
             }
           </div>
           <div class="form-field">
             <label for="tagline">Store Tagline</label>
-            <input id="tagline" type="text" formControlName="tagline" placeholder="Short, punchy one-liner" class="form-control">
+            <input id="tagline" type="text" formControlName="tagline"
+              placeholder="Short, punchy one-liner" class="form-control">
             @if (f.tagline.touched && f.tagline.invalid) {
-              <small class="text-danger">Tagline cannot exceed 100 characters.</small>
+            <small class="text-danger">Tagline cannot exceed 100
+              characters.</small>
             }
           </div>
           <div class="form-field">
             <label for="storeUrl">StoreForge Web Address *</label>
             <div class="url-field">
               <span>storeforge.shop/</span>
-              <input id="storeUrl" type="text" formControlName="storeUrl" placeholder="your-handle" class="form-control">
+              <input id="storeUrl" type="text" formControlName="storeUrl"
+                placeholder="your-handle" class="form-control">
             </div>
             @if (f.storeUrl.touched && f.storeUrl.invalid) {
-              <small class="text-danger">Use lowercase letters, numbers and hyphens only.</small>
+            <small class="text-danger">Use lowercase letters, numbers and
+              hyphens only.</small>
             }
           </div>
           <div class="form-field">
-            <div class="field-label-row"><label for="description">Store Description *</label><span>{{ descriptionCount }} / 300</span></div>
-            <textarea id="description" rows="4" maxlength="300" formControlName="description" placeholder="Describe your store..." class="form-control"></textarea>
+            <div class="field-label-row"><label for="description">Store
+                Description *</label><span>{{ descriptionCount }} /
+                300</span></div>
+            <textarea id="description" rows="4" maxlength="300"
+              formControlName="description" placeholder="Describe your store..."
+              class="form-control"></textarea>
             @if (f.description.touched && f.description.invalid) {
-              <small class="text-danger">Description is required and cannot exceed 300 characters.</small>
+            <small class="text-danger">Description is required and cannot exceed
+              300 characters.</small>
             }
           </div>
         </div>
@@ -190,16 +217,19 @@
           <h2>Primary Contact Details</h2>
           <div class="form-field">
             <label for="businessEmail">Business Email *</label>
-            <input id="businessEmail" type="email" formControlName="businessEmail" placeholder="contact@example.com" class="form-control">
+            <input id="businessEmail" type="email"
+              formControlName="businessEmail" placeholder="contact@example.com"
+              class="form-control">
             @if (f.businessEmail.touched && f.businessEmail.invalid) {
-              <small class="text-danger">Enter a valid business email.</small>
+            <small class="text-danger">Enter a valid business email.</small>
             }
           </div>
           <div class="form-field">
             <label for="phone">Customer Support Line</label>
-            <input id="phone" type="tel" formControlName="phone" placeholder="+1 555 234 8901" class="form-control">
+            <input id="phone" type="tel" formControlName="phone"
+              placeholder="+1 555 234 8901" class="form-control">
             @if (f.phone.touched && f.phone.invalid) {
-              <small class="text-danger">Enter a valid phone number.</small>
+            <small class="text-danger">Enter a valid phone number.</small>
             }
           </div>
         </div>
@@ -211,22 +241,28 @@
         <div class="preview-header">
           <h3>Live Storefront Preview</h3>
           <div class="preview-toggle">
-            <button type="button" [class.active]="previewDevice() === 'desktop'" (click)="setPreviewDevice('desktop')">Desktop</button>
-            <button type="button" [class.active]="previewDevice() === 'mobile'" (click)="setPreviewDevice('mobile')">Mobile</button>
+            <button type="button" [class.active]="previewDevice() === 'desktop'"
+              (click)="setPreviewDevice('desktop')">Desktop</button>
+            <button type="button" [class.active]="previewDevice() === 'mobile'"
+              (click)="setPreviewDevice('mobile')">Mobile</button>
           </div>
         </div>
-        <div class="storefront-preview" [class.mobile-preview]="previewDevice() === 'mobile'">
+        <div class="storefront-preview"
+          [class.mobile-preview]="previewDevice() === 'mobile'">
           <div class="preview-banner"><span>{{ previewName }}</span></div>
           <div class="preview-content">
             <div class="preview-store-row">
-              <div class="preview-avatar">{{ previewName.charAt(0).toUpperCase() }}</div>
-              <div><h4>{{ previewName }}</h4><p>{{ selectedCategory()?.title }}</p></div>
+              <div class="preview-avatar">{{ previewName.charAt(0).toUpperCase()
+                }}</div>
+              <div><h4>{{ previewName }}</h4><p>{{ selectedCategory()?.title
+                  }}</p></div>
             </div>
             <p class="preview-tagline">{{ previewTagline }}</p>
             <p class="preview-description">{{ previewDescription }}</p>
             <div class="featured-preview">
               <h5>Featured Products</h5>
-              <div class="preview-products"><span></span><span></span><span></span></div>
+              <div
+                class="preview-products"><span></span><span></span><span></span></div>
             </div>
           </div>
         </div>
@@ -236,12 +272,17 @@
 
   <div class="wizard-action-bar">
     <div class="bottom-left-actions">
-      <button type="button" class="cancel-button" (click)="cancelSetup()">Cancel</button>
-      <button type="button" class="btn save-draft-button" (click)="saveDraft()">Save as Draft</button>
+      <button type="button" class="cancel-button"
+        (click)="cancelSetup()">Cancel</button>
+      <button type="button" class="btn save-draft-button"
+        (click)="saveDraft()">Save as Draft</button>
     </div>
     <div class="bottom-right-actions">
-      <button type="button" class="back-button" (click)="backToCategory()"><i class="fa-solid fa-arrow-left"></i>Back</button>
-      <button type="button" class="continue-button" (click)="continueToLocation()">Continue to Location &amp; Contact<i class="fa-solid fa-arrow-right"></i></button>
+      <button type="button" class="back-button" (click)="backToCategory()"><i
+          class="fa-solid fa-arrow-left"></i>Back</button>
+      <button type="button" class="continue-button"
+        (click)="continueToLocation()">Continue to Location &amp; Contact<i
+          class="fa-solid fa-arrow-right"></i></button>
     </div>
   </div>
 </ng-template>
@@ -323,11 +364,11 @@
               (click)="getCurrentLocation()">
 
               @if (isGettingLocation()) {
-                <i class="fa-solid fa-spinner fa-spin"></i>
-                Detecting...
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              Detecting...
               } @else {
-                <i class="fa-solid fa-location-dot"></i>
-                Detect Location
+              <i class="fa-solid fa-location-dot"></i>
+              Detect Location
               }
 
             </button>
@@ -337,68 +378,68 @@
           <!-- GPS SUCCESS -->
           @if (locationSuccess()) {
 
-            <div class="location-message success" role="status">
+          <div class="location-message success" role="status">
 
-              <i class="fa-solid fa-circle-check"></i>
+            <i class="fa-solid fa-circle-check"></i>
 
-              {{ locationSuccess() }}
+            {{ locationSuccess() }}
 
-            </div>
+          </div>
 
           }
 
           <!-- GPS ERROR -->
           @if (locationError()) {
 
-            <div class="location-message error" role="alert">
+          <div class="location-message error" role="alert">
 
-              <i class="fa-solid fa-circle-exclamation"></i>
+            <i class="fa-solid fa-circle-exclamation"></i>
 
-              {{ locationError() }}
+            {{ locationError() }}
 
-            </div>
+          </div>
 
           }
 
           <!-- GPS COORDINATES -->
           @if (gpsEnabled()) {
 
-            <div class="gps-coordinate-panel">
+          <div class="gps-coordinate-panel">
 
-              <div class="gps-header">
+            <div class="gps-header">
 
-                <span>
-                  <i class="fa-solid fa-satellite-dish"></i>
-                  Current GPS Coordinates
-                </span>
+              <span>
+                <i class="fa-solid fa-satellite-dish"></i>
+                Current GPS Coordinates
+              </span>
 
-                <button
-                  type="button"
-                  class="clear-gps-button"
-                  (click)="clearGPSLocation()">
+              <button
+                type="button"
+                class="clear-gps-button"
+                (click)="clearGPSLocation()">
 
-                  <i class="fa-solid fa-xmark"></i>
-                  Clear GPS
+                <i class="fa-solid fa-xmark"></i>
+                Clear GPS
 
-                </button>
+              </button>
 
+            </div>
+
+            <div class="gps-coordinate-grid">
+
+              <div>
+                <span>LATITUDE</span>
+                <strong>{{ latitude() | number:'1.4-6' }}°</strong>
               </div>
 
-              <div class="gps-coordinate-grid">
-
-                <div>
-                  <span>LATITUDE</span>
-                  <strong>{{ latitude() | number:'1.4-6' }}°</strong>
-                </div>
-
-                <div>
-                  <span>LONGITUDE</span>
-                  <strong>{{ longitude() | number:'1.4-6' }}°</strong>
-                </div>
-
+              <div>
+                <span>LONGITUDE</span>
+                <strong>{{ longitude() | number:'1.4-6' }}°</strong>
               </div>
 
             </div>
+
+          </div>
 
           }
 
@@ -430,9 +471,9 @@
               </select>
 
               @if (l.country.touched && l.country.invalid) {
-                <small class="text-danger">
-                  Please select a country.
-                </small>
+              <small class="text-danger">
+                Please select a country.
+              </small>
               }
 
             </div>
@@ -451,9 +492,9 @@
                 placeholder="e.g. Gujarat">
 
               @if (l.state.touched && l.state.invalid) {
-                <small class="text-danger">
-                  State is required.
-                </small>
+              <small class="text-danger">
+                State is required.
+              </small>
               }
 
             </div>
@@ -475,9 +516,9 @@
               placeholder="Enter your street address">
 
             @if (l.address.touched && l.address.invalid) {
-              <small class="text-danger">
-                Please enter a valid street address.
-              </small>
+            <small class="text-danger">
+              Please enter a valid street address.
+            </small>
             }
 
           </div>
@@ -516,9 +557,9 @@
                 placeholder="e.g. Ahmedabad">
 
               @if (l.city.touched && l.city.invalid) {
-                <small class="text-danger">
-                  City is required.
-                </small>
+              <small class="text-danger">
+                City is required.
+              </small>
               }
 
             </div>
@@ -537,9 +578,9 @@
                 placeholder="Postal code">
 
               @if (l.postalCode.touched && l.postalCode.invalid) {
-                <small class="text-danger">
-                  Postal code is required.
-                </small>
+              <small class="text-danger">
+                Postal code is required.
+              </small>
               }
 
             </div>
@@ -582,9 +623,9 @@
               placeholder="Enter contact person's name">
 
             @if (l.contactPerson.touched && l.contactPerson.invalid) {
-              <small class="text-danger">
-                Contact person is required.
-              </small>
+            <small class="text-danger">
+              Contact person is required.
+            </small>
             }
 
           </div>
@@ -604,9 +645,9 @@
               placeholder="+91 98765 43210">
 
             @if (l.contactPhone.touched && l.contactPhone.invalid) {
-              <small class="text-danger">
-                Enter a valid phone number.
-              </small>
+            <small class="text-danger">
+              Enter a valid phone number.
+            </small>
             }
 
           </div>
@@ -747,7 +788,7 @@
       <button
         type="button"
         class="back-button"
-        (click)="backToStoreInfo()">
+        (click)="backToLocation()">
 
         <i class="fa-solid fa-arrow-left"></i>
         Back
@@ -757,9 +798,323 @@
       <button
         type="button"
         class="continue-button"
+        (click)="continueToPayment()">
+
+        Continue to Payments
+        <i class="fa-solid fa-arrow-right"></i>
+
+      </button>
+
+    </div>
+
+  </section>
+
+</ng-template>
+
+<ng-template #paymentTemplate>
+
+  <!-- PAGE HEADING -->
+  <section class="heading-section">
+    <div class="heading-content">
+      <h1>Available Payment Methods</h1>
+      <p>
+        Select the payment methods you want to accept in your store.
+      </p>
+    </div>
+  </section>
+
+  <div class="payment-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="payment-form-column">
+
+      <!-- PAYMENT METHODS -->
+      <section class="wizard-panel">
+
+        <div class="panel-heading">
+          <div class="panel-icon">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+
+          <div>
+            <h2>In-Store & Online Payment Methods</h2>
+            <p>Choose the payment options available at checkout.</p>
+          </div>
+
+          <span class="required-badge">
+            {{ paymentCount }} of 4 enabled
+          </span>
+        </div>
+
+        <form [formGroup]="paymentForm">
+
+          <div class="payment-method-grid">
+
+            @for (method of paymentMethods; track method.id) {
+
+            <label
+              class="payment-method-card"
+              [class.payment-selected]="paymentForm.get(method.id)?.value">
+
+              <div class="payment-method-header">
+
+                <div class="payment-method-info">
+
+                  <div class="payment-method-icon">
+                    <i [class]="method.icon" aria-hidden="true"></i>
+                  </div>
+
+                  <div>
+                    <h3>{{ method.title }}</h3>
+                    <span>{{ method.subtitle }}</span>
+                  </div>
+
+                </div>
+
+                <input
+                  type="checkbox"
+                  class="payment-checkbox"
+                  [formControlName]="method.id"
+                  [attr.aria-label]="'Enable ' + method.title">
+
+              </div>
+
+              <p>{{ method.description }}</p>
+
+            </label>
+
+            }
+
+          </div>
+
+          @if (paymentError()) {
+          <div class="payment-error" role="alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            {{ paymentError() }}
+          </div>
+          }
+
+        </form>
+
+      </section>
+
+      <!-- PAYMENT PREFERENCES -->
+      <section class="wizard-panel">
+
+        <div class="panel-heading">
+
+          <div class="panel-icon">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+
+          <div>
+            <h2>Payment Preferences</h2>
+            <p>Configure currency and checkout preferences.</p>
+          </div>
+
+        </div>
+
+        <form [formGroup]="paymentForm">
+
+          <!-- CURRENCY -->
+          <div class="payment-preference-row">
+
+            <div>
+              <label for="paymentCurrency">Default Currency</label>
+              <p>
+                Primary currency displayed on product prices and receipts.
+              </p>
+            </div>
+
+            <select
+              id="paymentCurrency"
+              class="form-select payment-currency-select"
+              formControlName="currency">
+
+              <option value="INR">INR (₹) - Indian Rupee</option>
+              <option value="USD">USD ($) - US Dollar</option>
+              <option value="EUR">EUR (€) - Euro</option>
+              <option value="GBP">GBP (£) - British Pound</option>
+
+            </select>
+
+          </div>
+
+          <!-- QR CODE -->
+          <div class="payment-preference-row">
+
+            <div>
+              <strong>Generate In-Store QR Code</strong>
+              <p>
+                Automatically create a printable counter QR for UPI payments.
+              </p>
+            </div>
+
+            <label class="payment-switch">
+              <input type="checkbox" formControlName="generateQr">
+              <span class="payment-switch-slider"></span>
+            </label>
+
+          </div>
+
+          <!-- DIGITAL RECEIPTS -->
+          <div class="payment-preference-row">
+
+            <div>
+              <strong>Send Digital Receipts</strong>
+              <p>
+                Deliver transaction receipts via SMS or email.
+              </p>
+            </div>
+
+            <label class="payment-switch">
+              <input type="checkbox" formControlName="digitalReceipts">
+              <span class="payment-switch-slider"></span>
+            </label>
+
+          </div>
+
+        </form>
+
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="payment-preview-column">
+
+      <!-- CHECKOUT PREVIEW -->
+      <section class="wizard-panel checkout-preview-panel">
+
+        <div class="checkout-preview-heading">
+          <h2>Checkout Payment Preview</h2>
+
+          <span class="available-badge">
+            {{ paymentCount }} active
+          </span>
+        </div>
+
+        <div class="checkout-preview">
+
+          <div class="checkout-browser">
+            <div class="browser-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <small>storeforge.shop/checkout</small>
+          </div>
+
+          <div class="checkout-total">
+            <span>Sample Order Total</span>
+            <strong>{{ previewTotal }}</strong>
+          </div>
+
+          <p class="checkout-label">Select payment method</p>
+
+          <div class="checkout-method-list">
+
+            @for (method of activePaymentMethods; track method.id) {
+
+            <div class="checkout-method">
+
+              <div>
+                <i [class]="method.icon"></i>
+                <span>{{ method.title }}</span>
+              </div>
+
+              <i class="fa-solid fa-circle-check selected-payment-icon"></i>
+
+            </div>
+
+            } @empty {
+
+            <div class="empty-payment-preview">
+              <i class="fa-solid fa-wallet"></i>
+              <p>No payment methods selected.</p>
+              <small>Enable at least one payment method.</small>
+            </div>
+
+            }
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- SECURITY INFORMATION -->
+      <section class="wizard-panel payment-security-panel">
+
+        <div class="panel-heading">
+          <div class="panel-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+
+          <div>
+            <h2>Secure & Instant</h2>
+          </div>
+        </div>
+
+        <p>
+          Payment processing will be handled through your configured
+          payment gateway. You can configure gateway credentials
+          from your Store Dashboard.
+        </p>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+  <!-- ACTION BAR -->
+  <section class="wizard-action-bar">
+
+    <div class="bottom-left-actions">
+
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="cancelSetup()">
+
+        <i class="fa-solid fa-xmark"></i>
+        Cancel Setup
+
+      </button>
+
+      <button
+        type="button"
+        class="save-draft-button"
+        (click)="saveDraft()">
+
+        <i class="fa-solid fa-floppy-disk"></i>
+        Save as Draft
+
+      </button>
+
+    </div>
+
+    <div class="bottom-right-actions">
+
+      <button
+        type="button"
+        class="back-button"
+        (click)="backToLocation()">
+
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+
+      </button>
+
+      <button
+        type="button"
+        class="continue-button"
+        [disabled]="paymentCount === 0"
         (click)="continueToReview()">
 
-        Review & Launch
+        Continue to Review
         <i class="fa-solid fa-arrow-right"></i>
 
       </button>
@@ -796,26 +1151,26 @@
   <!-- SUCCESS MESSAGE -->
   @if (submitSuccess()) {
 
-    <div class="submit-alert success" role="status">
+  <div class="submit-alert success" role="status">
 
-      <i class="fa-solid fa-circle-check"></i>
+    <i class="fa-solid fa-circle-check"></i>
 
-      {{ submitSuccess() }}
+    {{ submitSuccess() }}
 
-    </div>
+  </div>
 
   }
 
   <!-- ERROR MESSAGE -->
   @if (submitError()) {
 
-    <div class="submit-alert error" role="alert">
+  <div class="submit-alert error" role="alert">
 
-      <i class="fa-solid fa-circle-exclamation"></i>
+    <i class="fa-solid fa-circle-exclamation"></i>
 
-      {{ submitError() }}
+    {{ submitError() }}
 
-    </div>
+  </div>
 
   }
 
@@ -850,22 +1205,22 @@
 
         @if (selectedCategory(); as category) {
 
-          <div class="review-category">
+        <div class="review-category">
 
-            <div class="review-category-icon">
-              <i [class]="category.icon"></i>
-            </div>
-
-            <div>
-              <h3>{{ category.title }}</h3>
-              <p>{{ category.description }}</p>
-            </div>
-
+          <div class="review-category-icon">
+            <i [class]="category.icon"></i>
           </div>
+
+          <div>
+            <h3>{{ category.title }}</h3>
+            <p>{{ category.description }}</p>
+          </div>
+
+        </div>
 
         } @else {
 
-          <p>No category selected.</p>
+        <p>No category selected.</p>
 
         }
 
@@ -1009,10 +1364,10 @@
             <dt>GPS Location</dt>
             <dd>
               @if (gpsEnabled()) {
-                {{ latitude() | number:'1.4-6' }},
-                {{ longitude() | number:'1.4-6' }}
+              {{ latitude() | number:'1.4-6' }},
+              {{ longitude() | number:'1.4-6' }}
               } @else {
-                Manual Address
+              Manual Address
               }
             </dd>
           </div>
@@ -1020,6 +1375,65 @@
         </dl>
 
       </section>
+
+
+<!-- PAYMENT REVIEW -->
+<section class="wizard-panel review-panel">
+
+  <div class="review-panel-header">
+
+    <h2>
+      <i class="fa-solid fa-credit-card"></i>
+      Payment Methods
+    </h2>
+
+    <button
+      type="button"
+      class="edit-button"
+      (click)="goToStep(4)">
+
+      <i class="fa-solid fa-pen"></i>
+      Edit
+
+    </button>
+
+  </div>
+
+  <dl>
+
+    <div>
+      <dt>Enabled Payment Methods</dt>
+      <dd>
+        @if (activePaymentMethods.length > 0) {
+          {{ enabledPaymentTitles }}
+        } @else {
+          No payment methods selected
+        }
+      </dd>
+    </div>
+
+    <div>
+      <dt>Default Currency</dt>
+      <dd>{{ paymentForm.controls.currency.value }}</dd>
+    </div>
+
+    <div>
+      <dt>Generate In-Store QR</dt>
+      <dd>
+        {{ paymentForm.controls.generateQr.value ? 'Enabled' : 'Disabled' }}
+      </dd>
+    </div>
+
+    <div>
+      <dt>Digital Receipts</dt>
+      <dd>
+        {{ paymentForm.controls.digitalReceipts.value ? 'Enabled' : 'Disabled' }}
+      </dd>
+    </div>
+
+  </dl>
+
+</section>
 
     </div>
 
@@ -1060,18 +1474,19 @@
       <div class="launch-ready">
 
         @if (
-          selectedCategory() &&
-          storeForm.valid &&
-          locationForm.valid
+        selectedCategory() &&
+        storeForm.valid &&
+        locationForm.valid &&
+        paymentCount > 0
         ) {
 
-          <i class="fa-solid fa-circle-check"></i>
-          Ready for submission
+        <i class="fa-solid fa-circle-check"></i>
+        Ready for submission
 
         } @else {
 
-          <i class="fa-solid fa-circle-exclamation"></i>
-          Complete required fields
+        <i class="fa-solid fa-circle-exclamation"></i>
+        Complete required fields
 
         }
 
@@ -1118,7 +1533,7 @@
       <button
         type="button"
         class="back-button"
-        (click)="backToLocation()">
+        (click)="backToPayment()">
 
         <i class="fa-solid fa-arrow-left"></i>
         Back
@@ -1133,24 +1548,25 @@
           isSubmitted() ||
           !selectedCategory() ||
           storeForm.invalid ||
-          locationForm.invalid
+          locationForm.invalid ||
+          paymentCount === 0
         "
         (click)="submitRegistration()">
 
         @if (isSubmitting()) {
 
-          <i class="fa-solid fa-spinner fa-spin"></i>
-          Submitting...
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Submitting...
 
         } @else if (isSubmitted()) {
 
-          <i class="fa-solid fa-check"></i>
-          Submitted
+        <i class="fa-solid fa-check"></i>
+        Submitted
 
         } @else {
 
-          <i class="fa-solid fa-rocket"></i>
-          Launch My Store
+        <i class="fa-solid fa-rocket"></i>
+        Launch My Store
 
         }
 
