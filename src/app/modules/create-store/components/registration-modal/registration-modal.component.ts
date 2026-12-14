@@ -37,9 +37,29 @@ interface StoreCategory {
 })
 export class RegistrationModalComponent {
   private fb = inject(FormBuilder);
+  private readonly router = inject(Router);
 
   isSubmitted = false;
   registeredShopName = '';
+
+  onRegistrationSubmitted(registration: any): void {
+    const summary = {
+      shopName: registration?.storeInfo?.storeName?.trim() || '',
+      categoryName: registration?.category?.title?.trim() || '',
+      registrationId: registration?.registrationId?.trim() || ''
+    };
+
+    try {
+      sessionStorage.setItem(
+        'emyshop.registration-success',
+        JSON.stringify(summary)
+      );
+    } catch {}
+
+    void this.router.navigate(['/store/registration-success'], {
+      state: { registrationSuccess: summary }
+    });
+  }
 
   // categories = [
   //   'Grocery & Specialty Food',

@@ -622,10 +622,21 @@ const registrationData = {
     this.http.post(`${environment.BaseUrl}Store/InsertStore`, formData).pipe(
       finalize(() => this.isSubmitting.set(false))
     ).subscribe({
-      next: () => {
+      next: (response: any) => {
         this.isSubmitted.set(true);
         this.submitSuccess.set('Your store registration was submitted successfully.');
-        this.registrationSubmitted.emit(registrationData);
+        const registrationId =
+          response?.id ??
+          response?.storeId ??
+          response?.registrationId ??
+          response?.data?.id ??
+          response?.data?.storeId ??
+          response?.data?.registrationId;
+
+        this.registrationSubmitted.emit({
+          ...registrationData,
+          registrationId: registrationId != null ? String(registrationId) : undefined
+        });
         try { localStorage.removeItem('storeforge-draft'); } catch {}
       },
       error: () => {
