@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, computed, inject, OnInit, signal, output } from '@angular/core';
+import { Component, computed, inject, OnInit, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { environment } from '../../../../../../../environments/environment';
@@ -25,18 +25,25 @@ export class FourStapRegisterStoreComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly http = inject(HttpClient);
 
-  readonly registrationCompleted = output<any>();
+  readonly categorySelected = output<StoreCategory>();
+  readonly registrationSubmitted = output<any>();
+
   readonly currentStep = signal(1);
-  readonly totalSteps = 4;
   readonly selectedCategory = signal<StoreCategory | null>(null);
   readonly searchTerm = signal('');
   readonly previewDevice = signal<'desktop' | 'mobile'>('desktop');
-  readonly isSubmitting = signal(false);
-  readonly isSubmitted = signal(false);
-  readonly submitError = signal('');
-  readonly submitSuccess = signal('');
   readonly draftStatus = signal('');
   readonly customTemplateRequested = signal(false);
+  readonly isGettingLocation = signal(false);
+  readonly gpsEnabled = signal(false);
+  readonly latitude = signal<number | null>(null);
+  readonly longitude = signal<number | null>(null);
+  readonly locationError = signal('');
+  readonly locationSuccess = signal('');
+  readonly isSubmitting = signal(false);
+  readonly isSubmitted = signal(false);
+  readonly submitSuccess = signal('');
+  readonly submitError = signal('');
 
   readonly categories: StoreCategory[] = [
     { id: 'electronics', title: 'Electronics', description: 'Smartphones, laptops, smart home devices, and accessories.', icon: 'fa-solid fa-laptop', subtitle: 'Popular choice', popular: true },
@@ -51,15 +58,24 @@ export class FourStapRegisterStoreComponent implements OnInit {
     { id: 'health', title: 'Health & Wellness', description: 'Vitamins, nutritional supplements, and fitness trackers.', icon: 'fa-solid fa-heart-pulse', subtitle: 'Vitality & Care' }
   ];
 
+  readonly stepItems = [
+    { id: 1, title: 'Category' },
+    { id: 2, title: 'Store Info' },
+    { id: 3, title: 'Location & Contact' },
+    { id: 4, title: 'Review & Launch' }
+  ];
+
   readonly filteredCategories = computed(() => {
     const search = this.searchTerm().trim().toLowerCase();
     if (!search) return this.categories;
     return this.categories.filter(category =>
-      `${category.title} ${category.description}`.toLowerCase().includes(search));
+      `${category.title} ${category.description}`.toLowerCase().includes(search)
+    );
   });
 
   readonly categoryCount = computed(() => this.filteredCategories().length);
   readonly selectedCategoryData = computed(() => this.selectedCategory());
+  readonly progressWidth = computed(() => `${((this.currentStep() - 1) / 3) * 100}%`);
 
   readonly storeForm = this.fb.group({
     storeName: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(60)]],
@@ -71,16 +87,16 @@ export class FourStapRegisterStoreComponent implements OnInit {
   });
 
   readonly locationForm = this.fb.group({
-    address: ['', Validators.required],
+    address: ['', [Validators.required, Validators.minLength(5)]],
     apartment: [''],
     city: ['', Validators.required],
     state: ['', Validators.required],
-    postalCode: ['', Validators.required],
+    postalCode: ['', [Validators.required, Validators.minLength(3)]],
     country: ['India', Validators.required],
     contactPerson: ['', Validators.required],
     contactPhone: ['', [Validators.required, Validators.pattern(/^[0-9+\-\s()]{7,20}$/)]],
     homeDelivery: [true],
-    storePickup: [true]
+    storePickup: [false]
   });
 
   get f() { return this.storeForm.controls; }
@@ -90,21 +106,16 @@ export class FourStapRegisterStoreComponent implements OnInit {
   get previewDescription(): string { return this.storeForm.controls.description.value?.trim() || 'Add your store description here.'; }
   get descriptionCount(): number { return this.storeForm.controls.description.value?.length ?? 0; }
 
-  readonly stepItems = [
-    { id: 1, title: 'Category' },
-    { id: 2, title: 'Store Info' },
-    { id: 3, title: 'Location & Contact' },
-    { id: 4, title: 'Review & Launch' }
-  ];
-
-  readonly progressWidth = computed(() => `${((this.currentStep() - 1) / 3) * 100}%`);
-
   ngOnInit(): void {
     this.loadDraft();
   }
 
   selectCategory(category: StoreCategory): void {
     this.selectedCategory.set(category);
+  }
+
+  onCategorySelected(category: StoreCategory): void {
+    this.selectCategory(category);
   }
 
   onSearchChange(value: string): void {
@@ -117,22 +128,37 @@ export class FourStapRegisterStoreComponent implements OnInit {
 
   goToStep(step: number): void {
     if (step < 1 || step > 4 || this.isSubmitting()) return;
+
     if (step <= this.currentStep()) {
       this.currentStep.set(step);
       return;
     }
 
-    if (step === 2 && this.selectedCategory()) this.currentStep.set(2);
-    if (step === 3 && this.selectedCategory() && this.storeForm.valid) this.currentStep.set(3);
-    if (step === 4 && this.selectedCategory() && this.storeForm.valid && this.locationForm.valid) this.currentStep.set(4);
+    if (step === 2 && this.selectedCategory()) {
+      this.currentStep.set(2);
+    } else if (step === 3 && this.selectedCategory()) {
+      if (this.storeForm.invalid) {
+        this.storeForm.markAllAsTouched();
+        this.currentStep.set(2);
+      } else {
+        this.currentStep.set(3);
+      }
+    } else if (step === 4 && this.selectedCategory()) {
+      if (this.storeForm.invalid) {
+        this.storeForm.markAllAsTouched();
+        this.currentStep.set(2);
+      } else if (this.locationForm.invalid) {
+        this.locationForm.markAllAsTouched();
+        this.currentStep.set(3);
+      } else {
+        this.currentStep.set(4);
+      }
+    }
   }
 
   continueToStoreInfo(): void {
-    if (!this.selectedCategory()) {
-      this.draftStatus.set('Please select a category to continue.');
-      return;
-    }
-    this.draftStatus.set('');
+    if (!this.selectedCategory()) return;
+    this.categorySelected.emit(this.selectedCategory() as StoreCategory);
     this.currentStep.set(2);
   }
 
@@ -158,15 +184,66 @@ export class FourStapRegisterStoreComponent implements OnInit {
 
   backToLocation(): void { this.currentStep.set(3); }
 
+  getCurrentLocation(): void {
+    this.locationError.set('');
+    this.locationSuccess.set('');
+    if (!navigator.geolocation) {
+      this.locationError.set('Geolocation is not supported by your browser.');
+      return;
+    }
+
+    this.isGettingLocation.set(true);
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        this.latitude.set(position.coords.latitude);
+        this.longitude.set(position.coords.longitude);
+        this.gpsEnabled.set(true);
+        this.isGettingLocation.set(false);
+        this.locationSuccess.set('Your current GPS coordinates were detected successfully.');
+      },
+      error => {
+        this.isGettingLocation.set(false);
+        this.gpsEnabled.set(false);
+        switch (error.code) {
+          case error.PERMISSION_DENIED:
+            this.locationError.set('Location permission was denied. Please allow location access.');
+            break;
+          case error.POSITION_UNAVAILABLE:
+            this.locationError.set('Your current location is unavailable.');
+            break;
+          case error.TIMEOUT:
+            this.locationError.set('Location request timed out.');
+            break;
+          default:
+            this.locationError.set('Unable to detect your location.');
+        }
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  }
+
+  clearGPSLocation(): void {
+    this.gpsEnabled.set(false);
+    this.latitude.set(null);
+    this.longitude.set(null);
+    this.locationError.set('');
+    this.locationSuccess.set('');
+  }
+
   saveDraft(): void {
-    if (typeof localStorage === 'undefined') return;
     const draft = {
-      step: this.currentStep(),
+      currentStep: this.currentStep(),
       category: this.selectedCategory(),
       storeInfo: this.storeForm.getRawValue(),
       locationInfo: this.locationForm.getRawValue(),
+      gps: {
+        enabled: this.gpsEnabled(),
+        latitude: this.latitude(),
+        longitude: this.longitude()
+      },
       savedAt: new Date().toISOString()
     };
+
     try {
       localStorage.setItem('storeforge-draft', JSON.stringify(draft));
       this.draftStatus.set('Draft saved');
@@ -176,12 +253,11 @@ export class FourStapRegisterStoreComponent implements OnInit {
   }
 
   loadDraft(): void {
-    if (typeof localStorage === 'undefined') return;
     try {
       const saved = localStorage.getItem('storeforge-draft');
       if (!saved) return;
-      const draft = JSON.parse(saved);
 
+      const draft = JSON.parse(saved);
       if (draft.category?.id) {
         const category = this.categories.find(item => item.id === draft.category.id);
         if (category) this.selectedCategory.set(category);
@@ -192,17 +268,17 @@ export class FourStapRegisterStoreComponent implements OnInit {
       if (draft.locationInfo && typeof draft.locationInfo === 'object') {
         this.locationForm.patchValue(draft.locationInfo);
       }
-      if (Number.isInteger(draft.step) && draft.step >= 1 && draft.step <= 4) {
-        let restoredStep = draft.step;
-        if (!this.selectedCategory()) {
-          restoredStep = 1;
-        } else if (restoredStep >= 3 && this.storeForm.invalid) {
-          restoredStep = 2;
-        } else if (restoredStep === 4 && this.locationForm.invalid) {
-          restoredStep = 3;
-        }
-        this.currentStep.set(restoredStep);
+      if (draft.gps && typeof draft.gps === 'object') {
+        this.gpsEnabled.set(draft.gps.enabled === true);
+        this.latitude.set(typeof draft.gps.latitude === 'number' ? draft.gps.latitude : null);
+        this.longitude.set(typeof draft.gps.longitude === 'number' ? draft.gps.longitude : null);
       }
+
+      let restoredStep = Number.isInteger(draft.currentStep) ? draft.currentStep : 1;
+      if (!this.selectedCategory()) restoredStep = 1;
+      else if (restoredStep >= 3 && this.storeForm.invalid) restoredStep = 2;
+      else if (restoredStep === 4 && this.locationForm.invalid) restoredStep = 3;
+      this.currentStep.set(Math.max(1, Math.min(4, restoredStep)));
       this.draftStatus.set('Saved draft restored');
     } catch {
       this.draftStatus.set('Saved draft could not be restored.');
@@ -215,7 +291,11 @@ export class FourStapRegisterStoreComponent implements OnInit {
 
   submitRegistration(): void {
     if (this.isSubmitting() || this.isSubmitted()) return;
+    this.submitError.set('');
+    this.submitSuccess.set('');
+
     if (!this.selectedCategory()) {
+      this.submitError.set('Please select a store category.');
       this.currentStep.set(1);
       return;
     }
@@ -233,20 +313,23 @@ export class FourStapRegisterStoreComponent implements OnInit {
     const registrationData = {
       category: this.selectedCategory(),
       storeInfo: this.storeForm.getRawValue(),
-      locationInfo: this.locationForm.getRawValue()
+      locationInfo: this.locationForm.getRawValue(),
+      gps: {
+        enabled: this.gpsEnabled(),
+        latitude: this.latitude(),
+        longitude: this.longitude()
+      },
+      submittedAt: new Date().toISOString()
     };
 
     this.isSubmitting.set(true);
-    this.submitError.set('');
-    this.submitSuccess.set('');
-
     this.http.post(`${environment.BaseUrl}Store/InsertStore`, registrationData).pipe(
       finalize(() => this.isSubmitting.set(false))
     ).subscribe({
       next: () => {
         this.isSubmitted.set(true);
         this.submitSuccess.set('Your store registration was submitted successfully.');
-        this.registrationCompleted.emit(registrationData);
+        this.registrationSubmitted.emit(registrationData);
         try { localStorage.removeItem('storeforge-draft'); } catch {}
       },
       error: () => {
@@ -257,17 +340,16 @@ export class FourStapRegisterStoreComponent implements OnInit {
 
   cancelSetup(): void {
     this.storeForm.reset();
-    this.locationForm.reset({ country: 'India', homeDelivery: true, storePickup: true });
+    this.locationForm.reset({ country: 'India', homeDelivery: true, storePickup: false });
     this.selectedCategory.set(null);
     this.searchTerm.set('');
     this.currentStep.set(1);
+    this.clearGPSLocation();
     this.isSubmitted.set(false);
-    this.submitError.set('');
     this.submitSuccess.set('');
+    this.submitError.set('');
+    this.draftStatus.set('');
+    this.customTemplateRequested.set(false);
     try { localStorage.removeItem('storeforge-draft'); } catch {}
-  }
-
-  exitSetup(): void {
-    this.cancelSetup();
   }
 }

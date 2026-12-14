@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 
 import { FourStapRegisterStoreComponent } from './four-stap-register-store.component';
 
@@ -10,6 +11,7 @@ describe('FourStapRegisterStoreComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FourStapRegisterStoreComponent],
+      providers: [provideHttpClient()],
       providers: [provideHttpClient()]
     })
     .compileComponents();
