@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { routes } from './app.routes';
 import { LoaderComponent } from './shared/components/loader/loader.component';
+import { RouterScrollService } from './core/services/router-scroll.service';
 
 @Component({
   selector: 'app-root',
@@ -13,6 +14,8 @@ import { LoaderComponent } from './shared/components/loader/loader.component';
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
+  private readonly routerScrollService = inject(RouterScrollService);
+
   title = 'DemoProject';
   TwoWayBingData="hellow"
 

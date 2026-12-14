@@ -12,7 +12,13 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([globalHttpInterceptor])),
     importProvidersFrom(MatSnackBarModule),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled' })),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        scrollPositionRestoration: 'top',
+        anchorScrolling: 'enabled'
+      })
+    ),
     provideAnimationsAsync()
   ]
 };
