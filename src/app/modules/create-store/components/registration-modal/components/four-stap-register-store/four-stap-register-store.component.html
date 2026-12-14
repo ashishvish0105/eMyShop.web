@@ -1,270 +1,318 @@
 <main class="main-content mt-4">
   <div class="container-fluid content-wrapper">
-    <section class="progress-section">
-
+    <section class="progress-section" aria-label="Store registration progress">
       <div class="stepper">
-
-        <div class="step-track">
-          <div class="step-track-active"></div>
+        <div class="step-track" aria-hidden="true">
+          <div class="step-track-active" [style.width]="progressWidth()"></div>
         </div>
-
-        <div class="step-item active">
-          <div class="step-circle">1</div>
-          <span>Category</span>
-        </div>
-
-        <div class="step-item">
-          <div class="step-circle">2</div>
-          <span>Store Info</span>
-        </div>
-
-        <div class="step-item">
-          <div class="step-circle">3</div>
-          <span>Location &amp; Contact</span>
-        </div>
-
-        <div class="step-item">
-          <div class="step-circle">4</div>
-          <span>Review &amp; Launch</span>
-        </div>
-
+        @for (step of stepItems; track step.id) {
+          <button
+            type="button"
+            class="step-item"
+            [class.active]="currentStep() === step.id"
+            [class.completed]="currentStep() > step.id"
+            [attr.aria-current]="currentStep() === step.id ? 'step' : null"
+            (click)="goToStep(step.id)">
+            <span class="step-circle">
+              @if (currentStep() > step.id) {
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              } @else {
+                {{ step.id }}
+              }
+            </span>
+            <span>{{ step.title }}</span>
+          </button>
+        }
       </div>
-
     </section>
 
-    <!-- ================= PAGE HEADING ================= -->
-    <section class="heading-section">
+    @if (draftStatus()) {
+      <div class="draft-status" role="status">{{ draftStatus() }}</div>
+    }
 
-      <div class="heading-content">
+    @if (currentStep() === 1) {
+      <ng-container [ngTemplateOutlet]="categoryTemplate"></ng-container>
+    } @else if (currentStep() === 2) {
+      <ng-container [ngTemplateOutlet]="storeInfoTemplate"></ng-container>
+    } @else if (currentStep() === 3) {
+      <ng-container [ngTemplateOutlet]="locationContactTemplate"></ng-container>
+    } @else {
+      <ng-container [ngTemplateOutlet]="reviewLaunchTemplate"></ng-container>
+    }
+  </div>
+</main>
 
-        <span class="step-badge">
-          <i class="fa-solid fa-sliders"></i>
-          Step 1 of 4
-        </span>
-
-        <h1>Choose Your Store Category</h1>
-
-        <p>
-          Select the category that best describes the products you want
-          to sell. This will help us personalize your store templates,
-          inventory models, and payment setups.
-        </p>
-
+<ng-template #categoryTemplate>
+  <section class="heading-section">
+    <div class="heading-content">
+      <h1>Choose Your Store Category</h1>
+      <p>Select the category that best describes the products you want to sell.</p>
+    </div>
+    <div class="search-section">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Search categories..."
+          [value]="searchTerm()"
+          (input)="onSearchChange($any($event.target).value)"
+          aria-label="Search store categories">
       </div>
+      <span class="available-badge"><strong>{{ categoryCount() }}</strong> Available</span>
+    </div>
+  </section>
 
-      <!-- SEARCH -->
-      <div class="search-section">
-
-        <div class="search-box">
-
-          <i class="fa-solid fa-magnifying-glass"></i>
-
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Search 10 categories..."
-            [value]="searchTerm()"
-            (input)="onSearchChange($any($event.target).value)"
-            aria-label="Search store categories">
-
-        </div>
-
-        <span class="available-badge">
-          <strong>{{ categoryCount() }}</strong>
-          Available
-        </span>
-
-      </div>
-
-    </section>
-
-    <!-- ================= CATEGORY GRID ================= -->
-    <section class="category-grid">
-
-      @for (category of filteredCategories(); track category.id) {
-
+  <section class="category-grid" aria-label="Store categories">
+    @for (category of filteredCategories(); track category.id) {
       <article
         class="category-card"
-        [class.selected-card]="selectedCategory() === category.id"
+        [class.selected-card]="selectedCategory()?.id === category.id"
         (click)="selectCategory(category)"
         (keydown.enter)="selectCategory(category)"
         (keydown.space)="selectCategory(category)"
         tabindex="0"
         role="button"
-        [attr.aria-pressed]="selectedCategory() === category.id">
-
-        <!-- CHECK INDICATOR -->
-        <div
-          class="check-pill"
-          [class.checked]="selectedCategory() === category.id">
-
-          <i class="fa-solid fa-check"></i>
-
+        [attr.aria-pressed]="selectedCategory()?.id === category.id">
+        <div class="check-pill" [class.checked]="selectedCategory()?.id === category.id">
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
         </div>
-
-        <!-- CATEGORY INFORMATION -->
         <div class="category-card-content">
-
-          <div
-            class="category-icon"
-            [class.active-icon]="selectedCategory() === category.id">
-
-            <i [class]="category.icon"></i>
-
+          <div class="category-icon" [class.active-icon]="selectedCategory()?.id === category.id">
+            <i [class]="category.icon" aria-hidden="true"></i>
           </div>
-
           <h3>{{ category.title }}</h3>
-
           <p>{{ category.description }}</p>
-
         </div>
-
-        <!-- CATEGORY FOOTER -->
-        <div
-          class="category-card-footer"
-          [class.active-footer]="selectedCategory() === category.id">
-
+        <div class="category-card-footer" [class.active-footer]="selectedCategory()?.id === category.id">
           <span>{{ category.subtitle }}</span>
-
-          <i class="fa-solid fa-arrow-right"></i>
-
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </div>
-
       </article>
-
-      } @empty {
-
+    } @empty {
       <div class="empty-state">
-
-        <i class="fa-solid fa-magnifying-glass"></i>
-
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <h4>No categories found</h4>
+        <p>Try another search.</p>
+        <button type="button" class="btn btn-outline-primary btn-sm" (click)="onSearchChange('')">Clear Search</button>
+      </div>
+    }
+  </section>
 
-        <p>
-          We couldn't find any matching categories.
-          Try another search.
-        </p>
+  <section class="custom-category-section">
+    <div class="custom-category-content">
+      <div class="custom-category-icon"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i></div>
+      <div class="custom-category-text">
+        <h4>Can't find your exact industry?</h4>
+        <p>Request a custom template tailored to your business.</p>
+        @if (customTemplateRequested()) {
+          <p class="custom-request-status">Custom template request saved for follow-up.</p>
+        }
+      </div>
+    </div>
+    <button type="button" class="btn custom-template-btn" (click)="requestCustomTemplate()">Request Custom Template</button>
+  </section>
 
-        <button
-          type="button"
-          class="btn btn-outline-primary btn-sm"
-          (click)="onSearchChange('')">
-          Clear Search
+  <section class="bottom-action-wrapper">
+    <div class="bottom-action-bar">
+      <div class="bottom-left-actions">
+        <button type="button" class="cancel-button" (click)="cancelSetup()">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Cancel Setup</span>
         </button>
-
+        <button type="button" class="btn save-draft-button" (click)="saveDraft()">Save as Draft</button>
       </div>
-
-      }
-
-    </section>
-
-    <!-- ================= CUSTOM CATEGORY SECTION ================= -->
-    <section class="custom-category-section">
-
-      <div class="custom-category-content">
-
-        <div class="custom-category-icon">
-          <i class="fa-regular fa-lightbulb"></i>
-        </div>
-
-        <div class="custom-category-text">
-
-          <h4>Can't find your exact industry?</h4>
-
-          <p>
-            Don't worry, you can easily customize all subcategories,
-            product attributes, and storefront tags right after setup.
-          </p>
-
-        </div>
-
-      </div>
-
-      <button
-        type="button"
-        class="btn custom-template-btn"
-        (click)="requestCustomTemplate()">
-
-        Request Custom Template
-
-      </button>
-
-    </section>
-
-    <!-- ================= BOTTOM ACTION BAR ================= -->
-    <section class="bottom-action-wrapper">
-
-      <div class="bottom-action-bar">
-
-        <!-- LEFT ACTIONS -->
-        <div class="bottom-left-actions">
-
-          <button
-            type="button"
-            class="cancel-button"
-            (click)="cancelSetup()">
-
-            <i class="fa-solid fa-xmark"></i>
-
-            <span>Cancel Setup</span>
-
-          </button>
-
-          <button
-            type="button"
-            class="btn save-draft-button"
-            (click)="saveDraft()">
-
-            Save as Draft
-
-          </button>
-
-        </div>
-
-        <!-- RIGHT ACTIONS -->
-        <div class="bottom-right-actions">
-
+      <div class="bottom-right-actions">
+        @if (selectedCategoryData(); as category) {
           <div class="selected-status d-none d-sm-inline-flex">
-
-            <i class="fa-solid fa-circle-check"></i>
-
-            <span>
-              Selected: {{ selectedCategoryData()?.title }}
-            </span>
-
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span>Selected: {{ category.title }}</span>
           </div>
-
-          <!-- BACK BUTTON -->
-          <button
-            type="button"
-            class="btn back-button"
-            disabled>
-
-            <i class="fa-solid fa-arrow-left"></i>
-
-            <span>Back</span>
-
-          </button>
-
-          <!-- CONTINUE BUTTON -->
-          <button
-            type="button"
-            class="btn continue-button"
-            [disabled]="!selectedCategoryData()"
-            (click)="continueToStoreInfo()">
-
-            <span>Continue to Store Info</span>
-
-            <i class="fa-solid fa-arrow-right"></i>
-
-          </button>
-
-        </div>
-
+        }
+        <button type="button" class="btn continue-button" [disabled]="!selectedCategory()" (click)="continueToStoreInfo()">
+          <span>Continue to Store Info</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
       </div>
+    </div>
+  </section>
+</ng-template>
 
-    </section>
+<ng-template #storeInfoTemplate>
+  <section class="heading-section">
+    <div class="heading-content">
+      <h1>Tell Us About Your Store</h1>
+      <p>Add the core identity and details buyers will recognize.</p>
+    </div>
+  </section>
 
+  <div class="selected-category-recap">
+    <span>Selected Category: <strong>{{ selectedCategory()?.title }}</strong></span>
+    <button type="button" (click)="backToCategory()">Change</button>
   </div>
 
-</main>
+  <div class="store-info-grid">
+    <div class="store-form-column">
+      <form [formGroup]="storeForm" novalidate>
+        <div class="wizard-panel">
+          <h2>Store Identity</h2>
+          <div class="form-field">
+            <label for="storeName">Store Name *</label>
+            <input id="storeName" type="text" formControlName="storeName" placeholder="e.g. Acme Studio" class="form-control">
+            @if (f.storeName.touched && f.storeName.invalid) {
+              <small class="text-danger">Store name is required (3–60 characters).</small>
+            }
+          </div>
+          <div class="form-field">
+            <label for="tagline">Store Tagline</label>
+            <input id="tagline" type="text" formControlName="tagline" placeholder="Short, punchy one-liner" class="form-control">
+            @if (f.tagline.touched && f.tagline.invalid) {
+              <small class="text-danger">Tagline cannot exceed 100 characters.</small>
+            }
+          </div>
+          <div class="form-field">
+            <label for="storeUrl">StoreForge Web Address *</label>
+            <div class="url-field">
+              <span>storeforge.shop/</span>
+              <input id="storeUrl" type="text" formControlName="storeUrl" placeholder="your-handle" class="form-control">
+            </div>
+            @if (f.storeUrl.touched && f.storeUrl.invalid) {
+              <small class="text-danger">Use lowercase letters, numbers and hyphens only.</small>
+            }
+          </div>
+          <div class="form-field">
+            <div class="field-label-row"><label for="description">Store Description *</label><span>{{ descriptionCount }} / 300</span></div>
+            <textarea id="description" rows="4" maxlength="300" formControlName="description" placeholder="Describe your store..." class="form-control"></textarea>
+            @if (f.description.touched && f.description.invalid) {
+              <small class="text-danger">Description is required and cannot exceed 300 characters.</small>
+            }
+          </div>
+        </div>
+        <div class="wizard-panel">
+          <h2>Primary Contact Details</h2>
+          <div class="form-field">
+            <label for="businessEmail">Business Email *</label>
+            <input id="businessEmail" type="email" formControlName="businessEmail" placeholder="contact@example.com" class="form-control">
+            @if (f.businessEmail.touched && f.businessEmail.invalid) {
+              <small class="text-danger">Enter a valid business email.</small>
+            }
+          </div>
+          <div class="form-field">
+            <label for="phone">Customer Support Line</label>
+            <input id="phone" type="tel" formControlName="phone" placeholder="+1 555 234 8901" class="form-control">
+            @if (f.phone.touched && f.phone.invalid) {
+              <small class="text-danger">Enter a valid phone number.</small>
+            }
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <aside class="store-preview-column">
+      <div class="live-preview-card">
+        <div class="preview-header">
+          <h3>Live Storefront Preview</h3>
+          <div class="preview-toggle">
+            <button type="button" [class.active]="previewDevice() === 'desktop'" (click)="setPreviewDevice('desktop')">Desktop</button>
+            <button type="button" [class.active]="previewDevice() === 'mobile'" (click)="setPreviewDevice('mobile')">Mobile</button>
+          </div>
+        </div>
+        <div class="storefront-preview" [class.mobile-preview]="previewDevice() === 'mobile'">
+          <div class="preview-banner"><span>{{ previewName }}</span></div>
+          <div class="preview-content">
+            <div class="preview-store-row">
+              <div class="preview-avatar">{{ previewName.charAt(0).toUpperCase() }}</div>
+              <div><h4>{{ previewName }}</h4><p>{{ selectedCategory()?.title }}</p></div>
+            </div>
+            <p class="preview-tagline">{{ previewTagline }}</p>
+            <p class="preview-description">{{ previewDescription }}</p>
+            <div class="featured-preview">
+              <h5>Featured Products</h5>
+              <div class="preview-products"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="wizard-action-bar">
+    <div class="bottom-left-actions">
+      <button type="button" class="cancel-button" (click)="cancelSetup()">Cancel</button>
+      <button type="button" class="btn save-draft-button" (click)="saveDraft()">Save as Draft</button>
+    </div>
+    <div class="bottom-right-actions">
+      <button type="button" class="back-button" (click)="backToCategory()"><i class="fa-solid fa-arrow-left"></i>Back</button>
+      <button type="button" class="continue-button" (click)="continueToLocation()">Continue to Location &amp; Contact<i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #locationContactTemplate>
+  <section class="heading-section">
+    <div class="heading-content"><h1>Location &amp; Contact Details</h1><p>Add your store address and customer contact information.</p></div>
+  </section>
+
+  <div class="location-grid">
+    <form [formGroup]="locationForm" novalidate>
+      <div class="wizard-panel">
+        <h2>Store Address</h2>
+        <div class="form-field"><label for="address">Street Address *</label><input id="address" type="text" class="form-control" formControlName="address">@if (l.address.touched && l.address.invalid) {<small class="text-danger">Street address is required.</small>}</div>
+        <div class="form-field"><label for="apartment">Apartment / Suite</label><input id="apartment" type="text" class="form-control" formControlName="apartment"></div>
+        <div class="form-row">
+          <div class="form-field"><label for="city">City *</label><input id="city" type="text" class="form-control" formControlName="city">@if (l.city.touched && l.city.invalid) {<small class="text-danger">City is required.</small>}</div>
+          <div class="form-field"><label for="state">State *</label><input id="state" type="text" class="form-control" formControlName="state">@if (l.state.touched && l.state.invalid) {<small class="text-danger">State is required.</small>}</div>
+          <div class="form-field"><label for="postalCode">Postal Code *</label><input id="postalCode" type="text" class="form-control" formControlName="postalCode">@if (l.postalCode.touched && l.postalCode.invalid) {<small class="text-danger">Postal code is required.</small>}</div>
+          <div class="form-field"><label for="country">Country *</label><select id="country" class="form-select" formControlName="country"><option value="India">India</option><option value="United States">United States</option><option value="United Kingdom">United Kingdom</option><option value="Canada">Canada</option><option value="Australia">Australia</option></select></div>
+        </div>
+      </div>
+      <div class="wizard-panel">
+        <h2>Contact Information</h2>
+        <div class="form-field"><label for="contactPerson">Contact Person *</label><input id="contactPerson" type="text" class="form-control" formControlName="contactPerson">@if (l.contactPerson.touched && l.contactPerson.invalid) {<small class="text-danger">Contact person is required.</small>}</div>
+        <div class="form-field"><label for="contactPhone">Contact Phone *</label><input id="contactPhone" type="tel" class="form-control" formControlName="contactPhone">@if (l.contactPhone.touched && l.contactPhone.invalid) {<small class="text-danger">Enter a valid phone number.</small>}</div>
+      </div>
+      <div class="wizard-panel fulfillment-panel">
+        <h2>Fulfillment Options</h2>
+        <div class="form-check"><input id="homeDelivery" type="checkbox" class="form-check-input" formControlName="homeDelivery"><label class="form-check-label" for="homeDelivery">Home Delivery</label></div>
+        <div class="form-check"><input id="storePickup" type="checkbox" class="form-check-input" formControlName="storePickup"><label class="form-check-label" for="storePickup">Store Pickup</label></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="wizard-action-bar">
+    <div class="bottom-left-actions"><button type="button" class="cancel-button" (click)="cancelSetup()">Cancel Setup</button><button type="button" class="btn save-draft-button" (click)="saveDraft()">Save Draft</button></div>
+    <div class="bottom-right-actions"><button type="button" class="back-button" (click)="backToStoreInfo()"><i class="fa-solid fa-arrow-left"></i>Back</button><button type="button" class="continue-button" (click)="continueToReview()">Review &amp; Launch<i class="fa-solid fa-arrow-right"></i></button></div>
+  </div>
+</ng-template>
+
+<ng-template #reviewLaunchTemplate>
+  <section class="heading-section"><div class="heading-content"><h1>Review Your Store</h1><p>Review your information before launching your online store.</p></div></section>
+
+  @if (submitSuccess()) {
+    <div class="submit-alert success" role="status"><i class="fa-solid fa-circle-check"></i>{{ submitSuccess() }}</div>
+  }
+  @if (submitError()) {
+    <div class="submit-alert error" role="alert"><i class="fa-solid fa-circle-exclamation"></i>{{ submitError() }}</div>
+  }
+
+  <div class="review-grid">
+    <div class="review-sections">
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header"><h2>Store Category</h2><button type="button" class="edit-button" (click)="goToStep(1)">Edit</button></div>
+        <h3>{{ selectedCategory()?.title }}</h3><p>{{ selectedCategory()?.description }}</p>
+      </section>
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header"><h2>Store Information</h2><button type="button" class="edit-button" (click)="goToStep(2)">Edit</button></div>
+        <dl><div><dt>Store Name</dt><dd>{{ f.storeName.value }}</dd></div><div><dt>Tagline</dt><dd>{{ f.tagline.value || 'N/A' }}</dd></div><div><dt>Store URL</dt><dd>storeforge.shop/{{ f.storeUrl.value }}</dd></div><div><dt>Description</dt><dd>{{ f.description.value }}</dd></div><div><dt>Email</dt><dd>{{ f.businessEmail.value }}</dd></div><div><dt>Phone</dt><dd>{{ f.phone.value || 'N/A' }}</dd></div></dl>
+      </section>
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header"><h2>Location &amp; Contact</h2><button type="button" class="edit-button" (click)="goToStep(3)">Edit</button></div>
+        <dl><div><dt>Address</dt><dd>{{ l.address.value }}{{ l.apartment.value ? ', ' + l.apartment.value : '' }}</dd></div><div><dt>City / State</dt><dd>{{ l.city.value }}, {{ l.state.value }} {{ l.postalCode.value }}</dd></div><div><dt>Country</dt><dd>{{ l.country.value }}</dd></div><div><dt>Contact Person</dt><dd>{{ l.contactPerson.value }}</dd></div><div><dt>Contact Phone</dt><dd>{{ l.contactPhone.value }}</dd></div><div><dt>Home Delivery</dt><dd>{{ l.homeDelivery.value ? 'Enabled' : 'Disabled' }}</dd></div><div><dt>Store Pickup</dt><dd>{{ l.storePickup.value ? 'Enabled' : 'Disabled' }}</dd></div></dl>
+      </section>
+    </div>
+    <aside class="launch-summary"><h2>Launch Summary</h2><h3>{{ previewName }}</h3><p>{{ previewTagline }}</p><span class="launch-ready">@if (storeForm.valid && locationForm.valid) {Ready for submission} @else {Complete required fields}</span></aside>
+  </div>
+
+  <div class="wizard-action-bar">
+    <div class="bottom-left-actions"><button type="button" class="cancel-button" (click)="cancelSetup()">Cancel</button><button type="button" class="btn save-draft-button" (click)="saveDraft()">Save Draft</button></div>
+    <div class="bottom-right-actions"><button type="button" class="back-button" (click)="backToLocation()"><i class="fa-solid fa-arrow-left"></i>Back</button><button type="button" class="launch-button" [disabled]="isSubmitting() || isSubmitted()" (click)="submitRegistration()"><i class="fa-solid fa-check"></i>{{ isSubmitting() ? 'Submitting...' : (isSubmitted() ? 'Submitted' : 'Launch My Store') }}</button></div>
+  </div>
+</ng-template>
