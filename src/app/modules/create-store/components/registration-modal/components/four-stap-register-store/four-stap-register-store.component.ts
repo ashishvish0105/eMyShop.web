@@ -4,6 +4,11 @@ import { Component, computed, inject, OnInit, output, signal } from '@angular/co
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { environment } from '../../../../../../../environments/environment';
+import {
+  SHOP_CATEGORY_CONFIGS,
+  ShopCategoryConfig,
+  ShopRegistrationField
+} from './store-category-registration.config';
 
 export interface StoreCategory {
   id: string;
@@ -53,6 +58,12 @@ export class FourStapRegisterStoreComponent implements OnInit {
   readonly submitSuccess = signal('');
   readonly submitError = signal('');
   readonly paymentError = signal('');
+  readonly logoPreview = signal('');
+  readonly coverPreview = signal('');
+  readonly galleryPreview = signal<string[]>([]);
+  readonly logoFileName = signal('');
+  readonly coverFileName = signal('');
+  readonly galleryFileNames = signal<string[]>([]);
 
   readonly categories: StoreCategory[] = [
     { id: 'electronics', title: 'Electronics', description: 'Smartphones, laptops, smart home devices, and accessories.', icon: 'fa-solid fa-laptop', subtitle: 'Popular choice', popular: true },
@@ -71,9 +82,17 @@ export class FourStapRegisterStoreComponent implements OnInit {
     { id: 1, title: 'Category' },
     { id: 2, title: 'Store Info' },
     { id: 3, title: 'Location & Contact' },
-    { id: 4, title: 'Payments' },
-    { id: 5, title: 'Review & Launch' }
+    { id: 4, title: 'Shop Details' },
+    { id: 5, title: 'Images & Documents' },
+    { id: 6, title: 'Operations & Payments' },
+    { id: 7, title: 'Review & Submit' }
   ];
+
+  readonly activeCategoryConfig = computed<ShopCategoryConfig | null>(() => {
+    const category = this.selectedCategory();
+    if (!category) return null;
+    return SHOP_CATEGORY_CONFIGS.find(config => config.categoryId === category.id) ?? null;
+  });
 
   readonly paymentMethods: PaymentMethodOption[] = [
     { id: 'cash', title: 'Cash', subtitle: 'In-store', description: 'Accept cash payments at the counter.', icon: 'fa-solid fa-money-bill-wave' },
@@ -92,7 +111,7 @@ export class FourStapRegisterStoreComponent implements OnInit {
 
   readonly categoryCount = computed(() => this.filteredCategories().length);
   readonly selectedCategoryData = computed(() => this.selectedCategory());
-  readonly progressWidth = computed(() => `${((this.currentStep() - 1) / 4) * 100}%`);
+  readonly progressWidth = computed(() => `${((this.currentStep() - 1) / 6) * 100}%`);
 
   readonly storeForm = this.fb.group({
     storeName: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(60)]],
@@ -100,7 +119,10 @@ export class FourStapRegisterStoreComponent implements OnInit {
     storeUrl: ['', [Validators.required, Validators.pattern(/^[a-z0-9-]+$/)]],
     description: ['', [Validators.required, Validators.maxLength(300)]],
     businessEmail: ['', [Validators.required, Validators.email]],
-    phone: ['', Validators.pattern(/^[0-9+\-\s()]{7,20}$/)]
+    phone: ['', [Validators.required, Validators.pattern(/^[0-9+\-\s()]{7,20}$/)]],
+    ownerName: ['', [Validators.required, Validators.minLength(3)]],
+    whatsappNumber: ['', Validators.pattern(/^[0-9+\-\s()]{7,20}$/)],
+    yearEstablished: ['', [Validators.min(1900), Validators.max(new Date().getFullYear())]]
   });
 
   readonly locationForm = this.fb.group({
@@ -110,11 +132,38 @@ export class FourStapRegisterStoreComponent implements OnInit {
     state: ['', Validators.required],
     postalCode: ['', [Validators.required, Validators.minLength(3)]],
     country: ['India', Validators.required],
+    area: ['', Validators.required],
     contactPerson: ['', Validators.required],
     contactPhone: ['', [Validators.required, Validators.pattern(/^[0-9+\-\s()]{7,20}$/)]],
     homeDelivery: [true],
-    storePickup: [false]
+    storePickup: [false],
+    gstRegistered: [false],
+    gstNumber: [''],
+    businessType: ['Individual', Validators.required],
+    businessRegistrationNumber: ['']
   });
+
+  readonly documentsForm = this.fb.group({
+    logo: [null as File | null],
+    coverImage: [null as File | null],
+    galleryImages: [[] as File[]],
+    gstCertificate: [null as File | null],
+    businessLicense: [null as File | null],
+    shopPhoto: [null as File | null]
+  });
+
+  readonly operationsForm = this.fb.group({
+    workingDays: [['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']],
+    openingTime: ['09:00', Validators.required],
+    closingTime: ['21:00', Validators.required],
+    weeklyHoliday: ['Sunday'],
+    onlineOrdering: [true],
+    homeDelivery: [true],
+    pickupAvailable: [true],
+    serviceAreas: ['', Validators.required]
+  });
+
+  categoryForm = this.fb.group<Record<string, any>>({});
 
   readonly paymentForm = this.fb.group({
     cash: [false],
@@ -162,6 +211,57 @@ export class FourStapRegisterStoreComponent implements OnInit {
 
   selectCategory(category: StoreCategory): void {
     this.selectedCategory.set(category);
+    this.buildCategoryForm(category.id);
+  }
+
+  private buildCategoryForm(categoryId: string): void {
+    const config = SHOP_CATEGORY_CONFIGS.find(item => item.categoryId === categoryId);
+    this.categoryForm.reset({});
+    if (!config) return;
+
+    const controls: Record<string, any> = {};
+    for (const field of config.fields) {
+      const validators = field.required ? [Validators.required] : [];
+      if (field.type === 'number') {
+        controls[field.key] = this.fb.control<number | null>(null, validators);
+      } else if (field.type === 'multiselect') {
+        controls[field.key] = this.fb.control<string[]>([], validators);
+      } else if (field.type === 'toggle' || field.type === 'checkbox') {
+        controls[field.key] = this.fb.control(false);
+      } else {
+        controls[field.key] = this.fb.control('', validators);
+      }
+    }
+    this.categoryForm = this.fb.group(controls);
+  }
+
+  isCategoryFieldVisible(field: ShopRegistrationField): boolean {
+    if (!field.conditionalOn) return true;
+    const [key, value] = field.conditionalOn.split(':');
+    return this.categoryForm.controls[key]?.value === value;
+  }
+
+  toggleCategoryOption(field: ShopRegistrationField, option: string): void {
+    const control = this.categoryForm.controls[field.key];
+    const selected = Array.isArray(control?.value) ? [...control.value] : [];
+    const index = selected.indexOf(option);
+    if (index >= 0) selected.splice(index, 1);
+    else selected.push(option);
+    control.setValue(selected);
+    control.markAsDirty();
+  }
+
+  isCategoryOptionSelected(field: ShopRegistrationField, option: string): boolean {
+    const value = this.categoryForm.controls[field.key]?.value;
+    return Array.isArray(value) && value.includes(option);
+  }
+
+  displayCategoryValue(value: unknown): string {
+    if (value === true) return 'Enabled';
+    if (value === false) return 'Disabled';
+    if (Array.isArray(value)) return value.length ? value.join(', ') : 'N/A';
+    if (value === null || value === undefined || value === '') return 'N/A';
+    return String(value);
   }
 
   onCategorySelected(category: StoreCategory): void {
@@ -177,46 +277,21 @@ export class FourStapRegisterStoreComponent implements OnInit {
   }
 
   goToStep(step: number): void {
-    if (step < 1 || step > 5 || this.isSubmitting()) return;
+    if (step < 1 || step > 7 || this.isSubmitting()) return;
 
     if (step <= this.currentStep()) {
       this.currentStep.set(step);
       return;
     }
 
-    if (step === 2 && this.selectedCategory()) {
-      this.currentStep.set(2);
-    } else if (step === 3 && this.selectedCategory()) {
-      if (this.storeForm.invalid) {
-        this.storeForm.markAllAsTouched();
-        this.currentStep.set(2);
-      } else {
-        this.currentStep.set(3);
-      }
-    } else if (step === 4 && this.selectedCategory()) {
-      if (this.storeForm.invalid) {
-        this.storeForm.markAllAsTouched();
-        this.currentStep.set(2);
-      } else if (this.locationForm.invalid) {
-        this.locationForm.markAllAsTouched();
-        this.currentStep.set(3);
-      } else {
-        this.currentStep.set(4);
-      }
-    } else if (step === 5 && this.selectedCategory()) {
-      if (this.storeForm.invalid) {
-        this.storeForm.markAllAsTouched();
-        this.currentStep.set(2);
-      } else if (this.locationForm.invalid) {
-        this.locationForm.markAllAsTouched();
-        this.currentStep.set(3);
-      } else if (this.paymentCount === 0) {
-        this.paymentError.set('Enable at least one payment method.');
-        this.currentStep.set(4);
-      } else {
-        this.currentStep.set(5);
-      }
-    }
+    if (!this.selectedCategory()) { this.currentStep.set(1); return; }
+    if (step >= 3 && this.storeForm.invalid) { this.storeForm.markAllAsTouched(); this.currentStep.set(2); return; }
+    if (step >= 4 && this.locationForm.invalid) { this.locationForm.markAllAsTouched(); this.currentStep.set(3); return; }
+    if (step >= 5 && this.categoryForm.invalid) { this.categoryForm.markAllAsTouched(); this.currentStep.set(4); return; }
+    if (step >= 7 && this.documentsForm.invalid) { this.documentsForm.markAllAsTouched(); this.currentStep.set(5); return; }
+    if (step >= 7 && this.operationsForm.invalid) { this.operationsForm.markAllAsTouched(); this.currentStep.set(6); return; }
+    if (step >= 7 && this.paymentCount === 0) { this.paymentError.set('Enable at least one payment method.'); this.currentStep.set(6); return; }
+    this.currentStep.set(step);
   }
 
   continueToStoreInfo(): void {
@@ -242,8 +317,12 @@ export class FourStapRegisterStoreComponent implements OnInit {
       this.paymentError.set('Enable at least one payment method.');
       return;
     }
+    if (this.operationsForm.invalid) {
+      this.operationsForm.markAllAsTouched();
+      return;
+    }
     this.paymentError.set('');
-    this.currentStep.set(5);
+    this.currentStep.set(7);
   }
 
   continueToPayment(): void {
@@ -256,7 +335,19 @@ export class FourStapRegisterStoreComponent implements OnInit {
   }
 
   backToLocation(): void { this.currentStep.set(3); }
-  backToPayment(): void { this.currentStep.set(4); }
+  backToPayment(): void { this.currentStep.set(6); }
+  continueToCategoryDetails(): void {
+    if (this.categoryForm.invalid) {
+      this.categoryForm.markAllAsTouched();
+      return;
+    }
+    this.currentStep.set(5);
+  }
+  backToCategoryDetails(): void { this.currentStep.set(4); }
+  backToDocuments(): void { this.currentStep.set(5); }
+  continueToOperations(): void {
+    this.currentStep.set(6);
+  }
 
   getCurrentLocation(): void {
     this.locationError.set('');
@@ -304,13 +395,67 @@ export class FourStapRegisterStoreComponent implements OnInit {
     this.locationSuccess.set('');
   }
 
+  onDocumentSelected(event: Event, controlName: 'logo' | 'coverImage' | 'gstCertificate' | 'businessLicense' | 'shopPhoto'): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    const allowed = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+    if (!allowed.includes(file.type) || file.size > 5 * 1024 * 1024) {
+      this.submitError.set('Choose a PDF, JPG, PNG or WebP file smaller than 5 MB.');
+      input.value = '';
+      return;
+    }
+
+    this.documentsForm.controls[controlName].setValue(file);
+    this.documentsForm.controls[controlName].markAsTouched();
+    if (controlName === 'logo') {
+      this.logoFileName.set(file.name);
+      if (file.type.startsWith('image/')) this.readPreview(file, this.logoPreview);
+    } else if (controlName === 'coverImage') {
+      this.coverFileName.set(file.name);
+      if (file.type.startsWith('image/')) this.readPreview(file, this.coverPreview);
+    }
+  }
+
+  onGallerySelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const files = Array.from(input.files ?? [])
+      .filter(file => file.type.startsWith('image/') && file.size <= 5 * 1024 * 1024)
+      .slice(0, 8);
+    this.documentsForm.controls.galleryImages.setValue(files);
+    this.galleryFileNames.set(files.map(file => file.name));
+    this.galleryPreview.set([]);
+    files.forEach(file => this.readPreview(file, value => {
+      this.galleryPreview.update(current => [...current, value]);
+    }));
+  }
+
+  private readPreview(file: File, target: { set(value: string): void }): void;
+  private readPreview(file: File, target: (value: string) => void): void;
+  private readPreview(file: File, target: any): void {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof target === 'function') target(String(reader.result));
+      else target.set(String(reader.result));
+    };
+    reader.readAsDataURL(file);
+  }
+
   saveDraft(): void {
     const draft = {
       currentStep: this.currentStep(),
       category: this.selectedCategory(),
       storeInfo: this.storeForm.getRawValue(),
       locationInfo: this.locationForm.getRawValue(),
+      categoryInfo: this.categoryForm.getRawValue(),
+      operationsInfo: this.operationsForm.getRawValue(),
       paymentInfo: this.paymentForm.getRawValue(),
+      documentNames: {
+        logo: this.logoFileName(),
+        cover: this.coverFileName(),
+        gallery: this.galleryFileNames()
+      },
       gps: {
         enabled: this.gpsEnabled(),
         latitude: this.latitude(),
@@ -335,13 +480,27 @@ export class FourStapRegisterStoreComponent implements OnInit {
       const draft = JSON.parse(saved);
       if (draft.category?.id) {
         const category = this.categories.find(item => item.id === draft.category.id);
-        if (category) this.selectedCategory.set(category);
+        if (category) {
+          this.selectedCategory.set(category);
+          this.buildCategoryForm(category.id);
+        }
       }
       if (draft.storeInfo && typeof draft.storeInfo === 'object') {
         this.storeForm.patchValue(draft.storeInfo);
       }
       if (draft.locationInfo && typeof draft.locationInfo === 'object') {
         this.locationForm.patchValue(draft.locationInfo);
+      }
+      if (draft.categoryInfo && typeof draft.categoryInfo === 'object') {
+        this.categoryForm.patchValue(draft.categoryInfo);
+      }
+      if (draft.operationsInfo && typeof draft.operationsInfo === 'object') {
+        this.operationsForm.patchValue(draft.operationsInfo);
+      }
+      if (draft.documentNames && typeof draft.documentNames === 'object') {
+        this.logoFileName.set(draft.documentNames.logo ?? '');
+        this.coverFileName.set(draft.documentNames.cover ?? '');
+        this.galleryFileNames.set(Array.isArray(draft.documentNames.gallery) ? draft.documentNames.gallery : []);
       }
       if (draft.paymentInfo && typeof draft.paymentInfo === 'object') {
         this.paymentForm.patchValue(draft.paymentInfo);
@@ -362,11 +521,15 @@ if (!this.selectedCategory()) {
   restoredStep = 2;
 } else if (restoredStep >= 4 && this.locationForm.invalid) {
   restoredStep = 3;
-} else if (restoredStep >= 5 && this.paymentCount === 0) {
+} else if (restoredStep >= 5 && this.categoryForm.invalid) {
   restoredStep = 4;
+} else if (restoredStep >= 6 && this.operationsForm.invalid) {
+  restoredStep = 6;
+} else if (restoredStep >= 7 && this.paymentCount === 0) {
+  restoredStep = 6;
 }
 
-this.currentStep.set(Math.max(1, Math.min(5, restoredStep)));
+this.currentStep.set(Math.max(1, Math.min(7, restoredStep)));
     } catch {
       this.draftStatus.set('Saved draft could not be restored.');
     }
@@ -396,6 +559,23 @@ this.currentStep.set(Math.max(1, Math.min(5, restoredStep)));
       this.currentStep.set(3);
       return;
     }
+    if (this.locationForm.controls.gstRegistered.value &&
+      !this.locationForm.controls.gstNumber.value?.trim()) {
+      this.locationForm.controls.gstNumber.setErrors({ required: true });
+      this.locationForm.markAllAsTouched();
+      this.currentStep.set(3);
+      return;
+    }
+    if (this.categoryForm.invalid) {
+      this.categoryForm.markAllAsTouched();
+      this.currentStep.set(4);
+      return;
+    }
+    if (this.operationsForm.invalid) {
+      this.operationsForm.markAllAsTouched();
+      this.currentStep.set(6);
+      return;
+    }
     if (this.paymentCount === 0) {
       this.paymentError.set('Enable at least one payment method.');
       this.currentStep.set(4);
@@ -408,6 +588,9 @@ const registrationData = {
   storeInfo: this.storeForm.getRawValue(),
 
   locationInfo: this.locationForm.getRawValue(),
+
+  categoryInfo: this.categoryForm.getRawValue(),
+  operationsInfo: this.operationsForm.getRawValue(),
 
   paymentInfo: {
     ...this.paymentForm.getRawValue(),
@@ -425,8 +608,18 @@ const registrationData = {
   submittedAt: new Date().toISOString()
 };
 
+    const formData = new FormData();
+    formData.append('registration', JSON.stringify(registrationData));
+    for (const key of ['logo', 'coverImage', 'gstCertificate', 'businessLicense', 'shopPhoto'] as const) {
+      const file = this.documentsForm.controls[key].value;
+      if (file) formData.append(key, file);
+    }
+    for (const file of this.documentsForm.controls.galleryImages.value ?? []) {
+      formData.append('galleryImages', file);
+    }
+
     this.isSubmitting.set(true);
-    this.http.post(`${environment.BaseUrl}Store/InsertStore`, registrationData).pipe(
+    this.http.post(`${environment.BaseUrl}Store/InsertStore`, formData).pipe(
       finalize(() => this.isSubmitting.set(false))
     ).subscribe({
       next: () => {
@@ -444,6 +637,17 @@ const registrationData = {
   cancelSetup(): void {
     this.storeForm.reset();
     this.locationForm.reset({ country: 'India', homeDelivery: true, storePickup: false });
+    this.categoryForm.reset({});
+    this.operationsForm.reset({
+      workingDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      openingTime: '09:00',
+      closingTime: '21:00',
+      weeklyHoliday: 'Sunday',
+      onlineOrdering: true,
+      homeDelivery: true,
+      pickupAvailable: true,
+      serviceAreas: ''
+    });
     this.paymentForm.reset({
       cash: false,
       card: false,
@@ -455,6 +659,13 @@ const registrationData = {
     });
     this.selectedCategory.set(null);
     this.searchTerm.set('');
+    this.documentsForm.reset({ logo: null, coverImage: null, galleryImages: [], gstCertificate: null, businessLicense: null, shopPhoto: null });
+    this.logoPreview.set('');
+    this.coverPreview.set('');
+    this.galleryPreview.set([]);
+    this.logoFileName.set('');
+    this.coverFileName.set('');
+    this.galleryFileNames.set([]);
     this.currentStep.set(1);
     this.clearGPSLocation();
     this.isSubmitted.set(false);

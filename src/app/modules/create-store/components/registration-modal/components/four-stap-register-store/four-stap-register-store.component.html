@@ -37,7 +37,11 @@
     } @else if (currentStep() === 3) {
     <ng-container [ngTemplateOutlet]="locationContactTemplate"></ng-container>
     } @else if (currentStep() === 4) {
-    <ng-container [ngTemplateOutlet]="paymentTemplate"></ng-container>
+    <ng-container [ngTemplateOutlet]="categoryDetailsTemplate"></ng-container>
+    } @else if (currentStep() === 5) {
+    <ng-container [ngTemplateOutlet]="documentsTemplate"></ng-container>
+    } @else if (currentStep() === 6) {
+    <ng-container [ngTemplateOutlet]="operationsPaymentTemplate"></ng-container>
     } @else {
     <ng-container [ngTemplateOutlet]="reviewLaunchTemplate"></ng-container>
     }
@@ -223,6 +227,21 @@
             @if (f.businessEmail.touched && f.businessEmail.invalid) {
             <small class="text-danger">Enter a valid business email.</small>
             }
+          </div>
+          <div class="form-field">
+            <label for="ownerName">Owner / Business Contact Person *</label>
+            <input id="ownerName" type="text" formControlName="ownerName" placeholder="Enter owner name" class="form-control">
+            @if (f.ownerName.touched && f.ownerName.invalid) {
+            <small class="text-danger">Owner name is required.</small>
+            }
+          </div>
+          <div class="form-field">
+            <label for="whatsappNumber">WhatsApp Number</label>
+            <input id="whatsappNumber" type="tel" formControlName="whatsappNumber" placeholder="+91 98765 43210" class="form-control">
+          </div>
+          <div class="form-field">
+            <label for="yearEstablished">Year of Establishment</label>
+            <input id="yearEstablished" type="number" formControlName="yearEstablished" placeholder="2018" class="form-control">
           </div>
           <div class="form-field">
             <label for="phone">Customer Support Line</label>
@@ -587,6 +606,14 @@
 
           </div>
 
+          <div class="form-field">
+            <label for="area">Area / Locality <span class="required">*</span></label>
+            <input id="area" type="text" class="form-control" formControlName="area" placeholder="Neighborhood or locality">
+            @if (l.area.touched && l.area.invalid) {
+            <small class="text-danger">Area / locality is required.</small>
+            }
+          </div>
+
         </section>
 
         <!-- CONTACT INFORMATION -->
@@ -652,6 +679,33 @@
 
           </div>
 
+        </section>
+
+        <section class="wizard-panel">
+          <h2>Business Details</h2>
+          <div class="form-field">
+            <label for="businessType">Business type *</label>
+            <select id="businessType" class="form-select" formControlName="businessType">
+              <option>Individual</option><option>Partnership</option><option>Company</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="businessRegistrationNumber">Business registration number</label>
+            <input id="businessRegistrationNumber" type="text" class="form-control" formControlName="businessRegistrationNumber" placeholder="Optional registration number">
+          </div>
+          <label class="fulfillment-option">
+            <input type="checkbox" formControlName="gstRegistered">
+            <span class="fulfillment-option-content"><strong>GST registered</strong><small>Enable if your business has GST registration.</small></span>
+          </label>
+          @if (l.gstRegistered.value) {
+          <div class="form-field">
+            <label for="gstNumber">GST number *</label>
+            <input id="gstNumber" type="text" class="form-control" formControlName="gstNumber" placeholder="Enter GST registration number">
+            @if (l.gstNumber.touched && l.gstNumber.invalid) {
+            <small class="text-danger">GST number is required.</small>
+            }
+          </div>
+          }
         </section>
 
         <!-- FULFILLMENT -->
@@ -788,7 +842,7 @@
       <button
         type="button"
         class="back-button"
-        (click)="backToLocation()">
+        (click)="backToStoreInfo()">
 
         <i class="fa-solid fa-arrow-left"></i>
         Back
@@ -811,14 +865,189 @@
 
 </ng-template>
 
-<ng-template #paymentTemplate>
+<ng-template #categoryDetailsTemplate>
+  <section class="heading-section">
+    <div class="heading-content">
+      <h1>{{ selectedCategory()?.title }} Shop Details</h1>
+      <p>Complete only the fields that apply to this shop category.</p>
+    </div>
+  </section>
+
+  <form [formGroup]="categoryForm" novalidate>
+    <section class="wizard-panel">
+      <div class="dynamic-category-grid">
+        @if (activeCategoryConfig(); as config) {
+          @for (field of config.fields; track field.key) {
+            @if (isCategoryFieldVisible(field)) {
+              <div class="form-field">
+                <label [for]="field.key">
+                  {{ field.label }}
+                  @if (field.required) { <span class="required">*</span> }
+                </label>
+
+                @switch (field.type) {
+                  @case ('textarea') {
+                    <textarea [id]="field.key" rows="3" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''"></textarea>
+                  }
+                  @case ('number') {
+                    <input [id]="field.key" type="number" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+                  }
+                  @case ('email') {
+                    <input [id]="field.key" type="email" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+                  }
+                  @case ('tel') {
+                    <input [id]="field.key" type="tel" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+                  }
+                  @case ('select') {
+                    <select [id]="field.key" class="form-select" [formControlName]="field.key">
+                      <option value="">Select {{ field.label.toLowerCase() }}</option>
+                      @for (option of field.options ?? []; track option) {
+                        <option [value]="option">{{ option }}</option>
+                      }
+                    </select>
+                  }
+                  @case ('radio') {
+                    <div class="dynamic-radio-group">
+                      @for (option of field.options ?? []; track option) {
+                        <label class="dynamic-radio-option">
+                          <input type="radio" [formControlName]="field.key" [value]="option">
+                          <span>{{ option }}</span>
+                        </label>
+                      }
+                    </div>
+                  }
+                  @case ('multiselect') {
+                    <div class="dynamic-option-grid">
+                      @for (option of field.options ?? []; track option) {
+                        <label class="dynamic-option">
+                          <input type="checkbox" [checked]="isCategoryOptionSelected(field, option)" (change)="toggleCategoryOption(field, option)">
+                          <span>{{ option }}</span>
+                        </label>
+                      }
+                    </div>
+                  }
+                  @case ('toggle') {
+                    <label class="payment-switch">
+                      <input type="checkbox" [formControlName]="field.key">
+                      <span class="payment-switch-slider"></span>
+                    </label>
+                  }
+                  @default {
+                    <input [id]="field.key" type="text" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+                  }
+                }
+
+                @if (field.helpText) { <small class="text-muted">{{ field.helpText }}</small> }
+                @if (categoryForm.controls[field.key].touched && categoryForm.controls[field.key].invalid) {
+                  <small class="text-danger">{{ field.label }} is required.</small>
+                }
+              </div>
+            }
+          } @empty {
+            <p>No category-specific fields are configured.</p>
+          }
+        }
+      </div>
+    </section>
+  </form>
+
+  <section class="wizard-action-bar">
+    <div class="bottom-left-actions">
+      <button type="button" class="cancel-button" (click)="cancelSetup()">Cancel Setup</button>
+      <button type="button" class="save-draft-button" (click)="saveDraft()">Save as Draft</button>
+    </div>
+    <div class="bottom-right-actions">
+      <button type="button" class="back-button" (click)="backToLocation()"><i class="fa-solid fa-arrow-left"></i>Back</button>
+      <button type="button" class="continue-button" (click)="continueToCategoryDetails()">Continue to Images &amp; Documents<i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </section>
+</ng-template>
+
+<ng-template #documentsTemplate>
+  <section class="heading-section">
+    <div class="heading-content">
+      <h1>Shop Images &amp; Documents</h1>
+      <p>Upload your logo, storefront, gallery and applicable business documents.</p>
+    </div>
+  </section>
+
+  <div class="documents-grid">
+    <section class="wizard-panel">
+      <h2>Shop Images</h2>
+      <div class="document-upload-grid">
+        <label class="document-upload-card">
+          <i class="fa-solid fa-image"></i>
+          <strong>Shop Logo</strong>
+          @if (logoFileName()) { <span>{{ logoFileName() }}</span> } @else { <span>PNG, JPG or WebP · Max 5 MB</span> }
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" (change)="onDocumentSelected($event, 'logo')">
+          @if (logoPreview()) { <img [src]="logoPreview()" alt="Shop logo preview"> }
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-panorama"></i>
+          <strong>Cover Image</strong>
+          @if (coverFileName()) { <span>{{ coverFileName() }}</span> } @else { <span>PNG, JPG or WebP · Max 5 MB</span> }
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" (change)="onDocumentSelected($event, 'coverImage')">
+          @if (coverPreview()) { <img [src]="coverPreview()" alt="Cover image preview"> }
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-images"></i>
+          <strong>Gallery Images</strong>
+          @if (galleryFileNames().length) { <span>{{ galleryFileNames().length }} image(s) selected</span> } @else { <span>Up to 8 images</span> }
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" multiple (change)="onGallerySelected($event)">
+        </label>
+      </div>
+      @if (galleryPreview().length) {
+        <div class="gallery-preview">
+          @for (preview of galleryPreview(); track $index) { <img [src]="preview" alt="Shop gallery preview"> }
+        </div>
+      }
+    </section>
+
+    <section class="wizard-panel">
+      <h2>Business Documents</h2>
+      <div class="document-upload-grid">
+        <label class="document-upload-card">
+          <i class="fa-solid fa-file-lines"></i>
+          <strong>GST Certificate</strong>
+          <span>PDF, JPG or PNG · Optional</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'gstCertificate')">
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-file-shield"></i>
+          <strong>Business License</strong>
+          <span>PDF, JPG or PNG · Optional</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'businessLicense')">
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-store"></i>
+          <strong>Storefront Photo</strong>
+          <span>JPG or PNG · Optional</span>
+          <input type="file" accept=".jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'shopPhoto')">
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <section class="wizard-action-bar">
+    <div class="bottom-left-actions">
+      <button type="button" class="cancel-button" (click)="cancelSetup()">Cancel Setup</button>
+      <button type="button" class="save-draft-button" (click)="saveDraft()">Save as Draft</button>
+    </div>
+    <div class="bottom-right-actions">
+      <button type="button" class="back-button" (click)="backToCategoryDetails()"><i class="fa-solid fa-arrow-left"></i>Back</button>
+      <button type="button" class="continue-button" (click)="continueToOperations()">Continue to Operations &amp; Payments<i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </section>
+</ng-template>
+
+<ng-template #operationsPaymentTemplate>
 
   <!-- PAGE HEADING -->
   <section class="heading-section">
     <div class="heading-content">
-      <h1>Available Payment Methods</h1>
+      <h1>Shop Operations &amp; Payments</h1>
       <p>
-        Select the payment methods you want to accept in your store.
+        Configure business hours, service availability and accepted payment methods.
       </p>
     </div>
   </section>
@@ -827,6 +1056,49 @@
 
     <!-- LEFT COLUMN -->
     <div class="payment-form-column">
+
+      <section class="wizard-panel">
+        <div class="panel-heading">
+          <div class="panel-icon"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <h2>Shop Operations</h2>
+            <p>Set opening hours and service availability.</p>
+          </div>
+        </div>
+
+        <form [formGroup]="operationsForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="openingTime">Opening time *</label>
+              <input id="openingTime" type="time" class="form-control" formControlName="openingTime">
+            </div>
+            <div class="form-field">
+              <label for="closingTime">Closing time *</label>
+              <input id="closingTime" type="time" class="form-control" formControlName="closingTime">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="weeklyHoliday">Weekly holiday</label>
+            <select id="weeklyHoliday" class="form-select" formControlName="weeklyHoliday">
+              <option>Sunday</option><option>Monday</option><option>Tuesday</option>
+              <option>Wednesday</option><option>Thursday</option><option>Friday</option>
+              <option>Saturday</option><option>No fixed holiday</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="serviceAreas">Service areas *</label>
+            <textarea id="serviceAreas" rows="2" class="form-control" formControlName="serviceAreas" placeholder="Neighborhoods, cities or PIN codes"></textarea>
+            @if (operationsForm.controls.serviceAreas.touched && operationsForm.controls.serviceAreas.invalid) {
+              <small class="text-danger">Enter at least one service area.</small>
+            }
+          </div>
+          <div class="fulfillment-panel">
+            <div class="form-check"><input id="onlineOrdering" type="checkbox" class="form-check-input" formControlName="onlineOrdering"><label class="form-check-label" for="onlineOrdering">Online ordering</label></div>
+            <div class="form-check"><input id="operationsHomeDelivery" type="checkbox" class="form-check-input" formControlName="homeDelivery"><label class="form-check-label" for="operationsHomeDelivery">Home delivery</label></div>
+            <div class="form-check"><input id="pickupAvailable" type="checkbox" class="form-check-input" formControlName="pickupAvailable"><label class="form-check-label" for="pickupAvailable">Customer pickup</label></div>
+          </div>
+        </form>
+      </section>
 
       <!-- PAYMENT METHODS -->
       <section class="wizard-panel">
@@ -1101,7 +1373,7 @@
       <button
         type="button"
         class="back-button"
-        (click)="backToLocation()">
+        (click)="backToDocuments()">
 
         <i class="fa-solid fa-arrow-left"></i>
         Back
@@ -1376,6 +1648,47 @@
 
       </section>
 
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header">
+          <h2><i class="fa-solid fa-sliders"></i>Category Details</h2>
+          <button type="button" class="edit-button" (click)="goToStep(4)">Edit</button>
+        </div>
+        <dl>
+          @for (entry of categoryForm.getRawValue() | keyvalue; track entry.key) {
+          <div>
+            <dt>{{ entry.key }}</dt>
+            <dd>{{ displayCategoryValue(entry.value) }}</dd>
+          </div>
+          }
+        </dl>
+      </section>
+
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header">
+          <h2><i class="fa-solid fa-clock"></i>Operations</h2>
+          <button type="button" class="edit-button" (click)="goToStep(6)">Edit</button>
+        </div>
+        <dl>
+          <div><dt>Opening / Closing</dt><dd>{{ operationsForm.controls.openingTime.value }} – {{ operationsForm.controls.closingTime.value }}</dd></div>
+          <div><dt>Weekly Holiday</dt><dd>{{ operationsForm.controls.weeklyHoliday.value }}</dd></div>
+          <div><dt>Service Areas</dt><dd>{{ operationsForm.controls.serviceAreas.value }}</dd></div>
+          <div><dt>Online Ordering</dt><dd>{{ operationsForm.controls.onlineOrdering.value ? 'Enabled' : 'Disabled' }}</dd></div>
+          <div><dt>Home Delivery</dt><dd>{{ operationsForm.controls.homeDelivery.value ? 'Enabled' : 'Disabled' }}</dd></div>
+          <div><dt>Pickup</dt><dd>{{ operationsForm.controls.pickupAvailable.value ? 'Enabled' : 'Disabled' }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header">
+          <h2><i class="fa-solid fa-images"></i>Images &amp; Documents</h2>
+          <button type="button" class="edit-button" (click)="goToStep(5)">Edit</button>
+        </div>
+        <dl>
+          <div><dt>Logo</dt><dd>{{ logoFileName() || 'Not uploaded' }}</dd></div>
+          <div><dt>Cover Image</dt><dd>{{ coverFileName() || 'Not uploaded' }}</dd></div>
+          <div><dt>Gallery Images</dt><dd>{{ galleryFileNames().length ? galleryFileNames().length + ' selected' : 'Not uploaded' }}</dd></div>
+        </dl>
+      </section>
 
 <!-- PAYMENT REVIEW -->
 <section class="wizard-panel review-panel">
@@ -1477,6 +1790,8 @@
         selectedCategory() &&
         storeForm.valid &&
         locationForm.valid &&
+        categoryForm.valid &&
+        operationsForm.valid &&
         paymentCount > 0
         ) {
 
@@ -1549,6 +1864,8 @@
           !selectedCategory() ||
           storeForm.invalid ||
           locationForm.invalid ||
+          categoryForm.invalid ||
+          operationsForm.invalid ||
           paymentCount === 0
         "
         (click)="submitRegistration()">
