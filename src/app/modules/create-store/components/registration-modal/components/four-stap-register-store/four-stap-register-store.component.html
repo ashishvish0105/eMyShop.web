@@ -1,0 +1,270 @@
+<main class="main-content mt-4">
+  <div class="container-fluid content-wrapper">
+    <section class="progress-section">
+
+      <div class="stepper">
+
+        <div class="step-track">
+          <div class="step-track-active"></div>
+        </div>
+
+        <div class="step-item active">
+          <div class="step-circle">1</div>
+          <span>Category</span>
+        </div>
+
+        <div class="step-item">
+          <div class="step-circle">2</div>
+          <span>Store Info</span>
+        </div>
+
+        <div class="step-item">
+          <div class="step-circle">3</div>
+          <span>Location &amp; Contact</span>
+        </div>
+
+        <div class="step-item">
+          <div class="step-circle">4</div>
+          <span>Review &amp; Launch</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= PAGE HEADING ================= -->
+    <section class="heading-section">
+
+      <div class="heading-content">
+
+        <span class="step-badge">
+          <i class="fa-solid fa-sliders"></i>
+          Step 1 of 4
+        </span>
+
+        <h1>Choose Your Store Category</h1>
+
+        <p>
+          Select the category that best describes the products you want
+          to sell. This will help us personalize your store templates,
+          inventory models, and payment setups.
+        </p>
+
+      </div>
+
+      <!-- SEARCH -->
+      <div class="search-section">
+
+        <div class="search-box">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search 10 categories..."
+            [value]="searchTerm()"
+            (input)="onSearchChange($any($event.target).value)"
+            aria-label="Search store categories">
+
+        </div>
+
+        <span class="available-badge">
+          <strong>{{ categoryCount() }}</strong>
+          Available
+        </span>
+
+      </div>
+
+    </section>
+
+    <!-- ================= CATEGORY GRID ================= -->
+    <section class="category-grid">
+
+      @for (category of filteredCategories(); track category.id) {
+
+      <article
+        class="category-card"
+        [class.selected-card]="selectedCategory() === category.id"
+        (click)="selectCategory(category)"
+        (keydown.enter)="selectCategory(category)"
+        (keydown.space)="selectCategory(category)"
+        tabindex="0"
+        role="button"
+        [attr.aria-pressed]="selectedCategory() === category.id">
+
+        <!-- CHECK INDICATOR -->
+        <div
+          class="check-pill"
+          [class.checked]="selectedCategory() === category.id">
+
+          <i class="fa-solid fa-check"></i>
+
+        </div>
+
+        <!-- CATEGORY INFORMATION -->
+        <div class="category-card-content">
+
+          <div
+            class="category-icon"
+            [class.active-icon]="selectedCategory() === category.id">
+
+            <i [class]="category.icon"></i>
+
+          </div>
+
+          <h3>{{ category.title }}</h3>
+
+          <p>{{ category.description }}</p>
+
+        </div>
+
+        <!-- CATEGORY FOOTER -->
+        <div
+          class="category-card-footer"
+          [class.active-footer]="selectedCategory() === category.id">
+
+          <span>{{ category.subtitle }}</span>
+
+          <i class="fa-solid fa-arrow-right"></i>
+
+        </div>
+
+      </article>
+
+      } @empty {
+
+      <div class="empty-state">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <h4>No categories found</h4>
+
+        <p>
+          We couldn't find any matching categories.
+          Try another search.
+        </p>
+
+        <button
+          type="button"
+          class="btn btn-outline-primary btn-sm"
+          (click)="onSearchChange('')">
+          Clear Search
+        </button>
+
+      </div>
+
+      }
+
+    </section>
+
+    <!-- ================= CUSTOM CATEGORY SECTION ================= -->
+    <section class="custom-category-section">
+
+      <div class="custom-category-content">
+
+        <div class="custom-category-icon">
+          <i class="fa-regular fa-lightbulb"></i>
+        </div>
+
+        <div class="custom-category-text">
+
+          <h4>Can't find your exact industry?</h4>
+
+          <p>
+            Don't worry, you can easily customize all subcategories,
+            product attributes, and storefront tags right after setup.
+          </p>
+
+        </div>
+
+      </div>
+
+      <button
+        type="button"
+        class="btn custom-template-btn"
+        (click)="requestCustomTemplate()">
+
+        Request Custom Template
+
+      </button>
+
+    </section>
+
+    <!-- ================= BOTTOM ACTION BAR ================= -->
+    <section class="bottom-action-wrapper">
+
+      <div class="bottom-action-bar">
+
+        <!-- LEFT ACTIONS -->
+        <div class="bottom-left-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="cancelSetup()">
+
+            <i class="fa-solid fa-xmark"></i>
+
+            <span>Cancel Setup</span>
+
+          </button>
+
+          <button
+            type="button"
+            class="btn save-draft-button"
+            (click)="saveDraft()">
+
+            Save as Draft
+
+          </button>
+
+        </div>
+
+        <!-- RIGHT ACTIONS -->
+        <div class="bottom-right-actions">
+
+          <div class="selected-status d-none d-sm-inline-flex">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <span>
+              Selected: {{ selectedCategoryData()?.title }}
+            </span>
+
+          </div>
+
+          <!-- BACK BUTTON -->
+          <button
+            type="button"
+            class="btn back-button"
+            disabled>
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            <span>Back</span>
+
+          </button>
+
+          <!-- CONTINUE BUTTON -->
+          <button
+            type="button"
+            class="btn continue-button"
+            [disabled]="!selectedCategoryData()"
+            (click)="continueToStoreInfo()">
+
+            <span>Continue to Store Info</span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
