@@ -60,7 +60,7 @@
             <label for="upi-id">UPI ID / VPA</label>
             <input id="upi-id" formControlName="upiId" placeholder="name@bank" autocomplete="off">
             @if (form.controls.upiId.touched && form.controls.upiId.invalid) {
-              <small>Enter a valid UPI ID, such as name@bank.</small>
+              <small>Enter a valid UPI ID, such as {{"name@bank"}}.</small>
             }
           </div>
         }

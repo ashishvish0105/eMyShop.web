@@ -1,1 +1,143 @@
-<p>coupons-promos works!</p>
+<section class="coupons-page">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="#">Home</a>
+    <span>/</span>
+    <a href="#">My Account</a>
+    <span>/</span>
+    <span>Coupons &amp; Promos</span>
+  </nav>
+
+  <header class="page-header">
+    <div>
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <h1>Coupons &amp; Promos</h1>
+        <span>2 New!</span>
+      </div>
+    </div>
+    <p>Apply eligible codes at checkout or directly to your cart.</p>
+  </header>
+
+  <section class="vip-banner">
+    <div class="vip-main">
+      <i class="fa-solid fa-crown"></i>
+      <div>
+        <div class="vip-title">
+          <h2>Gold VIP Member Perks</h2>
+          <span>540/750 pts</span>
+        </div>
+        <p>
+          <strong>$15 Summer Voucher unlocked</strong>
+          — Earn 210 more points to reach Platinum VIP tier.
+        </p>
+        <div class="vip-progress"><span></span></div>
+      </div>
+    </div>
+    <a href="#">View VIP Rewards</a>
+  </section>
+
+  <section class="redeem-card">
+    <form [formGroup]="redeemForm" (ngSubmit)="redeemPromo()" novalidate>
+      <div class="redeem-input">
+        <i class="fa-solid fa-ticket"></i>
+        <input type="text"
+               formControlName="promoCode"
+               placeholder="Enter promo code..."
+               aria-label="Promo code">
+      </div>
+      <button type="submit" class="btn btn-primary">Redeem</button>
+    </form>
+
+    @if (redeemFeedback(); as feedback) {
+      <p [class.success]="feedback.success"
+         [class.error]="!feedback.success">
+        {{ feedback.message }}
+      </p>
+    }
+  </section>
+
+  <nav class="filter-tabs" aria-label="Filter coupons">
+    <button type="button"
+            [class.active]="activeFilter() === 'available'"
+            (click)="setFilter('available')">
+      Available ({{ availableCount() }})
+    </button>
+    <button type="button"
+            [class.active]="activeFilter() === 'vip'"
+            (click)="setFilter('vip')">
+      VIP Exclusive ({{ vipCount() }})
+    </button>
+    <button type="button"
+            [class.active]="activeFilter() === 'expiring'"
+            (click)="setFilter('expiring')">
+      Expiring Soon ({{ expiringCount() }})
+    </button>
+    <button type="button"
+            [class.active]="activeFilter() === 'used'"
+            (click)="setFilter('used')">
+      Used/Expired
+    </button>
+  </nav>
+
+  <section class="coupon-grid">
+    @for (coupon of filteredCoupons(); track coupon.id) {
+      <article class="coupon-card"
+               [class.used]="coupon.used">
+        <div>
+          <div class="coupon-heading">
+            <div>
+              <span class="coupon-badge" [class]="coupon.badgeClass">
+                {{ coupon.badge }}
+              </span>
+              @if (coupon.newCoupon) {
+                <span class="new-badge">New!</span>
+              }
+            </div>
+            <small [class.vip-label]="coupon.vipExclusive">
+              {{ coupon.label }}
+            </small>
+          </div>
+
+          <h2>{{ coupon.title }}</h2>
+          <p>{{ coupon.description }}</p>
+        </div>
+
+        @if (coupon.used) {
+          <div class="used-footer">
+            <span>Code: {{ coupon.code }}</span>
+            <span>Expired</span>
+          </div>
+        } @else {
+          <div class="coupon-footer">
+            <div class="coupon-code">
+              <strong>{{ coupon.code }}</strong>
+              <button type="button"
+                      (click)="copyCode(coupon.code)">
+                <i class="fa-solid fa-copy"></i>
+                {{ copiedCode() === coupon.code ? 'Copied!' : 'Copy Code' }}
+              </button>
+            </div>
+            <div class="coupon-terms">
+              <span>{{ coupon.terms }}</span>
+              <button type="button" (click)="applyCoupon(coupon.code)">
+                Apply to Cart
+              </button>
+            </div>
+          </div>
+        }
+      </article>
+    } @empty {
+      <div class="empty-state">
+        <i class="fa-solid fa-ticket"></i>
+        <h2>No coupons in this category</h2>
+        <p>Choose another filter or check back for new promotions.</p>
+      </div>
+    }
+  </section>
+</section>
+
+@if (toast(); as toastState) {
+  <div class="toast-message">
+    <i class="fa-solid fa-check"></i>
+    <div><strong>{{ toastState.title }}</strong><span>{{ toastState.message }}</span></div>
+  </div>
+}

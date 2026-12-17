@@ -1,10 +1,12 @@
-<article class="payment-card" [class.default-card]="method().isDefault">
+@let paymentMethod = method();
+
+<article class="payment-card" [class.default-card]="paymentMethod.isDefault">
   <div>
     <header>
       <div class="method-badges">
-        @switch (method().type) {
+        @switch (paymentMethod.type) {
           @case ('card') {
-            @if (method().brand === 'Visa') {
+            @if (paymentMethod.brand === 'Visa') {
               <span class="brand visa">VISA</span>
             } @else {
               <span class="brand mastercard"><b></b><b></b></span>
@@ -14,16 +16,16 @@
             <span class="brand upi">UPI AUTOPAY</span>
           }
           @case ('wallet') {
-            <span class="brand wallet">{{ method().provider }}</span>
+            <span class="brand wallet">{{ paymentMethod.provider }}</span>
           }
         }
 
-        @if (method().isDefault) {
+        @if (paymentMethod.isDefault) {
           <span class="status default-status"><b></b>Default Checkout</span>
         }
-        @if (method().isVerified) {
+        @if (paymentMethod.isVerified) {
           <span class="status verified-status">
-            @switch (method().type) {
+            @switch (paymentMethod.type) {
               @case ('card') { Tokenized }
               @case ('upi') { Verified VPA }
               @case ('wallet') { Connected Wallet }
@@ -39,22 +41,22 @@
       </button>
     </header>
 
-    @switch (method().type) {
+    @switch (paymentMethod.type) {
       @case ('card') {
-        <h2>{{ method().holderName }}</h2>
-        <p class="method-description">{{ method().description }}</p>
+        <h2>{{ paymentMethod.holderName }}</h2>
+        <p class="method-description">{{ paymentMethod.description }}</p>
 
         <div class="card-details">
           <div>
-            <span>•••• &nbsp;•••• &nbsp;•••• &nbsp;{{ method().last4 }}</span>
+            <span>•••• &nbsp;•••• &nbsp;•••• &nbsp;{{ paymentMethod.last4 }}</span>
             <i class="fa-solid fa-microchip" title="EMV Smart Chip"></i>
           </div>
           <div>
-            <span>Expires: <strong>{{ method().expiry }}</strong></span>
-            <span>Type: <strong>{{ method().cardType }}</strong></span>
+            <span>Expires: <strong>{{ paymentMethod.expiry }}</strong></span>
+            <span>Type: <strong>{{ paymentMethod.cardType }}</strong></span>
           </div>
-          @if (method().extra) {
-            <p>Currency: <strong>{{ method().extra }}</strong></p>
+          @if (paymentMethod.extra) {
+            <p>Currency: <strong>{{ paymentMethod.extra }}</strong></p>
           }
         </div>
 
@@ -64,13 +66,13 @@
         </div>
       }
       @case ('upi') {
-        <h2>{{ method().upiId }}</h2>
-        <p class="method-description">{{ method().nickname }} • {{ method().bankName }}</p>
+        <h2>{{ paymentMethod.upiId }}</h2>
+        <p class="method-description">{{ paymentMethod.nickname }} • {{ paymentMethod.bankName }}</p>
 
         <div class="detail-list">
-          <div><span>Account Holder:</span><strong>{{ method().holderName }}</strong></div>
-          <div><span>Gateway Route:</span><strong>{{ method().gateway }}</strong></div>
-          <div><span>Refund Routing:</span><strong class="success">{{ method().refundRouting }}</strong></div>
+          <div><span>Account Holder:</span><strong>{{ paymentMethod.holderName }}</strong></div>
+          <div><span>Gateway Route:</span><strong>{{ paymentMethod.gateway }}</strong></div>
+          <div><span>Refund Routing:</span><strong class="success">{{ paymentMethod.refundRouting }}</strong></div>
         </div>
 
         <div class="secure-note success-note">
@@ -79,13 +81,13 @@
         </div>
       }
       @case ('wallet') {
-        <h2>{{ method().provider }} ({{ method().email }})</h2>
-        <p class="method-description">{{ method().nickname }} • Express Checkout</p>
+        <h2>{{ paymentMethod.provider }} ({{ paymentMethod.email }})</h2>
+        <p class="method-description">{{ paymentMethod.nickname }} • Express Checkout</p>
 
         <div class="detail-list">
-          <div><span>Pre-auth Limit:</span><strong>{{ method().preAuthLimit }}</strong></div>
-          <div><span>Last Used:</span><strong>{{ method().lastUsed }}</strong></div>
-          <div><span>Billing Protection:</span><strong class="indigo">{{ method().protection }}</strong></div>
+          <div><span>Pre-auth Limit:</span><strong>{{ paymentMethod.preAuthLimit }}</strong></div>
+          <div><span>Last Used:</span><strong>{{ paymentMethod.lastUsed }}</strong></div>
+          <div><span>Billing Protection:</span><strong class="indigo">{{ paymentMethod.protection }}</strong></div>
         </div>
 
         <div class="secure-note">
@@ -97,13 +99,13 @@
   </div>
 
   <footer>
-    @if (method().isDefault) {
+    @if (paymentMethod.isDefault) {
       <span><b></b>Primary Payment Method</span>
     } @else {
       <button type="button" (click)="onMakeDefault()">Set as Default</button>
     }
 
-    @if (method().isDefault) {
+    @if (paymentMethod.isDefault) {
       <small>Default method</small>
     } @else {
       <button type="button" class="remove" (click)="onRemove()">Remove</button>

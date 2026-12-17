@@ -308,7 +308,13 @@
   <div class="overlay" (click)="closeDeleteModal()">
     <section class="modal-card delete-modal" role="alertdialog" aria-modal="true" (click)="$event.stopPropagation()">
       <i class="fa-solid fa-trash"></i>
-      <h2>{{ address.defaultShipping || address.defaultBilling ? 'Cannot Delete Default Address' : `Delete "${address.displayName}"?` }}</h2>
+      <h2>
+        @if (address.defaultShipping || address.defaultBilling) {
+          Cannot Delete Default Address
+        } @else {
+          Delete "{{ address.displayName }}"?
+        }
+      </h2>
       <p>
         @if (address.defaultShipping || address.defaultBilling) {
           "{{ address.displayName }}" is currently designated as your primary shipping and billing destination.
