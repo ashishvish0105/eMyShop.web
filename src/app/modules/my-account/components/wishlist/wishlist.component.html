@@ -1,1 +1,485 @@
-<p>wishlist works!</p>
+<div class="wishlist-page">
+  <div class="utility-bar">
+    <div class="container-xl d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <span class="vip-chip">Gold VIP</span>
+        <span>Free 2-day delivery active on all member orders over $50</span>
+      </div>
+      <div class="d-none d-sm-flex align-items-center gap-3 utility-links">
+        <a href="#">Store Locator</a>
+        <span>•</span>
+        <a href="#">Track Order</a>
+        <span>•</span>
+        <a href="#">Help &amp; FAQ</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="container-xl">
+      <div class="d-flex align-items-center justify-content-between header-row">
+        <div class="d-flex align-items-center gap-4">
+          <a class="brand" href="#">
+            eMyshop<span>.</span>
+          </a>
+          <nav class="d-none d-lg-flex align-items-center gap-1 category-nav">
+            <a href="#">Product</a>
+            <a href="#">NewsFeed</a>
+            <a href="#">New Arrivals</a>
+            <a class="sale-link" href="#"><span></span>Sale</a>
+          </nav>
+        </div>
+
+        <div class="d-none d-md-flex header-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Search sneakers, apparel, brands, SKUs..." aria-label="Search shop">
+        </div>
+
+        <div class="d-flex align-items-center gap-2 header-actions">
+          <button type="button" title="Notifications" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+          <a class="wishlist-link" href="#" title="Wishlist" aria-label="Wishlist">
+            <i class="fa-solid fa-heart"></i>
+            <span>{{ totalSaved() }}</span>
+          </a>
+          <a href="#" title="Cart" aria-label="Cart">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>4</span>
+          </a>
+          <div class="user-pill d-none d-sm-flex">
+            <span>A</span>
+            <strong>Ashish</strong>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xl account-shell">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="#"><i class="fa-solid fa-house"></i> Home</a>
+      <span>/</span>
+      <a href="#">My Account</a>
+      <span>/</span>
+      <span>My Wishlist</span>
+    </nav>
+
+    <div class="row g-4 align-items-start">
+      <aside class="col-12 col-lg-3 account-sidebar">
+        <section class="account-card profile-card">
+          <div class="d-flex align-items-start justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div class="avatar-wrap">
+                <span>A</span>
+                <i class="fa-solid fa-circle online-dot"></i>
+              </div>
+              <div>
+                <div class="d-flex align-items-center gap-1">
+                  <h3>Ashish Sharma</h3>
+                  <i class="fa-solid fa-circle-check verified"></i>
+                </div>
+                <p>{{ "@Ashish0111" }}</p>
+                <small>{{"ashish.dev@example.com"}}</small>
+              </div>
+            </div>
+            <a href="#">Edit</a>
+          </div>
+
+          <div class="vip-card">
+            <div class="d-flex align-items-center justify-content-between">
+              <strong><i class="fa-solid fa-crown"></i> Gold VIP Member</strong>
+              <span>540 / 750 pts</span>
+            </div>
+            <div class="vip-progress"><span></span></div>
+            <div class="d-flex align-items-center justify-content-between">
+              <small>Next: <strong>$15 Reward</strong></small>
+              <a href="#">View Perks</a>
+            </div>
+          </div>
+        </section>
+
+        <nav class="account-card account-nav">
+          <div>
+            <span class="nav-heading">My Account</span>
+            <a href="#"><i class="fa-regular fa-user"></i><span>Personal Profile</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#"><i class="fa-solid fa-box-open"></i><span>My Orders</span><em>3 Active</em></a>
+            <a class="active" href="#"><i class="fa-solid fa-heart"></i><span>Wishlist</span><em>{{ totalSaved() }}</em></a>
+            <a href="#"><i class="fa-solid fa-location-dot"></i><span>Saved Addresses</span><small>2 locations</small></a>
+            <a href="#"><i class="fa-regular fa-credit-card"></i><span>Payment Methods</span><small>•••• 4242</small></a>
+          </div>
+
+          <div class="nav-section">
+            <span class="nav-heading">Shopping &amp; Orders</span>
+            <a href="#"><i class="fa-solid fa-cart-shopping"></i><span>My Shopping Cart</span><em>4 items</em></a>
+            <a href="#"><i class="fa-solid fa-truck"></i><span>Track Active Order</span><small class="on-delivery"><b></b>On Delivery</small></a>
+            <a href="#"><i class="fa-solid fa-arrow-left"></i><span>Returns &amp; Refunds</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a href="#"><i class="fa-solid fa-ticket"></i><span>Coupons &amp; Promos</span><em class="rose">2 New!</em></a>
+          </div>
+
+          <div class="nav-section">
+            <span class="nav-heading">Preferences &amp; Support</span>
+            <a href="#"><i class="fa-regular fa-bell"></i><span>Notifications</span><b class="notification-dot"></b></a>
+            <a href="#"><i class="fa-solid fa-headset"></i><span>24/7 Customer Care</span><small>Online</small></a>
+          </div>
+
+          <div class="return-card">
+            <strong><i class="fa-solid fa-shield-halved"></i> Zero Friction Return</strong>
+            <p>Hassle-Free 30-Day Returns with complimentary door pickup service across the US.</p>
+            <a href="#">Start a Quick Exchange <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+
+          <button type="button" class="sign-out" (click)="openSupport()">
+            <i class="fa-solid fa-right-from-bracket"></i> Sign Out of Account
+          </button>
+        </nav>
+      </aside>
+
+      <section class="col-12 col-lg-9 wishlist-main">
+        <section class="page-header-card">
+          <div>
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+              <h1>My Wishlist</h1>
+              <span>{{ totalSaved() }} Saved Items</span>
+            </div>
+            <p>Your favorite products, saved for later. Move items to your cart or track automated price drop alerts.</p>
+          </div>
+          <div class="header-action-buttons">
+            <button type="button" class="btn btn-light" (click)="toggleShare()">
+              <i class="fa-solid fa-share-nodes"></i> Share List
+            </button>
+            <button type="button" class="btn btn-light" (click)="toggleEmptyPreview()">
+              <i class="fa-regular fa-eye"></i> Preview Empty State
+            </button>
+            <button type="button" class="btn btn-primary" (click)="addAllAvailableToCart()">
+              <i class="fa-solid fa-bag-shopping"></i> Add All In-Stock to Cart (9)
+            </button>
+          </div>
+        </section>
+
+        <section class="row g-3 metrics-row">
+          <div class="col-6 col-xl-3">
+            <div class="metric-card">
+              <i class="fa-solid fa-heart indigo"></i>
+              <div><span>Total Saved</span><strong>{{ totalSaved() }} Items</strong><small>Est. $1,148.00</small></div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="metric-card">
+              <i class="fa-solid fa-circle-check green"></i>
+              <div><span>In Stock</span><strong>9 Products</strong><small>Ready for 2-Day dispatch</small></div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="metric-card">
+              <i class="fa-solid fa-clock amber"></i>
+              <div><span>Out of Stock</span><strong>3 Products</strong><small>Restock alert active</small></div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="metric-card">
+              <i class="fa-solid fa-arrow-trend-down rose"></i>
+              <div><span>Price Drops</span><strong>4 Deals</strong><small>Save up to 35% today</small></div>
+            </div>
+          </div>
+        </section>
+
+        <form class="toolbar-card" [formGroup]="filterForm" novalidate>
+          <div class="bulk-row">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+              <label class="select-all">
+                <input type="checkbox"
+                       [checked]="allVisibleSelected()"
+                       (change)="toggleSelectAll($event)">
+                <span>Select All ({{ totalSaved() }})</span>
+              </label>
+              <div class="bulk-actions">
+                <button type="button" (click)="moveSelectedToCart()">
+                  <i class="fa-solid fa-bag-shopping"></i>
+                  Move Selected to Cart
+                  <span>{{ selectedCount() }}</span>
+                </button>
+                <button type="button" (click)="removeSelectedItems()">
+                  <i class="fa-solid fa-trash"></i> Remove
+                </button>
+              </div>
+            </div>
+            <div class="estimated-value">Total Estimated Value: <strong>$1,148.00</strong></div>
+          </div>
+
+          <div class="filter-row">
+            <div class="search-field">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text"
+                     formControlName="search"
+                     placeholder="Search saved products by name, brand, or SKU..."
+                     aria-label="Search saved products">
+              @if (filterForm.controls.search.hasError('maxlength')) {
+                <small>Search is limited to 80 characters.</small>
+              }
+            </div>
+
+            <div class="filter-controls">
+              <select class="form-select" formControlName="category" aria-label="Filter by category">
+                <option value="all">Category: All</option>
+                <option value="running">Running Shoes</option>
+                <option value="training">Training</option>
+                <option value="lifestyle">Lifestyle</option>
+                <option value="apparel">Apparel &amp; Gear</option>
+              </select>
+              <select class="form-select" formControlName="stock" aria-label="Filter by stock">
+                <option value="all">Stock: All Items</option>
+                <option value="in-stock">In Stock Only</option>
+                <option value="on-sale">Price Drops / Sale</option>
+                <option value="out-of-stock">Backorders</option>
+              </select>
+              <select class="form-select" formControlName="sort" aria-label="Sort wishlist">
+                <option value="recent">Sort: Recently Added</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="discount">Biggest Discount</option>
+              </select>
+              <div class="view-switcher">
+                <button type="button"
+                        [class.active]="viewMode() === 'grid'"
+                        (click)="setViewMode('grid')"
+                        aria-label="Grid view">
+                  <i class="fa-solid fa-table-cells"></i>
+                </button>
+                <button type="button"
+                        [class.active]="viewMode() === 'list'"
+                        (click)="setViewMode('list')"
+                        aria-label="List view">
+                  <i class="fa-solid fa-list"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="product-grid" [class.list-view]="viewMode() === 'list'">
+          @for (product of pageProducts(); track product.id) {
+            <article class="product-card" [class.out-of-stock]="product.stock === 'out-of-stock'">
+              <div class="card-top">
+                <label>
+                  <input type="checkbox"
+                         [checked]="selectedIds().has(product.id)"
+                         (change)="toggleProductSelection(product.id, $event)">
+                  <span>Select</span>
+                </label>
+                <div>
+                  <button type="button" title="Quick view" (click)="openQuickView(product)">
+                    <i class="fa-solid fa-expand"></i>
+                  </button>
+                  <button type="button" title="Remove" (click)="removeProduct(product.id)">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="product-image">
+                <div class="product-badges">
+                  @if (product.discount) {
+                    <span class="deal-badge"><i class="fa-solid fa-tag"></i> {{ product.discount }} Deal</span>
+                  }
+                  @if (product.stock === 'in-stock') {
+                    <span class="stock-badge"><b></b>{{ product.stockLabel }}</span>
+                  } @else {
+                    <span class="out-badge"><i class="fa-solid fa-triangle-exclamation"></i>{{ product.stockLabel }}</span>
+                  }
+                </div>
+                <img [src]="product.image" [alt]="product.name" loading="lazy">
+              </div>
+
+              <div class="product-content">
+                <div class="product-meta">
+                  <span>{{ product.brand }} • {{ product.categoryLabel }}</span>
+                  <span>{{ product.sku }}</span>
+                </div>
+                <h2><a href="#">{{ product.name }}</a></h2>
+                <div class="rating">
+                  @for (star of [1, 2, 3, 4, 5]; track star) {
+                    @if (product.rating >= star) {
+                      <i class="fa-solid fa-star"></i>
+                    } @else if (product.rating >= star - 0.5) {
+                      <i class="fa-solid fa-star-half-stroke"></i>
+                    } @else {
+                      <i class="fa-regular fa-star"></i>
+                    }
+                  }
+                  <strong>{{ product.rating.toFixed(1) }}</strong>
+                  <span>({{ product.reviews }})</span>
+                </div>
+
+                <div class="price-row">
+                  <strong>{{ product.price | currency:'USD':'symbol':'1.2-2' }}</strong>
+                  @if (product.originalPrice) {
+                    <del>{{ product.originalPrice | currency:'USD':'symbol':'1.2-2' }}</del>
+                  }
+                  @if (product.shipping) {
+                    <small><i class="fa-solid fa-truck"></i>{{ product.shipping }}</small>
+                  }
+                  @if (product.restock) {
+                    <small class="restock">{{ product.restock }}</small>
+                  }
+                </div>
+
+                @if (product.notice) {
+                  <div class="notice-box">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>{{ product.notice }}</span>
+                  </div>
+                } @else {
+                  <div class="variant-box">
+                    <div><small>Saved Variant:</small><strong>{{ product.variant }}</strong></div>
+                    <button type="button" (click)="openQuickView(product)">Change</button>
+                  </div>
+                }
+
+                <div class="product-footer">
+                  @if (product.alertActive) {
+                    <span><i class="fa-solid fa-bell"></i> Drop Alert: <strong>Active</strong></span>
+                  } @else if (product.similar) {
+                    <button type="button" (click)="openQuickView(product)">{{ product.similar }}</button>
+                  }
+                  <small>{{ product.added }}</small>
+                </div>
+              </div>
+
+              <div class="product-action">
+                @if (product.stock === 'in-stock') {
+                  <button type="button" class="btn btn-primary" (click)="addToCart(product)">
+                    <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+                  </button>
+                } @else {
+                  <button type="button" class="btn notify-button" (click)="notifyRestock(product)">
+                    <i class="fa-solid fa-bell"></i> Notify Me When Available
+                  </button>
+                }
+              </div>
+            </article>
+          } @empty {
+            <div class="empty-products">
+              <i class="fa-solid fa-heart-crack"></i>
+              <h2>No wishlist products found</h2>
+              <p>Try changing your search or filter settings.</p>
+            </div>
+          }
+        </div>
+
+        <div class="pagination-card">
+          <p>
+            Showing <strong>{{ currentPage() === 1 ? 1 : 0 }} to {{ currentPage() === 1 ? 6 : 0 }}</strong>
+            of <strong>{{ totalSaved() }}</strong> saved products
+          </p>
+          <nav aria-label="Pagination">
+            <button type="button"
+                    [disabled]="currentPage() === 1"
+                    (click)="setPage(currentPage() - 1)"
+                    aria-label="Previous page">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            @for (page of paginationPages; track page) {
+              <button type="button"
+                      [class.active]="currentPage() === page"
+                      (click)="setPage(page)">
+                {{ page }}
+              </button>
+            }
+            <span>...</span>
+            <button type="button"
+                    [disabled]="currentPage() === 7"
+                    (click)="setPage(currentPage() + 1)"
+                    aria-label="Next page">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </nav>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-xl text-center">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a><span>•</span>
+        <a href="#">Terms of Service</a><span>•</span>
+        <a href="#">Shipping &amp; Returns</a><span>•</span>
+        <a href="#">Contact Support</a>
+      </div>
+      <p>© 2025 eMyshop Inc. All rights reserved. Designed for speed, comfort &amp; everyday athletic lifestyle.</p>
+    </div>
+  </footer>
+
+  @if (shareOpen()) {
+    <div class="overlay" (click)="toggleShare()">
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="share-title" (click)="$event.stopPropagation()">
+        <div class="modal-heading">
+          <div><i class="fa-solid fa-share-nodes"></i><h2 id="share-title">Share Your Wishlist</h2></div>
+          <button type="button" (click)="toggleShare()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p>Anyone with this exclusive link can view your curated wishlist and choose gifts for you in the exact sizes you saved.</p>
+        <label>Public Share Link</label>
+        <div class="share-link">
+          <input type="text" readonly value="https://emyshop.com/wishlist/ashish-sharma-2025">
+          <button type="button" (click)="copyShareLink()">Copy</button>
+        </div>
+        <div class="social-buttons">
+          <button type="button" (click)="shareVia('twitter')" aria-label="Share on Twitter"><i class="fa-brands fa-x-twitter"></i></button>
+          <button type="button" (click)="shareVia('whatsapp')" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+          <button type="button" (click)="shareVia('email')" aria-label="Email wishlist"><i class="fa-solid fa-envelope"></i></button>
+        </div>
+      </section>
+    </div>
+  }
+
+  @if (emptyOpen()) {
+    <div class="overlay" (click)="toggleEmptyPreview()">
+      <section class="modal-card empty-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+        <i class="fa-solid fa-heart-crack"></i>
+        <span>Empty State Simulation</span>
+        <h2>Your Wishlist is Empty</h2>
+        <p>Explore our new summer collection or trending running shoes, and click the heart icon on any product to save it right here!</p>
+        <div>
+          <button type="button" class="btn btn-primary" (click)="toggleEmptyPreview()">Explore Trending Products</button>
+          <button type="button" class="btn btn-light" (click)="toggleEmptyPreview()">Close Preview</button>
+        </div>
+      </section>
+    </div>
+  }
+
+  @if (quickViewProduct(); as product) {
+    <div class="overlay" (click)="closeQuickView()">
+      <section class="modal-card quick-view" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+        <div class="modal-heading">
+          <h2>Quick View</h2>
+          <button type="button" (click)="closeQuickView()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <img [src]="product.image" [alt]="product.name">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.brand }} • {{ product.sku }}</p>
+        <strong>{{ product.price | currency:'USD':'symbol':'1.2-2' }}</strong>
+        <div class="variant-box">
+          <div><small>Saved Variant:</small><strong>{{ product.variant }}</strong></div>
+        </div>
+        @if (product.stock === 'in-stock') {
+          <button type="button" class="btn btn-primary" (click)="addToCart(product); closeQuickView()">
+            <i class="fa-solid fa-bag-shopping"></i> Add to Cart
+          </button>
+        } @else {
+          <button type="button" class="btn notify-button" (click)="notifyRestock(product); closeQuickView()">
+            <i class="fa-solid fa-bell"></i> Notify Me When Available
+          </button>
+        }
+      </section>
+    </div>
+  }
+
+  @if (toast(); as toastState) {
+    <div class="toast-message" [class.error]="!toastState.success">
+      <i [class]="toastState.success ? 'fa-solid fa-check' : 'fa-solid fa-bell'"></i>
+      <div><strong>{{ toastState.title }}</strong><span>{{ toastState.message }}</span></div>
+    </div>
+  }
+</div>

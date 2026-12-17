@@ -1,1 +1,340 @@
-<p>save-address works!</p>
+<section class="saved-address-page">
+  <header class="page-header-card">
+    <div>
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <h1>Saved Addresses</h1>
+        <span>{{ addressCount() }} Locations</span>
+      </div>
+      <p>
+        Manage your delivery and billing addresses for fast and seamless checkout.
+        Set default locations to activate one-click order fulfillment.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-light" (click)="toggleEmptyPreview()">
+        <i class="fa-regular fa-eye"></i>
+        {{ emptyPreview() ? 'Restore Grid' : 'Preview Empty' }}
+      </button>
+      <button type="button" class="btn tips-button" (click)="openSupport()">
+        <i class="fa-solid fa-bolt"></i> Fast Delivery Tips
+      </button>
+      <button type="button" class="btn btn-primary" (click)="openAddressModal('add')">
+        <i class="fa-solid fa-plus"></i> Add New Address
+      </button>
+    </div>
+  </header>
+
+  @if (!emptyPreview()) {
+    <section class="row g-3 metrics-row">
+      <div class="col-6 col-xl-3">
+        <article class="metric-card">
+          <span>Total Stored</span>
+          <div><strong>{{ addressCount() }}</strong><small>Locations</small></div>
+          <p>2 Shipping, 1 Billing</p>
+        </article>
+      </div>
+      <div class="col-6 col-xl-3">
+        <article class="metric-card">
+          <span>Default Shipping</span>
+          @if (defaultShipping(); as shipping) {
+            <div><b></b><strong>{{ shipping.displayName }}</strong></div>
+            <p>Primary Residence</p>
+          }
+        </article>
+      </div>
+      <div class="col-6 col-xl-3">
+        <article class="metric-card">
+          <span>Default Billing</span>
+          @if (defaultBilling(); as billing) {
+            <div><b class="billing"></b><strong>{{ billing.displayName }}</strong></div>
+            <p>Synced with VIP Card</p>
+          }
+        </article>
+      </div>
+      <div class="col-6 col-xl-3">
+        <article class="metric-card">
+          <span>Carrier Verification</span>
+          <div><i class="fa-solid fa-circle-check"></i><strong>100% Verified</strong></div>
+          <p>USPS / FedEx Validated</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="address-grid">
+      @for (address of addresses(); track address.id) {
+        <article class="address-card">
+          <div>
+            <div class="address-card-heading">
+              <div>
+                @switch (address.label) {
+                  @case ('Home') {
+                    <span class="label-chip"><i class="fa-solid fa-house"></i>Home</span>
+                  }
+                  @case ('Work') {
+                    <span class="label-chip"><i class="fa-solid fa-building"></i>Work</span>
+                  }
+                  @default {
+                    <span class="label-chip"><i class="fa-solid fa-location-dot"></i>{{ address.displayName }}</span>
+                  }
+                }
+
+                @if (address.defaultShipping) {
+                  <span class="badge shipping-badge">Default Shipping</span>
+                }
+                @if (address.defaultBilling) {
+                  <span class="badge billing-badge">Default Billing</span>
+                }
+                @if (address.secondary) {
+                  <span class="badge secondary-badge">Secondary</span>
+                }
+              </div>
+              <button type="button" (click)="openAddressModal('edit', address)" aria-label="Edit address">
+                <i class="fa-solid fa-pencil"></i>
+              </button>
+            </div>
+
+            <div class="recipient">
+              <div>
+                <h2>{{ address.fullName }}</h2>
+                @if (address.verified) {
+                  <span><i class="fa-solid fa-circle-check"></i>Verified</span>
+                }
+              </div>
+              @if (address.company) {
+                <strong>{{ address.company }}</strong>
+              }
+              <p>{{ address.phone }}</p>
+            </div>
+
+            <div class="address-details">
+              <p>{{ address.building }}</p>
+              @if (address.street) {
+                <p>{{ address.street }}</p>
+              }
+              <p>{{ address.city }}, {{ address.state }} {{ address.zip }}, {{ address.country }}</p>
+              <div>
+                @if (address.landmark) {
+                  <p><strong>Landmark:</strong> {{ address.landmark }}</p>
+                }
+                @if (address.secondary) {
+                  <p><strong>Type:</strong> Mountain Residential Cabin</p>
+                } @else if (address.label === 'Home') {
+                  <p><strong>Type:</strong> Residential (Gate Code: #4812)</p>
+                } @else if (address.label === 'Work') {
+                  <p><strong>Hours:</strong> Mon-Fri, 9:00 AM – 5:00 PM Only</p>
+                }
+              </div>
+            </div>
+
+            @if (address.instructions) {
+              <div class="instruction-box">
+                <i class="fa-solid fa-circle-info"></i>
+                <p><strong>Instructions:</strong> "{{ address.instructions }}"</p>
+              </div>
+            }
+          </div>
+
+          <div class="address-actions">
+            @if (address.defaultShipping || address.defaultBilling) {
+              <span><b></b>Primary Active Address</span>
+            } @else {
+              <div>
+                <button type="button" (click)="setAsDefault(address.id, 'shipping')">Set Default Shipping</button>
+                <span>•</span>
+                <button type="button" (click)="setAsDefault(address.id, 'billing')">Set Billing</button>
+              </div>
+            }
+            <button type="button" (click)="openDeleteModal(address)">
+              <i class="fa-solid fa-trash"></i> Delete
+            </button>
+          </div>
+        </article>
+      } @empty {
+        <div class="empty-products">
+          <i class="fa-solid fa-location-dot"></i>
+          <h2>No saved addresses</h2>
+          <p>Add an address to continue.</p>
+        </div>
+      }
+
+      <button type="button" class="add-address-card" (click)="openAddressModal('add')">
+        <i class="fa-solid fa-location-crosshairs"></i>
+        <strong>Add New Address</strong>
+        <span>Register a new home, office, or gift delivery destination</span>
+        <small>Click to configure</small>
+      </button>
+    </section>
+  } @else {
+    <section class="empty-state">
+      <i class="fa-solid fa-location-dot"></i>
+      <span>Empty State Simulation</span>
+      <h2>No saved addresses yet</h2>
+      <p>
+        Add a delivery address to enjoy 1-click checkout, automated carrier shipping rates,
+        and track your VIP member deliveries with live alerts.
+      </p>
+      <button type="button" class="btn btn-primary" (click)="openAddressModal('add')">
+        <i class="fa-solid fa-circle-plus"></i> Add Your First Address
+      </button>
+    </section>
+  }
+</section>
+
+@if (addressModalOpen()) {
+  <div class="overlay" (click)="closeAddressModal()">
+    <section class="modal-card address-modal" role="dialog" aria-modal="true" aria-labelledby="address-modal-title" (click)="$event.stopPropagation()">
+      <header>
+        <div>
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <h2 id="address-modal-title">{{ editingAddressId() !== null ? 'Edit Saved Address' : 'Add New Delivery Address' }}</h2>
+            <p>Postal carrier validation active for seamless dispatch</p>
+          </div>
+        </div>
+        <button type="button" (click)="closeAddressModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+
+      <form [formGroup]="addressForm" (ngSubmit)="submitAddress()" novalidate>
+        <input type="hidden" formControlName="label">
+        <div class="field-group">
+          <label>Address Label</label>
+          <div class="label-selector">
+            <button type="button"
+                    [class.active]="addressForm.controls.label.value === 'Home'"
+                    (click)="setLabelType('Home')">
+              <i class="fa-solid fa-house"></i> Home
+            </button>
+            <button type="button"
+                    [class.active]="addressForm.controls.label.value === 'Work'"
+                    (click)="setLabelType('Work')">
+              <i class="fa-solid fa-building"></i> Work
+            </button>
+            <button type="button"
+                    [class.active]="addressForm.controls.label.value === 'Other'"
+                    (click)="setLabelType('Other')">
+              <i class="fa-solid fa-location-dot"></i> Other
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-sm-6">
+            <label for="address-full-name">Full Name <span>*</span></label>
+            <input id="address-full-name" type="text" formControlName="fullName" placeholder="e.g. Ashish Sharma">
+            @if (addressForm.controls.fullName.touched && addressForm.controls.fullName.invalid) {
+              <small>Enter a full name (maximum 80 characters).</small>
+            }
+          </div>
+          <div class="col-12 col-sm-6">
+            <label for="address-phone">Mobile Phone <span>*</span></label>
+            <input id="address-phone" type="tel" formControlName="phone" placeholder="555-019-2831">
+            @if (addressForm.controls.phone.touched && addressForm.controls.phone.invalid) {
+              <small>Enter a valid mobile phone number.</small>
+            }
+          </div>
+          <div class="col-12">
+            <label for="address-building">Flat / House No., Apartment or Suite <span>*</span></label>
+            <input id="address-building" type="text" formControlName="building" placeholder="e.g. Apt 4B, The Grandview Heights">
+            @if (addressForm.controls.building.touched && addressForm.controls.building.invalid) {
+              <small>Enter the building or apartment details.</small>
+            }
+          </div>
+          <div class="col-12">
+            <label for="address-street">Street Address &amp; Colony</label>
+            <input id="address-street" type="text" formControlName="street" placeholder="e.g. 742 Evergreen Terrace">
+            @if (addressForm.controls.street.touched && addressForm.controls.street.invalid) {
+              <small>Enter the street address and colony.</small>
+            }
+          </div>
+          <div class="col-12 col-sm-4">
+            <label for="address-city">City <span>*</span></label>
+            <input id="address-city" type="text" formControlName="city" placeholder="Springfield">
+            @if (addressForm.controls.city.touched && addressForm.controls.city.invalid) {
+              <small>Enter a city.</small>
+            }
+          </div>
+          <div class="col-12 col-sm-4">
+            <label for="address-state">State / Province <span>*</span></label>
+            <input id="address-state" type="text" formControlName="state" placeholder="Oregon">
+            @if (addressForm.controls.state.touched && addressForm.controls.state.invalid) {
+              <small>Enter a state or province.</small>
+            }
+          </div>
+          <div class="col-12 col-sm-4">
+            <label for="address-zip">Postal / ZIP Code <span>*</span></label>
+            <input id="address-zip" type="text" formControlName="zip" placeholder="97477">
+            @if (addressForm.controls.zip.touched && addressForm.controls.zip.invalid) {
+              <small>Enter a valid postal or ZIP code.</small>
+            }
+          </div>
+          <div class="col-12 col-sm-6">
+            <label for="address-landmark">Landmark <small>(Optional)</small></label>
+            <input id="address-landmark" type="text" formControlName="landmark" placeholder="e.g. Near Centennial Park">
+          </div>
+          <div class="col-12 col-sm-6">
+            <label for="address-company">Company Name <small>(Optional)</small></label>
+            <input id="address-company" type="text" formControlName="company" placeholder="e.g. Apex Global Technologies">
+          </div>
+          <div class="col-12">
+            <label for="address-instructions">Courier Delivery Instructions &amp; Security Gate Code</label>
+            <textarea id="address-instructions" rows="2" formControlName="instructions" placeholder="e.g. Ring Apt 4B on intercom or leave with concierge..."></textarea>
+          </div>
+        </div>
+
+        <div class="default-options">
+          <label>
+            <input type="checkbox" formControlName="defaultShipping">
+            Set as my Default Shipping Address
+          </label>
+          <label>
+            <input type="checkbox" formControlName="defaultBilling">
+            Set as my Default Billing Address
+          </label>
+        </div>
+
+        <footer>
+          <button type="button" class="btn btn-light" (click)="closeAddressModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            {{ editingAddressId() !== null ? 'Update Address' : 'Save Address' }}
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+}
+
+@if (pendingDelete(); as address) {
+  <div class="overlay" (click)="closeDeleteModal()">
+    <section class="modal-card delete-modal" role="alertdialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <i class="fa-solid fa-trash"></i>
+      <h2>{{ address.defaultShipping || address.defaultBilling ? 'Cannot Delete Default Address' : `Delete "${address.displayName}"?` }}</h2>
+      <p>
+        @if (address.defaultShipping || address.defaultBilling) {
+          "{{ address.displayName }}" is currently designated as your primary shipping and billing destination.
+        } @else {
+          Are you sure you want to remove this saved address from your eMyshop account?
+        }
+      </p>
+      @if (address.defaultShipping || address.defaultBilling) {
+        <div class="protected-notice">
+          <i class="fa-solid fa-shield-halved"></i>
+          Set another address as default before removing this protected address.
+        </div>
+      }
+      <footer>
+        <button type="button" class="btn btn-light" (click)="closeDeleteModal()">Keep Address</button>
+        @if (!(address.defaultShipping || address.defaultBilling)) {
+          <button type="button" class="btn btn-danger" (click)="confirmDelete()">Delete Address</button>
+        }
+      </footer>
+    </section>
+  </div>
+}
+
+@if (toast(); as toastState) {
+  <div class="toast-message" [class.error]="!toastState.success">
+    <i [class]="toastState.success ? 'fa-solid fa-check' : 'fa-solid fa-bell'"></i>
+    <div><strong>{{ toastState.title }}</strong><span>{{ toastState.message }}</span></div>
+  </div>
+}
