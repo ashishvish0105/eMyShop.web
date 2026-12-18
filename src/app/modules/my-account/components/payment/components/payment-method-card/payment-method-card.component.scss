@@ -239,7 +239,7 @@ h2 {
   }
 }
 
-footer {
+.payment-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -247,6 +247,7 @@ footer {
   margin-top: 1.25rem;
   padding-top: .875rem;
   border-top: 1px solid #f1f5f9;
+  background: transparent;
   font-size: .75rem;
 
   > span {
