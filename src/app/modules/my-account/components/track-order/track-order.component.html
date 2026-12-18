@@ -1,1 +1,166 @@
-<p>track-order works!</p>
+<section class="track-order-page" aria-labelledby="track-order-title">
+  <header class="track-order-header">
+    <div>
+      <p class="eyebrow">My Account / Track Active Order</p>
+      <h1 id="track-order-title">Track Active Order</h1>
+      <p class="header-copy">Follow your shipment, courier details, and delivery progress.</p>
+    </div>
+
+    <form [formGroup]="trackingForm" class="order-selector-form">
+      <label for="orderSelector">Active order</label>
+      <select id="orderSelector" formControlName="orderId">
+        @for (order of orders(); track order.id) {
+          <option [value]="order.id">#{{ order.id }} · {{ order.status }}</option>
+        }
+      </select>
+    </form>
+  </header>
+
+  <div class="header-actions">
+    <a class="action-button secondary" [href]="selectedOrder().courierPhoneHref">
+      <i class="fa-solid fa-phone" aria-hidden="true"></i>
+      Contact Courier
+    </a>
+    <a class="action-button primary" [href]="invoiceUrl()" download="eMyshop-invoice.txt">
+      <i class="fa-solid fa-download" aria-hidden="true"></i>
+      Download Invoice
+    </a>
+  </div>
+
+  <section class="status-card">
+    <div class="status-card-header">
+      <div>
+        <div class="status-title-row">
+          <h2>Order #{{ selectedOrder().id }}</h2>
+          <span class="status-badge" [class.shipped]="selectedOrder().status === 'Shipped'">
+            <span class="status-dot"></span>
+            {{ selectedOrder().status }}
+          </span>
+        </div>
+        <p>Estimated delivery:
+          <strong>{{ selectedOrder().estimatedDelivery }}</strong>
+        </p>
+      </div>
+      <div class="tracking-id">
+        <span>Tracking ID</span>
+        <strong>{{ selectedOrder().trackingId }}</strong>
+      </div>
+    </div>
+
+    <div class="stepper-scroll">
+      <ol class="tracking-stepper" aria-label="Shipment progress">
+        @for (step of selectedOrder().steps; track step.label) {
+          <li [class.complete]="step.status === 'complete'"
+              [class.active]="step.status === 'active'"
+              [class.pending]="step.status === 'pending'">
+            <span class="step-icon">
+              <i [class]="step.icon" aria-hidden="true"></i>
+            </span>
+            <strong>{{ step.label }}</strong>
+            <small>{{ step.date }}</small>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <div class="tracking-grid">
+    <div class="tracking-sidebar">
+      <section class="panel route-panel">
+        <div class="panel-header">
+          <h2>Live Delivery Route</h2>
+          <span>2.4 km away</span>
+        </div>
+        <img class="route-map" [src]="selectedOrder().mapImage"
+             alt="Live delivery route map for the selected order">
+
+        <div class="courier-card">
+          <div class="courier-avatar">{{ selectedOrder().courierName.charAt(0) }}</div>
+          <div>
+            <strong>{{ selectedOrder().courierName }}</strong>
+            <p>eMyshop Express · {{ selectedOrder().courierPhone }}</p>
+          </div>
+          <a [href]="selectedOrder().courierPhoneHref"
+             class="icon-action"
+             aria-label="Call courier">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <form [formGroup]="trackingForm" class="instructions-form"
+              (ngSubmit)="saveInstructions()">
+          <label for="deliveryInstructions">Delivery Instructions</label>
+          <div class="instructions-input-row">
+            <input id="deliveryInstructions"
+                   type="text"
+                   formControlName="instructions"
+                   maxlength="180"
+                   placeholder="Add delivery instructions">
+            <button type="submit" [disabled]="trackingForm.controls.instructions.invalid">
+              {{ instructionsSaved() ? 'Saved' : 'Save' }}
+            </button>
+          </div>
+          @if (trackingForm.controls.instructions.touched &&
+               trackingForm.controls.instructions.invalid) {
+            <small>Enter up to 180 characters.</small>
+          }
+        </form>
+      </section>
+    </div>
+
+    <section class="panel timeline-panel">
+      <h2>Detailed Tracking Timeline</h2>
+      <ol class="timeline">
+        @for (checkpoint of selectedOrder().timeline; track checkpoint.title) {
+          <li [class.active]="checkpoint.active">
+            <span class="timeline-marker"></span>
+            <div>
+              <strong>{{ checkpoint.title }}</strong>
+              <p>{{ checkpoint.description }}</p>
+              <small>{{ checkpoint.location }}</small>
+            </div>
+          </li>
+        }
+      </ol>
+    </section>
+  </div>
+
+  <section class="panel shipment-panel">
+    <div class="shipment-items">
+      <h2>Items in This Shipment ({{ selectedOrder().items.length }})</h2>
+      @for (item of selectedOrder().items; track item.name) {
+        <article class="shipment-item">
+          <img [src]="item.image" [alt]="item.name">
+          <div>
+            <strong>{{ item.name }}</strong>
+            <p>{{ item.detail }}</p>
+          </div>
+          <b>{{ item.price }}</b>
+        </article>
+      }
+    </div>
+
+    <div class="address-summary">
+      <h2>Shipping Address</h2>
+      <strong>{{ selectedOrder().shippingAddress.name }}</strong>
+      @for (line of selectedOrder().shippingAddress.lines; track line) {
+        <p>{{ line }}</p>
+      }
+      <p>Phone: {{ selectedOrder().shippingAddress.phone }}</p>
+      <div class="order-total">
+        <span>Order Total</span>
+        <strong>{{ selectedOrder().total }}</strong>
+      </div>
+    </div>
+  </section>
+
+  @if (toast(); as toastMessage) {
+    <div class="toast" role="status" aria-live="polite">
+      <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+      <div>
+        <strong>{{ toastMessage.title }}</strong>
+        <p>{{ toastMessage.message }}</p>
+      </div>
+    </div>
+  }
+</section>
