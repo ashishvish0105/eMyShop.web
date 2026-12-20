@@ -40,45 +40,6 @@
   }
 }
 
-.heading-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-
-  h1 {
-    margin: 0;
-    color: #111c2d;
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
-    font-weight: 800;
-  }
-
-  p {
-    margin: 0;
-    color: #464555;
-    font-size: .875rem;
-  }
-}
-
-.online-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  padding: .35rem .75rem;
-  border-radius: 999px;
-  color: #005320;
-  background: #7ffc97;
-  font-size: .75rem;
-  font-weight: 700;
-
-  b {
-    width: .5rem;
-    height: .5rem;
-    border-radius: 50%;
-    background: #00702f;
-  }
-}
-
 .support-channels {
   margin: 0;
 }
@@ -438,11 +399,6 @@
 }
 
 @media (max-width: 767.98px) {
-  .heading-row {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .quick-actions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

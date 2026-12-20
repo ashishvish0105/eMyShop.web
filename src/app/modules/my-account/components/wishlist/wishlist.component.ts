@@ -8,6 +8,7 @@ import {
   Validators
 } from '@angular/forms';
 import { startWith } from 'rxjs';
+import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 type StockFilter = 'all' | 'in-stock' | 'out-of-stock' | 'on-sale';
 type SortOption = 'recent' | 'price-low' | 'price-high' | 'discount';
@@ -54,12 +55,25 @@ export interface WishlistProduct {
 @Component({
   selector: 'app-wishlist',
   standalone: true,
-  imports: [CurrencyPipe, ReactiveFormsModule],
+  imports: [CurrencyPipe, ReactiveFormsModule, SectionTitleComponent],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.scss'
 })
 export class WishlistComponent {
   private toastTimer?: ReturnType<typeof setTimeout>;
+
+  get PageDetails(): {
+    Title: string;
+    Description: string;
+    badge: string;
+  } {
+    return {
+      Title: 'My Wishlist',
+      Description:
+        'Your favorite products, saved for later. Move items to your cart or track automated price drop alerts.',
+      badge: `${this.totalSaved()} Saved Items`
+    };
+  }
 
   readonly filterForm = new FormGroup({
     search: new FormControl('', {

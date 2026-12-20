@@ -4,6 +4,7 @@ import {
   computed,
   signal
 } from '@angular/core';
+import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 type NotificationFilter =
   | 'all'
@@ -31,13 +32,25 @@ interface NotificationItem {
 @Component({
   selector: 'app-notification',
   standalone: true,
-  imports: [],
+  imports: [SectionTitleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './notification.component.html',
   styleUrl: './notification.component.scss'
 })
 export class NotificationComponent {
   readonly activeFilter = signal<NotificationFilter>('all');
+
+  get PageDetails(): {
+    Title: string;
+    Description: string;
+    badge: string;
+  } {
+    return {
+      Title: 'Notifications',
+      Description: 'Stay up to date with orders, offers, and account activity.',
+      badge: `${this.unreadCount()} Unread`
+    };
+  }
 
   readonly notifications = signal<NotificationItem[]>([
     {

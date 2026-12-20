@@ -4,6 +4,7 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 type AddressLabel = 'Home' | 'Work' | 'Other';
 type DefaultType = 'shipping' | 'billing';
@@ -38,13 +39,26 @@ interface ToastState {
 @Component({
   selector: 'app-save-address',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, SectionTitleComponent],
   templateUrl: './save-address.component.html',
   styleUrl: './save-address.component.scss'
 })
 export class SaveAddressComponent {
   private readonly fb = inject(FormBuilder).nonNullable;
   private toastTimer?: ReturnType<typeof setTimeout>;
+
+  get PageDetails(): {
+    Title: string;
+    Description: string;
+    badge: string;
+  } {
+    return {
+      Title: 'Saved Addresses',
+      Description:
+        'Manage your delivery and billing addresses for fast and seamless checkout. Set default locations to activate one-click order fulfillment.',
+      badge: `${this.addressCount()} Locations`
+    };
+  }
 
   readonly addresses = signal<SavedAddress[]>([
     {

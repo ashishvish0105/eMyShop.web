@@ -1,30 +1,30 @@
 <section class="track-order-page" aria-labelledby="track-order-title">
-  <header class="track-order-header">
-    <div>
-      <h1 id="track-order-title">Track Active Order</h1>
-      <p class="header-copy">Follow your shipment, courier details, and delivery progress.</p>
+  <app-section-title
+    [titleType]="'WithRadius'"
+    [TitleName]="PageDetails.Title"
+    [Description]="PageDetails.Description"
+    [Badge]="PageDetails.badge">
+    <div class="header-actions" slot-section-title>
+      <form [formGroup]="trackingForm" class="order-selector-form">
+        <label for="orderSelector">Active order</label>
+        <select id="orderSelector" formControlName="orderId">
+          @for (order of orders(); track order.id) {
+            <option [value]="order.id">#{{ order.id }} · {{ order.status }}</option>
+          }
+        </select>
+      </form>
+      <div class="header-action-buttons">
+        <a class="action-button secondary" [href]="selectedOrder().courierPhoneHref">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          Contact Courier
+        </a>
+        <a class="action-button primary" [href]="invoiceUrl()" download="eMyshop-invoice.txt">
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          Download Invoice
+        </a>
+      </div>
     </div>
-
-    <form [formGroup]="trackingForm" class="order-selector-form">
-      <label for="orderSelector">Active order</label>
-      <select id="orderSelector" formControlName="orderId">
-        @for (order of orders(); track order.id) {
-          <option [value]="order.id">#{{ order.id }} · {{ order.status }}</option>
-        }
-      </select>
-    </form>
-  </header>
-
-  <div class="header-actions">
-    <a class="action-button secondary" [href]="selectedOrder().courierPhoneHref">
-      <i class="fa-solid fa-phone" aria-hidden="true"></i>
-      Contact Courier
-    </a>
-    <a class="action-button primary" [href]="invoiceUrl()" download="eMyshop-invoice.txt">
-      <i class="fa-solid fa-download" aria-hidden="true"></i>
-      Download Invoice
-    </a>
-  </div>
+  </app-section-title>
 
   <section class="status-card">
     <div class="status-card-header">

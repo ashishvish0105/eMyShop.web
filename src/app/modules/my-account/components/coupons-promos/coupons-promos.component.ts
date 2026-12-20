@@ -11,6 +11,7 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 type CouponFilter = 'available' | 'vip' | 'expiring' | 'used';
 
@@ -38,7 +39,7 @@ interface ToastState {
 @Component({
   selector: 'app-coupons-promos',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, SectionTitleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './coupons-promos.component.html',
   styleUrl: './coupons-promos.component.scss'
@@ -47,6 +48,12 @@ export class CouponsPromosComponent {
   private readonly fb = inject(FormBuilder).nonNullable;
   private readonly destroyRef = inject(DestroyRef);
   private toastTimer?: ReturnType<typeof setTimeout>;
+
+  readonly PageDetails = {
+    Title: 'Coupons & Promos',
+    Description: 'Apply eligible codes at checkout or directly to your cart.',
+    badge: '2 New!'
+  };
 
   readonly activeFilter = signal<CouponFilter>('available');
   readonly copiedCode = signal<string | null>(null);

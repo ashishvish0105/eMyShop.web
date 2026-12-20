@@ -1,17 +1,16 @@
 <section class="returns-page">
-  <header class="page-header">
-    <div class="d-flex align-items-center gap-3 flex-wrap">
-      <h1>Returns &amp; Refunds</h1>
-      <span class="policy-badge">
-        <i class="fa-solid fa-circle-check"></i>
-        Zero Friction 30-Day Return Policy
-      </span>
+  <app-section-title
+    [titleType]="'WithRadius'"
+    [TitleName]="PageDetails.Title"
+    [Description]="PageDetails.Description"
+    [Badge]="PageDetails.badge">
+    <div class="header-actions" slot-section-title>
+      <button type="button" class="btn btn-primary" (click)="openStartReturn()">
+        <i class="fa-solid fa-plus"></i>
+        Start a New Return
+      </button>
     </div>
-    <button type="button" class="btn btn-primary" (click)="openStartReturn()">
-      <i class="fa-solid fa-plus"></i>
-      Start a New Return
-    </button>
-  </header>
+  </app-section-title>
 
   <section class="row g-3 metrics-row">
     <div class="col-12 col-sm-4">

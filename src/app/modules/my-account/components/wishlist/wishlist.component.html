@@ -1,14 +1,11 @@
 <div class="wishlist-page">
   <section class="wishlist-main">
-        <section class="page-header-card">
-          <div>
-            <div class="d-flex align-items-center gap-3 flex-wrap">
-              <h1>My Wishlist</h1>
-              <span>{{ totalSaved() }} Saved Items</span>
-            </div>
-            <p>Your favorite products, saved for later. Move items to your cart or track automated price drop alerts.</p>
-          </div>
-          <div class="header-action-buttons">
+        <app-section-title
+          [titleType]="'WithRadius'"
+          [TitleName]="PageDetails.Title"
+          [Description]="PageDetails.Description"
+          [Badge]="PageDetails.badge">
+          <div class="header-actions" slot-section-title>
             <button type="button" class="btn btn-light" (click)="toggleShare()">
               <i class="fa-solid fa-share-nodes"></i> Share List
             </button>
@@ -19,7 +16,7 @@
               <i class="fa-solid fa-bag-shopping"></i> Add All In-Stock to Cart (9)
             </button>
           </div>
-        </section>
+        </app-section-title>
 
         <section class="row g-3 metrics-row">
           <div class="col-6 col-xl-3">

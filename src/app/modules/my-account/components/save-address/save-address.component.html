@@ -1,17 +1,10 @@
 <section class="saved-address-page">
-  <header class="page-header-card">
-    <div>
-      <div class="d-flex align-items-center gap-3 flex-wrap">
-        <h1>Saved Addresses</h1>
-        <span>{{ addressCount() }} Locations</span>
-      </div>
-      <p>
-        Manage your delivery and billing addresses for fast and seamless checkout.
-        Set default locations to activate one-click order fulfillment.
-      </p>
-    </div>
-
-    <div class="header-actions">
+  <app-section-title
+    [titleType]="'WithRadius'"
+    [TitleName]="PageDetails.Title"
+    [Description]="PageDetails.Description"
+    [Badge]="PageDetails.badge">
+    <div class="header-actions" slot-section-title>
       <button type="button" class="btn btn-light" (click)="toggleEmptyPreview()">
         <i class="fa-regular fa-eye"></i>
         {{ emptyPreview() ? 'Restore Grid' : 'Preview Empty' }}
@@ -23,7 +16,7 @@
         <i class="fa-solid fa-plus"></i> Add New Address
       </button>
     </div>
-  </header>
+  </app-section-title>
 
   @if (!emptyPreview()) {
     <section class="row g-3 metrics-row">

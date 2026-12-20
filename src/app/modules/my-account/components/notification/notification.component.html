@@ -7,15 +7,12 @@
     <span>Notifications</span>
   </nav>
 
-  <header class="page-header">
-    <div>
-      <h1>Notifications</h1>
-      <span [class.no-unread]="unreadCount() === 0">
-        {{ unreadCount() }} Unread
-      </span>
-    </div>
-
-    <div class="header-actions">
+  <app-section-title
+    [titleType]="'WithRadius'"
+    [TitleName]="PageDetails.Title"
+    [Description]="PageDetails.Description"
+    [Badge]="PageDetails.badge">
+    <div class="header-actions" slot-section-title>
       <button type="button" class="btn btn-light" (click)="markAllAsRead()">
         <i class="fa-solid fa-check-double"></i> Mark All as Read
       </button>
@@ -23,7 +20,7 @@
         <i class="fa-solid fa-gear"></i> Notification Settings
       </a>
     </div>
-  </header>
+  </app-section-title>
 
   <nav class="filter-pills" aria-label="Notification categories">
     <button type="button"

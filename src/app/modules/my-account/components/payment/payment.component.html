@@ -1,17 +1,10 @@
 <section class="payment-methods-page">
-  <header class="page-header-card">
-    <div>
-      <div class="d-flex align-items-center gap-3 flex-wrap">
-        <h1>Payment Methods</h1>
-        <span>{{ totalSaved() }} Saved Methods</span>
-      </div>
-      <p>
-        Manage your credit cards, UPI IDs, and digital wallets for fast and seamless one-click checkout.
-        Set a default payment source for automated order billing.
-      </p>
-    </div>
-
-    <div class="header-actions">
+  <app-section-title
+    [titleType]="'WithRadius'"
+    [TitleName]="PageDetails.Title"
+    [Description]="PageDetails.Description"
+    [Badge]="PageDetails.badge">
+    <div class="header-actions" slot-section-title>
       <button type="button" class="btn btn-light" (click)="isSecurityInfoOpen.set(true)">
         <i class="fa-solid fa-shield-halved"></i> PCI-DSS Info
       </button>
@@ -23,7 +16,7 @@
         <i class="fa-solid fa-plus"></i> Add Payment Method
       </button>
     </div>
-  </header>
+  </app-section-title>
 
   <section class="row g-3 metrics-row">
     <div class="col-6 col-xl-3">

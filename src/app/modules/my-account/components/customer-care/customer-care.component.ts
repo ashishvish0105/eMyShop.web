@@ -13,6 +13,7 @@ import {
   Validators
 } from '@angular/forms';
 import { startWith } from 'rxjs';
+import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 interface SupportOrder {
   id: string;
@@ -39,7 +40,7 @@ interface ToastState {
 @Component({
   selector: 'app-customer-care',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, SectionTitleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './customer-care.component.html',
   styleUrl: './customer-care.component.scss'
@@ -47,6 +48,12 @@ interface ToastState {
 export class CustomerCareComponent {
   private readonly destroyRef = inject(DestroyRef);
   private toastTimer?: ReturnType<typeof setTimeout>;
+
+  readonly PageDetails = {
+    Title: '24/7 Customer Care',
+    Description: 'Priority Gold VIP Support Desk',
+    badge: 'Online • Avg. wait < 2 mins'
+  };
 
   readonly orderControl = new FormControl('ORD-88421', {
     nonNullable: true,

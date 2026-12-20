@@ -13,6 +13,7 @@ import {
   Validators
 } from '@angular/forms';
 import { startWith } from 'rxjs';
+import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 type OrderStatus = 'On Delivery' | 'Shipped';
 type StepStatus = 'complete' | 'active' | 'pending';
@@ -69,7 +70,7 @@ interface ToastState {
 @Component({
   selector: 'app-track-order',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, SectionTitleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './track-order.component.html',
   styleUrl: './track-order.component.scss'
@@ -77,6 +78,12 @@ interface ToastState {
 export class TrackOrderComponent {
   private readonly fb = inject(FormBuilder).nonNullable;
   private readonly destroyRef = inject(DestroyRef);
+
+  readonly PageDetails = {
+    Title: 'Track Active Order',
+    Description: 'Follow your shipment, courier details, and delivery progress.',
+    badge: 'Live Tracking'
+  };
   private toastTimer?: ReturnType<typeof setTimeout>;
 
   readonly orders = signal<ActiveOrder[]>([

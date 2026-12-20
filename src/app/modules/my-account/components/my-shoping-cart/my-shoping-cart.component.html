@@ -1,14 +1,10 @@
 <section class="shopping-cart-page" aria-labelledby="shopping-cart-title">
-  <header class="cart-header">
-    <div>
-      <div class="title-row">
-        <h1 id="shopping-cart-title">My Shopping Cart</h1>
-        <span>{{ itemCount() }} {{ itemCount() === 1 ? 'Item' : 'Items'
-          }}</span>
-      </div>
-    </div>
-
-    <div class="header-actions">
+  <app-section-title
+    [titleType]="'WithRadius'"
+    [TitleName]="PageDetails.Title"
+    [Description]="PageDetails.Description"
+    [Badge]="PageDetails.badge">
+    <div class="header-actions" slot-section-title>
       <button type="button" (click)="clearCart()" [disabled]="!items().length">
         <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
         Clear Cart
@@ -19,7 +15,7 @@
         Save All to Wishlist
       </button>
     </div>
-  </header>
+  </app-section-title>
 
   @if (cartStatus()) {
   <div class="cart-status" role="status" aria-live="polite">

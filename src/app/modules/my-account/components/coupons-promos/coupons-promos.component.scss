@@ -30,35 +30,6 @@
   }
 }
 
-.page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-
-  h1 {
-    margin: 0;
-    color: #111c2d;
-    font-size: clamp(1.75rem, 4vw, 2.25rem);
-    font-weight: 800;
-  }
-
-  > div > div > span {
-    padding: .35rem .65rem;
-    border-radius: 999px;
-    color: #93000a;
-    background: #ffdad6;
-    font-size: .75rem;
-    font-weight: 700;
-  }
-
-  p {
-    margin: 0;
-    color: #464555;
-    font-size: .875rem;
-  }
-}
-
 .vip-banner,
 .redeem-card,
 .coupon-card,
@@ -500,7 +471,6 @@
 }
 
 @media (max-width: 767.98px) {
-  .page-header,
   .vip-banner {
     align-items: flex-start;
     flex-direction: column;

@@ -8,6 +8,7 @@ import {
   signal
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 export interface ShoppingCartItem {
   id: string;
@@ -25,7 +26,7 @@ export interface ShoppingCartItem {
 @Component({
   selector: 'app-my-shoping-cart',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, SectionTitleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './my-shoping-cart.component.html',
   styleUrl: './my-shoping-cart.component.scss'
@@ -36,6 +37,19 @@ export class MyShopingCartComponent {
   readonly checkoutRequested = output<ShoppingCartItem[]>();
   readonly wishlistRequested = output<ShoppingCartItem[]>();
   readonly wishlistItemRequested = output<ShoppingCartItem>();
+
+  get PageDetails(): {
+    Title: string;
+    Description: string;
+    badge: string;
+  } {
+    return {
+      Title: 'My Shopping Cart',
+      Description:
+        'Review your items, quantities, and delivery options before checkout.',
+      badge: `${this.itemCount()} ${this.itemCount() === 1 ? 'Item' : 'Items'}`
+    };
+  }
 
   readonly items = signal<ShoppingCartItem[]>([
     {

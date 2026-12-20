@@ -11,6 +11,7 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 type ReturnFilter = 'all' | 'in_progress' | 'refunded' | 'cancelled';
 type ReturnStatus = Exclude<ReturnFilter, 'all'>;
@@ -41,7 +42,7 @@ interface ToastState {
 @Component({
   selector: 'app-return-refunds',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, SectionTitleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './return-refunds.component.html',
   styleUrl: './return-refunds.component.scss'
@@ -50,6 +51,12 @@ export class ReturnRefundsComponent {
   private readonly fb = inject(FormBuilder).nonNullable;
   private readonly destroyRef = inject(DestroyRef);
   private toastTimer?: ReturnType<typeof setTimeout>;
+
+  readonly PageDetails = {
+    Title: 'Returns & Refunds',
+    Description: 'Manage your returns and refunds from one place.',
+    badge: 'Zero Friction 30-Day Return Policy'
+  };
 
   readonly activeFilter = signal<ReturnFilter>('all');
   readonly startReturnOpen = signal(false);
