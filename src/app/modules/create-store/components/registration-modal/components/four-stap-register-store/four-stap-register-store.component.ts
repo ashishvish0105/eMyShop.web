@@ -65,18 +65,183 @@ export class FourStapRegisterStoreComponent implements OnInit {
   readonly coverFileName = signal('');
   readonly galleryFileNames = signal<string[]>([]);
 
-  readonly categories: StoreCategory[] = [
-    { id: 'electronics', title: 'Electronics', description: 'Smartphones, laptops, smart home devices, and accessories.', icon: 'fa-solid fa-laptop', subtitle: 'Popular choice', popular: true },
-    { id: 'fashion', title: 'Fashion & Apparel', description: 'Clothing, footwear, and accessories for men, women, and kids.', icon: 'fa-solid fa-shirt', subtitle: 'Curated styles' },
-    { id: 'home', title: 'Home & Kitchen', description: 'Furniture, cookware, home decor, and essential appliances.', icon: 'fa-solid fa-house', subtitle: 'Living & Dining' },
-    { id: 'beauty', title: 'Beauty & Personal Care', description: 'Skincare, cosmetics, hair care, and grooming products.', icon: 'fa-solid fa-wand-magic-sparkles', subtitle: 'Self-care essentials' },
-    { id: 'sports', title: 'Sports & Outdoors', description: 'Fitness equipment, outdoor gear, camping, and athletic wear.', icon: 'fa-solid fa-dumbbell', subtitle: 'Active & Trail' },
-    { id: 'books', title: 'Books & Stationery', description: 'Fiction, educational books, notebooks, and office supplies.', icon: 'fa-solid fa-book-open', subtitle: 'Print & Office' },
-    { id: 'toys', title: 'Toys & Games', description: 'Board games, educational toys, and action figures for all ages.', icon: 'fa-solid fa-gamepad', subtitle: 'Play & Learn' },
-    { id: 'groceries', title: 'Groceries & Essentials', description: 'Daily essentials, snacks, beverages, and household pantry items.', icon: 'fa-solid fa-basket-shopping', subtitle: 'Fast moving items' },
-    { id: 'automotive', title: 'Automotive Accessories', description: 'Car care products, tools, and interior/exterior electronics.', icon: 'fa-solid fa-car', subtitle: 'Auto & Hardware' },
-    { id: 'health', title: 'Health & Wellness', description: 'Vitamins, nutritional supplements, and fitness trackers.', icon: 'fa-solid fa-heart-pulse', subtitle: 'Vitality & Care' }
-  ];
+
+readonly categories: StoreCategory[] = [
+  {
+    id: 'electronics',
+    title: 'Electronics & Mobiles',
+    description: 'Mobile shops, laptops, computers, TVs, accessories, and electronic repair services.',
+    icon: 'fa-solid fa-laptop',
+    subtitle: 'Tech & Devices',
+    popular: true
+  },
+  {
+    id: 'fashion',
+    title: 'Fashion & Clothing',
+    description: 'Clothing, footwear, boutiques, sarees, bags, and fashion accessories.',
+    icon: 'fa-solid fa-shirt',
+    subtitle: 'Style & Fashion',
+    popular: true
+  },
+  {
+    id: 'home',
+    title: 'Furniture & Home Decor',
+    description: 'Furniture, kitchen appliances, cookware, lighting, and home decor.',
+    icon: 'fa-solid fa-house',
+    subtitle: 'Home & Living'
+  },
+  {
+    id: 'beauty',
+    title: 'Beauty & Cosmetics',
+    description: 'Cosmetics, skincare, haircare, grooming products, and beauty supplies.',
+    icon: 'fa-solid fa-wand-magic-sparkles',
+    subtitle: 'Beauty & Care'
+  },
+  {
+    id: 'sports',
+    title: 'Sports & Outdoors',
+    description: 'Sports equipment, fitness accessories, outdoor gear, and sportswear.',
+    icon: 'fa-solid fa-dumbbell',
+    subtitle: 'Active & Fitness'
+  },
+  {
+    id: 'books',
+    title: 'Books & Stationery',
+    description: 'Bookstores, school supplies, stationery, notebooks, and printing products.',
+    icon: 'fa-solid fa-book-open',
+    subtitle: 'Print & Education'
+  },
+  {
+    id: 'toys',
+    title: 'Toys, Gifts & Games',
+    description: 'Toy shops, board games, educational toys, gift items, and games.',
+    icon: 'fa-solid fa-gamepad',
+    subtitle: 'Play & Gifts'
+  },
+  {
+    id: 'groceries',
+    title: 'Grocery & Daily Needs',
+    description: 'Kirana stores, supermarkets, packaged food, snacks, beverages, and household essentials.',
+    icon: 'fa-solid fa-basket-shopping',
+    subtitle: 'Daily Essentials',
+    popular: true
+  },
+  {
+    id: 'automotive',
+    title: 'Automobile Parts & Accessories',
+    description: 'Car and bike spare parts, vehicle accessories, batteries, and auto care.',
+    icon: 'fa-solid fa-car',
+    subtitle: 'Auto & Mobility'
+  },
+  {
+    id: 'health',
+    title: 'Health & Wellness',
+    description: 'Health supplements, nutrition products, fitness accessories, and wellness items.',
+    icon: 'fa-solid fa-heart-pulse',
+    subtitle: 'Health & Care'
+  },
+  {
+    id: 'restaurants',
+    title: 'Restaurants & Food',
+    description: 'Restaurants, cafes, fast food shops, tiffin services, and cloud kitchens.',
+    icon: 'fa-solid fa-utensils',
+    subtitle: 'Food & Dining',
+    popular: true
+  },
+  {
+    id: 'bakery',
+    title: 'Bakery & Sweets',
+    description: 'Bakeries, cake shops, sweet shops, chocolates, and dessert stores.',
+    icon: 'fa-solid fa-cake-candles',
+    subtitle: 'Fresh & Sweet'
+  },
+  {
+    id: 'fruits-vegetables',
+    title: 'Fruits & Vegetables',
+    description: 'Fresh fruit shops, vegetable vendors, organic produce, and fruit markets.',
+    icon: 'fa-solid fa-carrot',
+    subtitle: 'Fresh Produce',
+    popular: true
+  },
+  {
+    id: 'medical',
+    title: 'Medical & Pharmacy',
+    description: 'Medical stores, pharmacies, surgical supplies, and healthcare equipment.',
+    icon: 'fa-solid fa-prescription-bottle-medical',
+    subtitle: 'Medical Supplies'
+  },
+  {
+    id: 'hardware',
+    title: 'Hardware & Home Improvement',
+    description: 'Hardware stores, paints, electrical supplies, plumbing, and building materials.',
+    icon: 'fa-solid fa-screwdriver-wrench',
+    subtitle: 'Tools & Hardware'
+  },
+  {
+    id: 'dairy',
+    title: 'Dairy & Milk Products',
+    description: 'Milk shops, dairy products, paneer, cheese, butter, and ice cream.',
+    icon: 'fa-solid fa-cow',
+    subtitle: 'Fresh Dairy'
+  },
+  {
+    id: 'meat',
+    title: 'Meat, Fish & Poultry',
+    description: 'Chicken shops, meat stores, fish markets, seafood, and egg shops.',
+    icon: 'fa-solid fa-fish',
+    subtitle: 'Fresh & Frozen'
+  },
+  {
+    id: 'pets',
+    title: 'Pet Shops & Supplies',
+    description: 'Pet food, pet accessories, grooming products, and aquarium supplies.',
+    icon: 'fa-solid fa-paw',
+    subtitle: 'Pet Essentials'
+  },
+  {
+    id: 'jewellery',
+    title: 'Jewellery & Watches',
+    description: 'Gold, silver, diamond, artificial jewellery, and watch stores.',
+    icon: 'fa-solid fa-gem',
+    subtitle: 'Jewellery & Style'
+  },
+  {
+    id: 'tailoring',
+    title: 'Tailoring & Boutique',
+    description: 'Tailoring shops, blouse stitching, boutiques, embroidery, and alterations.',
+    icon: 'fa-solid fa-scissors',
+    subtitle: 'Custom Stitching'
+  },
+  {
+    id: 'flowers-gifts',
+    title: 'Flowers & Gift Shops',
+    description: 'Flower shops, bouquets, personalized gifts, greeting cards, and decorations.',
+    icon: 'fa-solid fa-gift',
+    subtitle: 'Flowers & Gifts'
+  },
+  {
+    id: 'optical',
+    title: 'Optical & Eyewear',
+    description: 'Eyeglasses, sunglasses, contact lenses, optical frames, and lens services.',
+    icon: 'fa-solid fa-glasses',
+    subtitle: 'Vision & Eyewear'
+  },
+  {
+    id: 'agriculture',
+    title: 'Agriculture & Farming',
+    description: 'Seeds, fertilizers, farming tools, irrigation supplies, and animal feed.',
+    icon: 'fa-solid fa-seedling',
+    subtitle: 'Farming Supplies'
+  },
+  {
+    id: 'services',
+    title: 'Local Repair & Services',
+    description: 'Mobile repair, appliance repair, electricians, AC repair, and local technicians.',
+    icon: 'fa-solid fa-screwdriver-wrench',
+    subtitle: 'Repair & Services'
+  }
+];
+
 
   readonly stepItems = [
     { id: 1, title: 'Category' },

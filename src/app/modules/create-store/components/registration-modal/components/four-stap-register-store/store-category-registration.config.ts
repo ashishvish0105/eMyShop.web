@@ -175,5 +175,236 @@ export const SHOP_CATEGORY_CONFIGS: ShopCategoryConfig[] = [
       { key: 'productDelivery', label: 'Product delivery available', type: 'toggle', required: false },
       { key: 'licensesCertifications', label: 'Applicable licenses and certifications', type: 'textarea', required: false, placeholder: 'Enter applicable license or certification details' }
     ]
+  },
+  {
+    categoryId: 'restaurants',
+    subcategories: [
+      'Restaurants',
+      'Fast Food',
+      'Cafes & Coffee Shops',
+      'Pizza & Burger Shops',
+      'Tiffin & Meal Services',
+      'Street Food',
+      'Juice & Shake Shops',
+      'Cloud Kitchens'
+    ],
+    fields: [
+      { key: 'subcategory', label: 'Food business type', type: 'select', required: true, options: ['Restaurants', 'Fast Food', 'Cafes & Coffee Shops', 'Pizza & Burger Shops', 'Tiffin & Meal Services', 'Street Food', 'Juice & Shake Shops', 'Cloud Kitchens'] },
+      { key: 'cuisines', label: 'Cuisines available', type: 'multiselect', required: false, options: ['Gujarati', 'Punjabi', 'South Indian', 'North Indian', 'Chinese', 'Italian', 'Mexican', 'Continental', 'Other'] },
+      { key: 'foodTypes', label: 'Food types', type: 'multiselect', required: true, options: ['Vegetarian', 'Non-Vegetarian', 'Vegan', 'Jain'] },
+      { key: 'dineIn', label: 'Dine-in available', type: 'toggle', required: false },
+      { key: 'takeaway', label: 'Takeaway available', type: 'toggle', required: false },
+      { key: 'homeDelivery', label: 'Home delivery available', type: 'toggle', required: false },
+      { key: 'openingHours', label: 'Opening hours', type: 'text', required: false },
+      { key: 'fssaiLicense', label: 'FSSAI license number', type: 'text', required: false, placeholder: 'Enter FSSAI license number' }
+    ]
+  },
+
+  // 12. Bakery & Sweets
+  {
+    categoryId: 'bakery',
+    subcategories: ['Bakery', 'Cake Shops', 'Sweet Shops', 'Chocolate Shops', 'Ice Cream Shops', 'Dessert Shops'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Bakery', 'Cake Shops', 'Sweet Shops', 'Chocolate Shops', 'Ice Cream Shops', 'Dessert Shops'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Cakes', 'Bread', 'Pastries', 'Cookies', 'Sweets', 'Chocolates', 'Ice Cream', 'Namkeen'] },
+      { key: 'customOrders', label: 'Custom orders available', type: 'toggle', required: false },
+      { key: 'egglessProducts', label: 'Eggless products available', type: 'toggle', required: false },
+      { key: 'bulkOrders', label: 'Bulk orders available', type: 'toggle', required: false },
+      { key: 'homeDelivery', label: 'Home delivery available', type: 'toggle', required: false },
+      { key: 'fssaiLicense', label: 'FSSAI license number', type: 'text', required: false }
+    ]
+  },
+  // 13. Fruits & Vegetables
+  {
+    categoryId: 'fruits-vegetables',
+    subcategories: ['Fruit Shops', 'Vegetable Shops', 'Fruit & Vegetable Markets', 'Organic Produce', 'Cut Fruits'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Fruit Shops', 'Vegetable Shops', 'Fruit & Vegetable Markets', 'Organic Produce', 'Cut Fruits'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Fresh Fruits', 'Vegetables', 'Leafy Vegetables', 'Exotic Fruits', 'Organic Produce', 'Cut Fruits'] },
+      { key: 'organicProducts', label: 'Organic products available', type: 'toggle', required: false },
+      { key: 'dailyFreshStock', label: 'Daily fresh stock available', type: 'toggle', required: false },
+      { key: 'bulkOrders', label: 'Bulk orders available', type: 'toggle', required: false },
+      { key: 'homeDelivery', label: 'Home delivery available', type: 'toggle', required: false },
+      { key: 'deliveryArea', label: 'Delivery area', type: 'textarea', required: false }
+    ]
+  },
+
+  // 14. Medical & Pharmacy
+  {
+    categoryId: 'medical',
+    subcategories: ['Medical Stores', 'Pharmacies', 'Surgical Stores', 'Healthcare Equipment', 'Ayurvedic Stores'],
+    fields: [
+      { key: 'subcategory', label: 'Medical shop type', type: 'select', required: true, options: ['Medical Stores', 'Pharmacies', 'Surgical Stores', 'Healthcare Equipment', 'Ayurvedic Stores'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Medicines', 'OTC Products', 'First Aid', 'Medical Equipment', 'Surgical Supplies', 'Healthcare Products'] },
+      { key: 'licensedPharmacy', label: 'Licensed pharmacy', type: 'toggle', required: false },
+      { key: 'pharmacistAvailable', label: 'Registered pharmacist available', type: 'toggle', required: false },
+      { key: 'homeDelivery', label: 'Home delivery available', type: 'toggle', required: false },
+      { key: 'licenseDetails', label: 'Drug license details', type: 'textarea', required: false }
+    ]
+  },
+
+  // 15. Hardware & Home Improvement
+  {
+    categoryId: 'hardware',
+    subcategories: ['Hardware Stores', 'Paint Shops', 'Plumbing Supplies', 'Electrical Supplies', 'Building Materials', 'Tools'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Hardware Stores', 'Paint Shops', 'Plumbing Supplies', 'Electrical Supplies', 'Building Materials', 'Tools'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Tools', 'Paints', 'Pipes', 'Cement', 'Building Materials', 'Electrical Items', 'Plumbing Items'] },
+      { key: 'brands', label: 'Available brands', type: 'text', required: false },
+      { key: 'bulkOrders', label: 'Bulk orders available', type: 'toggle', required: false },
+      { key: 'installationServices', label: 'Installation services available', type: 'toggle', required: false },
+      { key: 'homeDelivery', label: 'Home delivery available', type: 'toggle', required: false }
+    ]
+  },
+
+  // 16. Dairy & Milk Products
+  {
+    categoryId: 'dairy',
+    subcategories: ['Milk Shops', 'Dairy Products', 'Paneer & Cheese', 'Ice Cream', 'Milk Booths'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Milk Shops', 'Dairy Products', 'Paneer & Cheese', 'Ice Cream', 'Milk Booths'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Milk', 'Curd', 'Butter', 'Ghee', 'Paneer', 'Cheese', 'Ice Cream', 'Buttermilk'] },
+      { key: 'freshStock', label: 'Fresh daily stock', type: 'toggle', required: false },
+      { key: 'refrigeratedStorage', label: 'Refrigerated storage available', type: 'toggle', required: false },
+      { key: 'homeDelivery', label: 'Home delivery available', type: 'toggle', required: false }
+    ]
+  },
+
+  // 17. Meat, Fish & Poultry
+  {
+    categoryId: 'meat',
+    subcategories: ['Chicken Shops', 'Mutton Shops', 'Fish Shops', 'Seafood Shops', 'Egg Shops'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Chicken Shops', 'Mutton Shops', 'Fish Shops', 'Seafood Shops', 'Egg Shops'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Chicken', 'Mutton', 'Fish', 'Seafood', 'Eggs', 'Frozen Meat'] },
+      { key: 'freshStock', label: 'Fresh stock available', type: 'toggle', required: false },
+      { key: 'cleaningServices', label: 'Cleaning and cutting services', type: 'toggle', required: false },
+      { key: 'homeDelivery', label: 'Home delivery available', type: 'toggle', required: false },
+      { key: 'fssaiLicense', label: 'FSSAI license details', type: 'text', required: false }
+    ]
+  },
+
+  // 18. Pet Shops & Supplies
+  {
+    categoryId: 'pets',
+    subcategories: ['Pet Food', 'Pet Accessories', 'Pet Grooming', 'Pet Products', 'Aquarium Shops'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Pet Food', 'Pet Accessories', 'Pet Grooming', 'Pet Products', 'Aquarium Shops'] },
+      { key: 'petTypes', label: 'Animals supported', type: 'multiselect', required: false, options: ['Dogs', 'Cats', 'Birds', 'Fish', 'Small Pets'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Pet Food', 'Toys', 'Accessories', 'Grooming Products', 'Aquarium Supplies'] },
+      { key: 'groomingServices', label: 'Pet grooming available', type: 'toggle', required: false },
+      { key: 'homeDelivery', label: 'Home delivery available', type: 'toggle', required: false }
+    ]
+  },
+
+  // 19. Jewellery & Watches
+  {
+    categoryId: 'jewellery',
+    subcategories: ['Gold Jewellery', 'Silver Jewellery', 'Artificial Jewellery', 'Diamond Jewellery', 'Watches'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Gold Jewellery', 'Silver Jewellery', 'Artificial Jewellery', 'Diamond Jewellery', 'Watches'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Gold', 'Silver', 'Diamond', 'Artificial Jewellery', 'Watches', 'Accessories'] },
+      { key: 'customOrders', label: 'Custom jewellery available', type: 'toggle', required: false },
+      { key: 'repairServices', label: 'Repair services available', type: 'toggle', required: false },
+      { key: 'certification', label: 'Product certification details', type: 'textarea', required: false },
+      { key: 'homeDelivery', label: 'Home delivery available', type: 'toggle', required: false }
+    ]
+  },
+
+  // 20. Automobile Parts & Accessories
+  {
+    categoryId: 'automobile-parts',
+    subcategories: ['Car Parts', 'Bike Parts', 'Tyres & Batteries', 'Vehicle Accessories', 'Auto Tools'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Car Parts', 'Bike Parts', 'Tyres & Batteries', 'Vehicle Accessories', 'Auto Tools'] },
+      { key: 'vehicleTypes', label: 'Vehicle types', type: 'multiselect', required: true, options: ['Cars', 'Motorcycles', 'Scooters', 'Commercial Vehicles', 'Electric Vehicles'] },
+      { key: 'brands', label: 'Available brands', type: 'text', required: false },
+      { key: 'productCondition', label: 'Product condition', type: 'radio', required: true, options: ['New', 'Used', 'Both'] },
+      { key: 'installationServices', label: 'Installation available', type: 'toggle', required: false },
+      { key: 'repairServices', label: 'Repair services available', type: 'toggle', required: false }
+    ]
+  },
+
+  // 21. Mobile Repair & Service
+  {
+    categoryId: 'mobile-repair',
+    subcategories: ['Mobile Repair', 'Screen Replacement', 'Battery Replacement', 'Software Services', 'Mobile Accessories'],
+    fields: [
+      { key: 'subcategory', label: 'Service type', type: 'select', required: true, options: ['Mobile Repair', 'Screen Replacement', 'Battery Replacement', 'Software Services', 'Mobile Accessories'] },
+      { key: 'deviceTypes', label: 'Devices supported', type: 'multiselect', required: true, options: ['Android Phones', 'iPhones', 'Tablets', 'Other Devices'] },
+      { key: 'brands', label: 'Supported brands', type: 'multiselect', required: false, options: ['Apple', 'Samsung', 'Xiaomi', 'Vivo', 'Oppo', 'Realme', 'OnePlus', 'Other'] },
+      { key: 'repairServices', label: 'Repair services available', type: 'textarea', required: false },
+      { key: 'warrantyAvailable', label: 'Repair warranty available', type: 'toggle', required: false },
+      { key: 'pickupDelivery', label: 'Pickup and drop service', type: 'toggle', required: false }
+    ]
+  },
+
+  // 22. Electrical & Electronics Repair
+  {
+    categoryId: 'electrical-repair',
+    subcategories: ['Electrician Services', 'Appliance Repair', 'AC Repair', 'Refrigerator Repair', 'Washing Machine Repair'],
+    fields: [
+      { key: 'subcategory', label: 'Service type', type: 'select', required: true, options: ['Electrician Services', 'Appliance Repair', 'AC Repair', 'Refrigerator Repair', 'Washing Machine Repair'] },
+      { key: 'servicesOffered', label: 'Services offered', type: 'multiselect', required: true, options: ['Installation', 'Repair', 'Maintenance', 'Wiring', 'Inspection'] },
+      { key: 'brands', label: 'Supported brands', type: 'text', required: false },
+      { key: 'homeService', label: 'Home service available', type: 'toggle', required: false },
+      { key: 'emergencyService', label: 'Emergency service available', type: 'toggle', required: false },
+      { key: 'serviceArea', label: 'Service area', type: 'textarea', required: false }
+    ]
+  },
+
+  // 23. Tailoring & Boutique
+  {
+    categoryId: 'tailoring',
+    subcategories: ['Men Tailoring', 'Women Tailoring', 'Boutique', 'Blouse Stitching', 'Alteration Services'],
+    fields: [
+      { key: 'subcategory', label: 'Business type', type: 'select', required: true, options: ['Men Tailoring', 'Women Tailoring', 'Boutique', 'Blouse Stitching', 'Alteration Services'] },
+      { key: 'servicesOffered', label: 'Services offered', type: 'multiselect', required: true, options: ['Custom Stitching', 'Alterations', 'Embroidery', 'Designer Wear', 'Blouse Stitching'] },
+      { key: 'targetAudience', label: 'Customer type', type: 'multiselect', required: true, options: ['Men', 'Women', 'Kids'] },
+      { key: 'homePickup', label: 'Home pickup available', type: 'toggle', required: false },
+      { key: 'customOrders', label: 'Custom orders available', type: 'toggle', required: false }
+    ]
+  },
+
+  // 24. Flowers & Gift Shops
+  {
+    categoryId: 'flowers-gifts',
+    subcategories: ['Flower Shops', 'Gift Shops', 'Bouquets', 'Decorations', 'Personalized Gifts'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Flower Shops', 'Gift Shops', 'Bouquets', 'Decorations', 'Personalized Gifts'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Fresh Flowers', 'Bouquets', 'Gift Items', 'Greeting Cards', 'Personalized Gifts', 'Decorations'] },
+      { key: 'customOrders', label: 'Custom orders available', type: 'toggle', required: false },
+      { key: 'eventDecoration', label: 'Event decoration available', type: 'toggle', required: false },
+      { key: 'sameDayDelivery', label: 'Same-day delivery available', type: 'toggle', required: false },
+      { key: 'homeDelivery', label: 'Home delivery available', type: 'toggle', required: false }
+    ]
+  },
+
+  // 25. Optical & Eyewear
+  {
+    categoryId: 'optical',
+    subcategories: ['Optical Stores', 'Eyeglasses', 'Sunglasses', 'Contact Lenses', 'Lens Services'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Optical Stores', 'Eyeglasses', 'Sunglasses', 'Contact Lenses', 'Lens Services'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Eyeglasses', 'Sunglasses', 'Contact Lenses', 'Frames', 'Lenses'] },
+      { key: 'brands', label: 'Available brands', type: 'text', required: false },
+      { key: 'eyeTesting', label: 'Eye testing available', type: 'toggle', required: false },
+      { key: 'repairServices', label: 'Frame repair available', type: 'toggle', required: false },
+      { key: 'prescriptionRequired', label: 'Prescription required', type: 'toggle', required: false }
+    ]
+  },
+
+  // 26. Agriculture & Farming Supplies
+  {
+    categoryId: 'agriculture',
+    subcategories: ['Seeds & Fertilizers', 'Farming Equipment', 'Irrigation Supplies', 'Organic Farming', 'Animal Feed'],
+    fields: [
+      { key: 'subcategory', label: 'Shop type', type: 'select', required: true, options: ['Seeds & Fertilizers', 'Farming Equipment', 'Irrigation Supplies', 'Organic Farming', 'Animal Feed'] },
+      { key: 'productsSold', label: 'Products sold', type: 'multiselect', required: true, options: ['Seeds', 'Fertilizers', 'Farming Tools', 'Irrigation Equipment', 'Animal Feed', 'Organic Products'] },
+      { key: 'brands', label: 'Available brands', type: 'text', required: false },
+      { key: 'bulkOrders', label: 'Bulk orders available', type: 'toggle', required: false },
+      { key: 'deliveryAvailable', label: 'Delivery available', type: 'toggle', required: false },
+      { key: 'licensesCertifications', label: 'Applicable licenses and certifications', type: 'textarea', required: false }
+    ]
   }
 ];
