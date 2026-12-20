@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { parsePolicyRouteData } from '../support-page.model';
@@ -7,7 +7,7 @@ import { parsePolicyRouteData } from '../support-page.model';
 @Component({
   selector: 'app-policy-page',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './policy-page.component.html',
   styleUrl: './policy-page.component.scss',

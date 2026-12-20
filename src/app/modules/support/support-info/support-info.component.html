@@ -156,7 +156,7 @@
                  [attr.aria-label]="page.title + ' sections'">
               <h2>On this page</h2>
               @for (section of page.sections; track section.id) {
-                <a [attr.href]="'#' + section.id">{{ section.title }}</a>
+                <a [routerLink]="[]" [fragment]="section.id">{{ section.title }}</a>
               }
             </nav>
           </aside>
