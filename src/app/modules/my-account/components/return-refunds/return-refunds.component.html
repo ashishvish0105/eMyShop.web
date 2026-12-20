@@ -12,6 +12,50 @@
     </div>
   </app-section-title>
 
+  <section class="return-process" aria-labelledby="return-process-title">
+    <div class="return-process__heading">
+      <div>
+        <span>Simple returns</span>
+        <h2 id="return-process-title">How the return process works</h2>
+      </div>
+      <p>Follow the steps below and keep your return request details available.</p>
+    </div>
+    <div class="return-process__steps">
+      <article>
+        <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+        <h3>1. Submit request</h3>
+        <p>Choose the order, item, and reason for your return.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+        <h3>2. Pack item</h3>
+        <p>Use the provided instructions and include all original parts.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+        <h3>3. Send it back</h3>
+        <p>Schedule pickup or use the approved carrier option.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i>
+        <h3>4. Receive refund</h3>
+        <p>Your refund is issued after inspection and approval.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="return-eligibility" aria-labelledby="return-eligibility-title">
+    <div>
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <h2 id="return-eligibility-title">Return eligibility</h2>
+    </div>
+    <ul>
+      <li>Items should be unused and in their original condition.</li>
+      <li>Keep original packaging, accessories, and proof of purchase.</li>
+      <li>Some items may have seller-specific restrictions or exceptions.</li>
+    </ul>
+  </section>
+
   <section class="row g-3 metrics-row">
     <div class="col-12 col-sm-4">
       <article class="metric-card">
@@ -164,7 +208,7 @@
         </p>
       </div>
 
-      <a href="#">
+      <a routerLink="/refund-policy">
         Read full 30-day return policy
         <i class="fa-solid fa-arrow-right"></i>
       </a>

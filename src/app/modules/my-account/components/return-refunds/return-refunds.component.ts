@@ -11,6 +11,7 @@ import {
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 type ReturnFilter = 'all' | 'in_progress' | 'refunded' | 'cancelled';
@@ -42,7 +43,7 @@ interface ToastState {
 @Component({
   selector: 'app-return-refunds',
   standalone: true,
-  imports: [ReactiveFormsModule, SectionTitleComponent],
+  imports: [ReactiveFormsModule, RouterLink, SectionTitleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './return-refunds.component.html',
   styleUrl: './return-refunds.component.scss'

@@ -14,6 +14,7 @@ export interface SupportInfoItem {
 
 export interface SupportHelpItem extends SupportInfoItem {
   categoryId: string;
+  route: string;
 }
 
 export interface SupportCategory {
@@ -24,8 +25,16 @@ export interface SupportCategory {
 
 export interface SupportFaqItem {
   id: string;
+  categoryId: string;
   question: string;
   answer: string;
+}
+
+export interface ShippingStep {
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
 }
 
 export interface PolicyItem {
@@ -63,7 +72,14 @@ export interface HelpSupportPage extends SupportPageBase {
 
 export interface FaqSupportPage extends SupportPageBase {
   kind: 'faq';
+  categories: readonly SupportCategory[];
   items: readonly SupportFaqItem[];
+}
+
+export interface ShippingSupportPage extends SupportPageBase {
+  kind: 'shipping';
+  steps: readonly ShippingStep[];
+  items: readonly SupportInfoItem[];
 }
 
 export interface PolicySupportPage extends SupportPageBase {
@@ -75,6 +91,7 @@ export type SupportPage =
   | InformationSupportPage
   | HelpSupportPage
   | FaqSupportPage
+  | ShippingSupportPage
   | PolicySupportPage;
 
 export interface SupportRouteData {
@@ -149,7 +166,7 @@ function isSupportPage(value: unknown): value is SupportPage {
     return false;
   }
 
-  return ['information', 'help', 'faq', 'policy'].includes(value['kind']);
+  return ['information', 'help', 'faq', 'shipping', 'policy'].includes(value['kind']);
 }
 
 function isPolicyPage(value: unknown): value is PolicyPageData {

@@ -2,6 +2,13 @@
   min-height: 65vh;
   background: #f8fafc;
   color: #334155;
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
   &__header {
     max-width: 780px;
@@ -9,9 +16,13 @@
 
     h1 {
       margin: 0.75rem 0 1rem;
-      color: #1e293b;
-      font-size: clamp(2rem, 5vw, 3.25rem);
-      font-weight: 800;
+      color: #2d3748 !important;
+      font-family: "Montserrat", sans-serif !important;
+      font-size: clamp(2.15rem, 4.2vw, 3.25rem) !important;
+      font-weight: 800 !important;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      overflow-wrap: anywhere;
     }
 
     p {
@@ -45,8 +56,10 @@
 
     h2 {
       margin: 0 0 0.45rem;
-      color: #1e293b;
-      font-size: 1rem;
+      color: #2d3748 !important;
+      font-family: "Montserrat", sans-serif !important;
+      font-size: 1rem !important;
+      font-weight: 750 !important;
     }
 
     a {
@@ -81,8 +94,10 @@
 
     h2 {
       margin: 0 0 0.35rem;
-      color: #1e293b;
-      font-size: 1.35rem;
+      color: #2d3748 !important;
+      font-family: "Montserrat", sans-serif !important;
+      font-size: 1.25rem !important;
+      font-weight: 750 !important;
     }
 
     p {
@@ -98,8 +113,10 @@
 
     h3 {
       margin: 0 0 0.35rem;
-      color: #1e293b;
-      font-size: 1rem;
+      color: #2d3748 !important;
+      font-family: "Montserrat", sans-serif !important;
+      font-size: 1rem !important;
+      font-weight: 700 !important;
     }
 
     p {
@@ -111,6 +128,26 @@
     ul {
       margin: 0.75rem 0 0;
       padding-left: 1.25rem;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    &__toc {
+      position: static;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    &__header {
+      margin-bottom: 1.75rem;
+
+      h1 {
+        font-size: clamp(1.85rem, 9vw, 2.35rem) !important;
+      }
+    }
+
+    &__section {
+      padding: 1.15rem;
     }
   }
 }

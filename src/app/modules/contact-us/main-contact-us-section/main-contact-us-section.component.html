@@ -1,4 +1,5 @@
-<div class="container">
+<main class="contact-page">
+<div class="container py-5">
     <app-breadcumb class="eshop-spaceT-50">
     </app-breadcumb>
 
@@ -12,7 +13,26 @@
                 </div>
             </div>
             <div class="col-lg-6 col-12 mt-4 align-self-center">
-                <app-section-title></app-section-title>
+                <app-section-title
+                    [titleType]="'WithRadius'"
+                    [TitleName]="'Contact Us'"
+                    [Description]="'Tell us how we can help with your order, delivery, return, or account.'"
+                    [Badge]="'Customer support'">
+                </app-section-title>
+                <div class="contact-details" aria-label="Contact information">
+                    <div>
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span><strong>Email</strong>support&#64;emyshop.com</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <span><strong>Phone</strong>1-800-EMY-SHOP</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                        <span><strong>Hours</strong>Monday–Saturday, 9 AM–6 PM</span>
+                    </div>
+                </div>
                 <form class="mt-4" [formGroup]="contactForm"
                       (ngSubmit)="submitContact()" novalidate>
                     <div class="mb-3">
@@ -70,3 +90,4 @@
         </div>
     </section>
 </div>
+</main>

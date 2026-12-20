@@ -56,14 +56,17 @@
 
           <div id="help-results" class="row g-4">
             @for (item of filteredHelpItems(); track item.id) {
-              <div class="col-12 col-md-6">
-                <article class="support-info-page__card h-100">
-                  <i [class]="item.icon" aria-hidden="true"></i>
-                  <div>
-                    <h2>{{ item.title }}</h2>
-                    <p>{{ item.description }}</p>
-                  </div>
-                </article>
+              <div class="col-12 col-md-6 col-lg-4">
+                <a class="support-info-page__help-link h-100"
+                   [routerLink]="item.route">
+                  <article class="support-info-page__card h-100">
+                    <i [class]="item.icon" aria-hidden="true"></i>
+                    <div>
+                      <h2>{{ item.title }}</h2>
+                      <p>{{ item.description }}</p>
+                    </div>
+                  </article>
+                </a>
               </div>
             } @empty {
               <div class="col-12">
@@ -77,7 +80,24 @@
       } @else if (page.kind === 'faq') {
         <section class="support-info-page__faq"
                  [attr.aria-label]="page.title">
-          @for (item of page.items; track item.id; let index = $index) {
+          <nav class="support-info-page__faq-filter"
+               aria-label="FAQ categories">
+            <button type="button"
+                    [attr.aria-pressed]="activeFaqCategory() === 'all'"
+                    [class.is-active]="activeFaqCategory() === 'all'"
+                    (click)="selectFaqCategory('all')">
+              All Questions
+            </button>
+            @for (category of page.categories; track category.id) {
+              <button type="button"
+                      [attr.aria-pressed]="activeFaqCategory() === category.id"
+                      [class.is-active]="activeFaqCategory() === category.id"
+                      (click)="selectFaqCategory(category.id)">
+                {{ category.label }}
+              </button>
+            }
+          </nav>
+          @for (item of filteredFaqItems(); track item.id; let index = $index) {
             <article class="support-info-page__faq-item">
               <h2>
                 <button type="button"
@@ -101,6 +121,33 @@
               }
             </article>
           }
+        </section>
+      } @else if (page.kind === 'shipping') {
+        <section class="support-info-page__shipping"
+                 [attr.aria-label]="page.title">
+          <div class="support-info-page__timeline"
+               aria-label="Delivery process">
+            @for (step of page.steps; track step.id; let index = $index) {
+              <article class="support-info-page__timeline-step">
+                <i [class]="step.icon" aria-hidden="true"></i>
+                <h2>{{ index + 1 }}. {{ step.title }}</h2>
+                <p>{{ step.description }}</p>
+              </article>
+            }
+          </div>
+          <div class="row g-4">
+            @for (item of page.items; track item.id) {
+              <div class="col-12 col-md-6">
+                <article class="support-info-page__card h-100">
+                  <i [class]="item.icon" aria-hidden="true"></i>
+                  <div>
+                    <h2>{{ item.title }}</h2>
+                    <p>{{ item.description }}</p>
+                  </div>
+                </article>
+              </div>
+            }
+          </div>
         </section>
       } @else if (page.kind === 'policy') {
         <div class="row g-4 align-items-start">

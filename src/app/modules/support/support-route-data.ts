@@ -194,6 +194,7 @@ export const helpSupportRouteData = supportRouteData({
       {
         id: 'track-order',
         categoryId: 'orders',
+        route: '/account/track-orders',
         title: 'Track an order',
         description: 'Use Order Tracking to view carrier updates and an estimated delivery date.',
         icon: 'fa-solid fa-location-dot',
@@ -201,6 +202,7 @@ export const helpSupportRouteData = supportRouteData({
       {
         id: 'delivery-delay',
         categoryId: 'orders',
+        route: '/contact',
         title: 'Delivery is late',
         description: 'Check the latest tracking event first, then contact support if the estimate has passed.',
         icon: 'fa-solid fa-clock',
@@ -208,6 +210,7 @@ export const helpSupportRouteData = supportRouteData({
       {
         id: 'start-return',
         categoryId: 'returns',
+        route: '/returns',
         title: 'Start a return',
         description: 'Open Returns & Refunds to submit a request and follow the provided return steps.',
         icon: 'fa-solid fa-box-open',
@@ -215,6 +218,7 @@ export const helpSupportRouteData = supportRouteData({
       {
         id: 'refund-status',
         categoryId: 'returns',
+        route: '/returns',
         title: 'Check a refund',
         description: 'Review the return status and expected refund method from your return request.',
         icon: 'fa-solid fa-money-bill-transfer',
@@ -222,6 +226,7 @@ export const helpSupportRouteData = supportRouteData({
       {
         id: 'account-security',
         categoryId: 'account',
+        route: '/account/profile',
         title: 'Secure your account',
         description: 'Use a strong unique password and review account details for unfamiliar activity.',
         icon: 'fa-solid fa-lock',
@@ -229,6 +234,7 @@ export const helpSupportRouteData = supportRouteData({
       {
         id: 'payment-method',
         categoryId: 'account',
+        route: '/account/payment-methods',
         title: 'Payment methods',
         description: 'Manage saved payment methods and verify billing details before checkout.',
         icon: 'fa-solid fa-credit-card',
@@ -236,6 +242,7 @@ export const helpSupportRouteData = supportRouteData({
       {
         id: 'contact-team',
         categoryId: 'support',
+        route: '/contact',
         title: 'Contact the support team',
         description: 'Use the Contact Us page when you need personal help with a specific issue.',
         icon: 'fa-solid fa-envelope',
@@ -255,39 +262,51 @@ export const faqSupportRouteData = supportRouteData({
     description: 'Expand a question to read a concise answer.',
     eyebrow: 'Quick answers',
     icon: 'fa-solid fa-comments',
+    categories: [
+      { id: 'orders', label: 'Orders & Delivery', icon: 'fa-solid fa-truck-fast' },
+      { id: 'returns', label: 'Returns & Refunds', icon: 'fa-solid fa-arrow-rotate-left' },
+      { id: 'account', label: 'Account & Security', icon: 'fa-solid fa-user-shield' },
+      { id: 'privacy', label: 'Privacy', icon: 'fa-solid fa-lock' },
+    ],
     items: [
       {
         id: 'where-order',
+        categoryId: 'orders',
         question: 'Where is my order?',
         answer:
           'Open Order Tracking to view the latest carrier update and estimated delivery date.',
       },
       {
         id: 'returns-work',
+        categoryId: 'returns',
         question: 'How do returns work?',
         answer:
           'Start a return from the Returns & Refunds page, then follow the instructions for your item.',
       },
       {
         id: 'refund-arrive',
+        categoryId: 'returns',
         question: 'When will my refund arrive?',
         answer:
           'Refunds are issued after the return is received and inspected. Timing depends on your payment provider.',
       },
       {
         id: 'change-address',
+        categoryId: 'orders',
         question: 'Can I change my delivery address?',
         answer:
           'Contact support promptly. An address can only be changed before the order has shipped.',
       },
       {
         id: 'account-security',
+        categoryId: 'account',
         question: 'How do I keep my account secure?',
         answer:
           'Use a strong unique password, keep sign-in details private, and report unfamiliar account activity.',
       },
       {
         id: 'privacy-data',
+        categoryId: 'privacy',
         question: 'How is my information protected?',
         answer:
           'eMyshop uses safeguards for account and checkout data and shares information only for legitimate service purposes.',
@@ -302,12 +321,38 @@ export const shippingSupportRouteData = supportRouteData({
     description: 'Review eMyshop order processing, delivery estimates, tracking, and address-change guidance.',
   },
   supportInfo: {
-    kind: 'information',
+    kind: 'shipping',
     title: 'Shipping Information',
     description:
       'Review delivery options, order processing, and what to expect when your package is on the way.',
     eyebrow: 'Delivery details',
     icon: 'fa-solid fa-truck',
+    steps: [
+      {
+        id: 'confirm',
+        title: 'Confirm',
+        description: 'Payment and order details are confirmed.',
+        icon: 'fa-solid fa-circle-check',
+      },
+      {
+        id: 'prepare',
+        title: 'Prepare',
+        description: 'The seller prepares and checks your items.',
+        icon: 'fa-solid fa-box-open',
+      },
+      {
+        id: 'dispatch',
+        title: 'Dispatch',
+        description: 'A carrier collects the package and adds tracking.',
+        icon: 'fa-solid fa-truck-fast',
+      },
+      {
+        id: 'deliver',
+        title: 'Deliver',
+        description: 'The carrier completes delivery at your address.',
+        icon: 'fa-solid fa-house-circle-check',
+      },
+    ],
     items: [
       {
         id: 'processing',
