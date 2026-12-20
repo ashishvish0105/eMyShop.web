@@ -28,6 +28,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: .625rem;
+  justify-content: end;
 
   .btn { border-radius: .75rem; font-size: .75rem; font-weight: 700; }
   .btn-primary { background: #4f46e5; border-color: #4f46e5; }
