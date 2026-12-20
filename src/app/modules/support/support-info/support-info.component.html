@@ -1,0 +1,26 @@
+<main class="support-info-page">
+  <div class="container py-5">
+    <header class="support-info-page__header text-center mx-auto">
+      <span class="support-info-page__eyebrow">
+        <i [class]="supportInfo.icon" aria-hidden="true"></i>
+        {{ supportInfo.eyebrow }}
+      </span>
+      <h1>{{ supportInfo.title }}</h1>
+      <p>{{ supportInfo.description }}</p>
+    </header>
+
+    <section class="row g-4" [attr.aria-label]="supportInfo.title + ' information'">
+      @for (item of supportInfo.items; track item.title) {
+        <div class="col-12 col-md-6">
+          <article class="support-info-page__card h-100">
+            <i [class]="item.icon" aria-hidden="true"></i>
+            <div>
+              <h2>{{ item.title }}</h2>
+              <p>{{ item.description }}</p>
+            </div>
+          </article>
+        </div>
+      }
+    </section>
+  </div>
+</main>
