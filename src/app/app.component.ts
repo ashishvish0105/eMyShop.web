@@ -5,6 +5,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { routes } from './app.routes';
 import { LoaderComponent } from './shared/components/loader/loader.component';
 import { RouterScrollService } from './core/services/router-scroll.service';
+import { SeoService } from './core/services/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -15,6 +16,7 @@ import { RouterScrollService } from './core/services/router-scroll.service';
 })
 export class AppComponent {
   private readonly routerScrollService = inject(RouterScrollService);
+  private readonly seoService = inject(SeoService);
 
   title = 'DemoProject';
   TwoWayBingData="hellow"

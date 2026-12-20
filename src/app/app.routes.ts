@@ -6,8 +6,23 @@ import { UserLayoutComponent } from './shared/layout/user-layout/user-layout.com
 import { DashboardComponent } from './features/admin/dashboard/dashboard.component';
 import { ProductOutletComponent } from './features/admin/product-management/product-outlet/product-outlet.component';
 import { MyAccountComponent } from './modules/my-account/my-account.component';
+import {
+  cancellationPolicyRouteData,
+  contactSeoRouteData,
+  cookiePolicyRouteData,
+  disclaimerPolicyRouteData,
+  faqSupportRouteData,
+  helpSupportRouteData,
+  privacyPolicyRouteData,
+  privacySupportRouteData,
+  refundPolicyRouteData,
+  returnsSeoRouteData,
+  sellerPolicyRouteData,
+  shippingSupportRouteData,
+  termsPolicyRouteData,
+} from './modules/support/support-route-data';
 
-export const routes: Routes = [
+export const routes = [
   {
     path: 'login',
     loadChildren: () => import('./auth/auth.router').then((x) => x.authRoutes),
@@ -73,6 +88,7 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./modules/contact-us/main-contact-us-section/main-contact-us-section.component')
             .then((module) => module.MainContactUsSectionComponent),
+        data: contactSeoRouteData,
       },
       {
         path: 'contactUs',
@@ -85,41 +101,7 @@ export const routes: Routes = [
           import('./modules/support/support-info/support-info.component').then(
             (module) => module.SupportInfoComponent,
           ),
-        data: {
-          supportInfo: {
-            title: 'Help Center',
-            description:
-              'Find quick answers and practical guidance for shopping, delivery, account, and payment questions.',
-            eyebrow: 'Customer help',
-            icon: 'fa-solid fa-circle-question',
-            items: [
-              {
-                title: 'Orders and delivery',
-                description:
-                  'Track packages, review delivery updates, and get help with an order that is running late.',
-                icon: 'fa-solid fa-truck-fast',
-              },
-              {
-                title: 'Returns and refunds',
-                description:
-                  'Start a return, check return progress, and understand when a refund will reach your account.',
-                icon: 'fa-solid fa-arrow-rotate-left',
-              },
-              {
-                title: 'Account and payments',
-                description:
-                  'Manage profile details, saved addresses, payment methods, and account security.',
-                icon: 'fa-solid fa-user-shield',
-              },
-              {
-                title: 'Contact support',
-                description:
-                  'Use our contact page when you need personal help from the eMyshop support team.',
-                icon: 'fa-solid fa-headset',
-              },
-            ],
-          },
-        },
+        data: helpSupportRouteData,
       },
       {
         path: 'faqs',
@@ -127,41 +109,7 @@ export const routes: Routes = [
           import('./modules/support/support-info/support-info.component').then(
             (module) => module.SupportInfoComponent,
           ),
-        data: {
-          supportInfo: {
-            title: 'Frequently Asked Questions',
-            description:
-              'Browse answers to the questions customers ask most often.',
-            eyebrow: 'Quick answers',
-            icon: 'fa-solid fa-comments',
-            items: [
-              {
-                title: 'Where is my order?',
-                description:
-                  'Open My Orders or Order Tracking to see the latest carrier update and estimated delivery date.',
-                icon: 'fa-solid fa-location-dot',
-              },
-              {
-                title: 'How do returns work?',
-                description:
-                  'Start a return from your account within the eligible return window, then follow the provided instructions.',
-                icon: 'fa-solid fa-box-open',
-              },
-              {
-                title: 'When will my refund arrive?',
-                description:
-                  'Refunds are usually issued after the returned item is received and inspected. Timing depends on your payment provider.',
-                icon: 'fa-solid fa-money-bill-transfer',
-              },
-              {
-                title: 'How is my information protected?',
-                description:
-                  'eMyshop uses secure account and payment practices to protect your personal and checkout information.',
-                icon: 'fa-solid fa-shield-halved',
-              },
-            ],
-          },
-        },
+        data: faqSupportRouteData,
       },
       {
         path: 'shipping',
@@ -169,41 +117,7 @@ export const routes: Routes = [
           import('./modules/support/support-info/support-info.component').then(
             (module) => module.SupportInfoComponent,
           ),
-        data: {
-          supportInfo: {
-            title: 'Shipping Information',
-            description:
-              'Review delivery options, order processing, and what to expect when your package is on the way.',
-            eyebrow: 'Delivery details',
-            icon: 'fa-solid fa-truck',
-            items: [
-              {
-                title: 'Order processing',
-                description:
-                  'Orders are prepared after payment confirmation. Processing time can vary by seller and product.',
-                icon: 'fa-solid fa-box',
-              },
-              {
-                title: 'Delivery estimates',
-                description:
-                  'Estimated delivery dates appear during checkout and in your order details. Carrier delays may affect these dates.',
-                icon: 'fa-solid fa-calendar-check',
-              },
-              {
-                title: 'Tracking updates',
-                description:
-                  'Use Order Tracking to follow your package as it moves through the carrier network.',
-                icon: 'fa-solid fa-route',
-              },
-              {
-                title: 'Address changes',
-                description:
-                  'Contact support promptly if a delivery address needs to be corrected before the order ships.',
-                icon: 'fa-solid fa-map-location-dot',
-              },
-            ],
-          },
-        },
+        data: shippingSupportRouteData,
       },
       {
         path: 'privacy',
@@ -211,47 +125,63 @@ export const routes: Routes = [
           import('./modules/support/support-info/support-info.component').then(
             (module) => module.SupportInfoComponent,
           ),
-        data: {
-          supportInfo: {
-            title: 'Privacy & Security',
-            description:
-              'Learn how eMyshop handles account information, checkout details, and secure access.',
-            eyebrow: 'Your information',
-            icon: 'fa-solid fa-lock',
-            items: [
-              {
-                title: 'Information we collect',
-                description:
-                  'We use account, order, and checkout details to provide services, fulfill orders, and improve the shopping experience.',
-                icon: 'fa-solid fa-file-lines',
-              },
-              {
-                title: 'Secure account access',
-                description:
-                  'Protect your account with a strong password and keep sign-in details private.',
-                icon: 'fa-solid fa-key',
-              },
-              {
-                title: 'Payment security',
-                description:
-                  'Payment details are handled through secure checkout processes and are not stored in the footer or support pages.',
-                icon: 'fa-solid fa-credit-card',
-              },
-              {
-                title: 'Privacy choices',
-                description:
-                  'Contact support if you need help reviewing or updating the personal information connected to your account.',
-                icon: 'fa-solid fa-user-check',
-              },
-            ],
-          },
-        },
+        data: privacySupportRouteData,
       },
       {
         path: 'returns',
         loadComponent: () =>
           import('./modules/my-account/components/return-refunds/return-refunds.component')
             .then((module) => module.ReturnRefundsComponent),
+        data: returnsSeoRouteData,
+      },
+      {
+        path: 'privacy-policy',
+        loadComponent: () =>
+          import('./modules/support/policy-page/policy-page.component')
+            .then((module) => module.PolicyPageComponent),
+        data: privacyPolicyRouteData,
+      },
+      {
+        path: 'terms',
+        loadComponent: () =>
+          import('./modules/support/policy-page/policy-page.component')
+            .then((module) => module.PolicyPageComponent),
+        data: termsPolicyRouteData,
+      },
+      {
+        path: 'refund-policy',
+        loadComponent: () =>
+          import('./modules/support/policy-page/policy-page.component')
+            .then((module) => module.PolicyPageComponent),
+        data: refundPolicyRouteData,
+      },
+      {
+        path: 'cookie-policy',
+        loadComponent: () =>
+          import('./modules/support/policy-page/policy-page.component')
+            .then((module) => module.PolicyPageComponent),
+        data: cookiePolicyRouteData,
+      },
+      {
+        path: 'seller-policy',
+        loadComponent: () =>
+          import('./modules/support/policy-page/policy-page.component')
+            .then((module) => module.PolicyPageComponent),
+        data: sellerPolicyRouteData,
+      },
+      {
+        path: 'cancellation-policy',
+        loadComponent: () =>
+          import('./modules/support/policy-page/policy-page.component')
+            .then((module) => module.PolicyPageComponent),
+        data: cancellationPolicyRouteData,
+      },
+      {
+        path: 'disclaimer',
+        loadComponent: () =>
+          import('./modules/support/policy-page/policy-page.component')
+            .then((module) => module.PolicyPageComponent),
+        data: disclaimerPolicyRouteData,
       },
       {
           path:'account',
@@ -271,4 +201,4 @@ export const routes: Routes = [
     path: '**',
     component: PageNotFoundComponent,
   },
-];
+] satisfies Routes;

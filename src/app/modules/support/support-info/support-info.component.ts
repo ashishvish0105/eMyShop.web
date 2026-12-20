@@ -1,19 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-
-interface SupportInfoItem {
-  title: string;
-  description: string;
-  icon: string;
-}
-
-interface SupportInfo {
-  title: string;
-  description: string;
-  eyebrow: string;
-  icon: string;
-  items: SupportInfoItem[];
-}
+import { map } from 'rxjs';
+import { parseSupportRouteData } from '../support-page.model';
 
 @Component({
   selector: 'app-support-info',
@@ -25,6 +21,57 @@ interface SupportInfo {
 })
 export class SupportInfoComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly routeData = toSignal(
+    this.route.data.pipe(map(parseSupportRouteData)),
+    { initialValue: null },
+  );
 
-  readonly supportInfo = this.route.snapshot.data['supportInfo'] as SupportInfo;
+  readonly supportPage = computed(() => this.routeData()?.supportInfo ?? null);
+  readonly searchTerm = signal('');
+  readonly activeCategory = signal('all');
+  readonly openFaqIndex = signal<number | null>(0);
+
+  readonly filteredHelpItems = computed(() => {
+    const page = this.supportPage();
+    if (page?.kind !== 'help') {
+      return [];
+    }
+
+    const query = this.searchTerm().trim().toLowerCase();
+    const category = this.activeCategory();
+
+    return page.items.filter((item) => {
+      const categoryMatches =
+        category === 'all' || item.categoryId === category;
+      const searchMatches =
+        !query
+        || item.title.toLowerCase().includes(query)
+        || item.description.toLowerCase().includes(query);
+
+      return categoryMatches && searchMatches;
+    });
+  });
+
+  constructor() {
+    effect(() => {
+      const page = this.supportPage();
+      if (page) {
+        this.searchTerm.set('');
+        this.activeCategory.set('all');
+        this.openFaqIndex.set(0);
+      }
+    });
+  }
+
+  setSearchTerm(event: Event): void {
+    this.searchTerm.set((event.target as HTMLInputElement).value);
+  }
+
+  selectCategory(categoryId: string): void {
+    this.activeCategory.set(categoryId);
+  }
+
+  toggleFaq(index: number): void {
+    this.openFaqIndex.update((openIndex) => openIndex === index ? null : index);
+  }
 }

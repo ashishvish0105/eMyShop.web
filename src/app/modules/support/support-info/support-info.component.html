@@ -1,26 +1,168 @@
-<main class="support-info-page">
-  <div class="container py-5">
-    <header class="support-info-page__header text-center mx-auto">
-      <span class="support-info-page__eyebrow">
-        <i [class]="supportInfo.icon" aria-hidden="true"></i>
-        {{ supportInfo.eyebrow }}
-      </span>
-      <h1>{{ supportInfo.title }}</h1>
-      <p>{{ supportInfo.description }}</p>
-    </header>
+@if (supportPage(); as page) {
+  <main class="support-info-page">
+    <div class="container py-5">
+      <header class="support-info-page__header text-center mx-auto">
+        <span class="support-info-page__eyebrow">
+          <i [class]="page.icon" aria-hidden="true"></i>
+          {{ page.eyebrow }}
+        </span>
+        <h1>{{ page.title }}</h1>
+        <p>{{ page.description }}</p>
+      </header>
 
-    <section class="row g-4" [attr.aria-label]="supportInfo.title + ' information'">
-      @for (item of supportInfo.items; track item.title) {
-        <div class="col-12 col-md-6">
-          <article class="support-info-page__card h-100">
-            <i [class]="item.icon" aria-hidden="true"></i>
-            <div>
-              <h2>{{ item.title }}</h2>
-              <p>{{ item.description }}</p>
+      @if (page.kind === 'help') {
+        <section class="support-info-page__help" aria-label="Help Center search and categories">
+          <div class="support-info-page__search">
+            <label for="help-search">Search help topics</label>
+            <div class="input-group">
+              <span class="input-group-text" aria-hidden="true">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </span>
+              <input id="help-search"
+                     class="form-control"
+                     type="search"
+                     [placeholder]="page.searchPlaceholder"
+                     [value]="searchTerm()"
+                     aria-controls="help-results"
+                     (input)="setSearchTerm($event)">
             </div>
-          </article>
+          </div>
+
+          <nav class="support-info-page__categories"
+               aria-label="Help categories">
+            <button type="button"
+                    [attr.aria-pressed]="activeCategory() === 'all'"
+                    [class.is-active]="activeCategory() === 'all'"
+                    (click)="selectCategory('all')">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              All Topics
+            </button>
+            @for (category of page.categories; track category.id) {
+              <button type="button"
+                      [attr.aria-pressed]="activeCategory() === category.id"
+                      [class.is-active]="activeCategory() === category.id"
+                      (click)="selectCategory(category.id)">
+                <i [class]="category.icon" aria-hidden="true"></i>
+                {{ category.label }}
+              </button>
+            }
+          </nav>
+
+          <p class="support-info-page__result-count"
+             role="status" aria-live="polite">
+            {{ filteredHelpItems().length }}
+            {{ filteredHelpItems().length === 1 ? 'topic' : 'topics' }} found
+          </p>
+
+          <div id="help-results" class="row g-4">
+            @for (item of filteredHelpItems(); track item.id) {
+              <div class="col-12 col-md-6">
+                <article class="support-info-page__card h-100">
+                  <i [class]="item.icon" aria-hidden="true"></i>
+                  <div>
+                    <h2>{{ item.title }}</h2>
+                    <p>{{ item.description }}</p>
+                  </div>
+                </article>
+              </div>
+            } @empty {
+              <div class="col-12">
+                <p class="support-info-page__empty">
+                  No help topics match your search. Try a broader phrase or choose All Topics.
+                </p>
+              </div>
+            }
+          </div>
+        </section>
+      } @else if (page.kind === 'faq') {
+        <section class="support-info-page__faq"
+                 [attr.aria-label]="page.title">
+          @for (item of page.items; track item.id; let index = $index) {
+            <article class="support-info-page__faq-item">
+              <h2>
+                <button type="button"
+                        [id]="'faq-question-' + item.id"
+                        [attr.aria-expanded]="openFaqIndex() === index"
+                        [attr.aria-controls]="'faq-answer-' + item.id"
+                        (click)="toggleFaq(index)">
+                  <span>{{ item.question }}</span>
+                  <i class="fa-solid fa-chevron-down"
+                     [class.is-open]="openFaqIndex() === index"
+                     aria-hidden="true"></i>
+                </button>
+              </h2>
+              @if (openFaqIndex() === index) {
+                <div [id]="'faq-answer-' + item.id"
+                     class="support-info-page__faq-answer"
+                     role="region"
+                     [attr.aria-labelledby]="'faq-question-' + item.id">
+                  <p>{{ item.answer }}</p>
+                </div>
+              }
+            </article>
+          }
+        </section>
+      } @else if (page.kind === 'policy') {
+        <div class="row g-4 align-items-start">
+          <aside class="col-lg-3">
+            <nav class="support-info-page__toc"
+                 [attr.aria-label]="page.title + ' sections'">
+              <h2>On this page</h2>
+              @for (section of page.sections; track section.id) {
+                <a [attr.href]="'#' + section.id">{{ section.title }}</a>
+              }
+            </nav>
+          </aside>
+          <div class="col-lg-9">
+            @for (section of page.sections; track section.id) {
+              <section class="support-info-page__policy-section"
+                       [id]="section.id">
+                <div class="support-info-page__policy-heading">
+                  <i [class]="section.icon" aria-hidden="true"></i>
+                  <div>
+                    <h2>{{ section.title }}</h2>
+                    <p>{{ section.description }}</p>
+                  </div>
+                </div>
+                @if (section.items.length) {
+                  <div class="row g-3">
+                    @for (item of section.items; track item.title) {
+                      <div class="col-12 col-md-6">
+                        <article class="support-info-page__policy-item h-100">
+                          <h3>{{ item.title }}</h3>
+                          <p>{{ item.description }}</p>
+                          @if (item.points?.length) {
+                            <ul>
+                              @for (point of item.points; track point) {
+                                <li>{{ point }}</li>
+                              }
+                            </ul>
+                          }
+                        </article>
+                      </div>
+                    }
+                  </div>
+                }
+              </section>
+            }
+          </div>
         </div>
+      } @else {
+        <section class="row g-4"
+                 [attr.aria-label]="page.title + ' information'">
+          @for (item of page.items; track item.id) {
+            <div class="col-12 col-md-6">
+              <article class="support-info-page__card h-100">
+                <i [class]="item.icon" aria-hidden="true"></i>
+                <div>
+                  <h2>{{ item.title }}</h2>
+                  <p>{{ item.description }}</p>
+                </div>
+              </article>
+            </div>
+          }
+        </section>
       }
-    </section>
-  </div>
-</main>
+    </div>
+  </main>
+}
