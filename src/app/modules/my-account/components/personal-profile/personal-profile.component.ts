@@ -2,11 +2,9 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import {
-  AbstractControl,
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
-  ValidationErrors,
   Validators
 } from '@angular/forms';
 
@@ -39,7 +37,6 @@ export interface CustomerProfile {
   memberSince: string;
   lastLogin: string;
   accountStatus: string;
-  twoFactorEnabled: boolean;
 }
 
 @Component({
@@ -56,15 +53,9 @@ export class PersonalProfileComponent implements OnInit {
 
   isEditing = false;
 
-  showCurrentPassword = false;
-  showNewPassword = false;
-  showConfirmPassword = false;
-  showDeleteConfirmation = false;
-
   profileForm!: FormGroup;
   preferencesForm!: FormGroup;
   notificationForm!: FormGroup;
-  passwordForm!: FormGroup;
 
   profile: CustomerProfile = {
     firstName: 'Ashish',
@@ -86,7 +77,6 @@ export class PersonalProfileComponent implements OnInit {
     memberSince: new Date().toISOString(),
     lastLogin: new Date().toISOString(),
     accountStatus: 'Active',
-    twoFactorEnabled: false
   };
 
   preferences = {
@@ -222,39 +212,7 @@ export class PersonalProfileComponent implements OnInit {
       promotions: [this.notifications.promotions]
     });
 
-    this.passwordForm = this.fb.group({
-      current: ['', Validators.required],
-      new: [
-        '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.pattern(
-            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/
-          )
-        ]
-      ],
-      confirm: ['', Validators.required]
-    }, {
-      validators: this.passwordMatchValidator
-    });
-
     this.setProfileEditing(false);
-  }
-
-  passwordMatchValidator(
-    form: AbstractControl
-  ): ValidationErrors | null {
-    const password = form.get('new')?.value;
-    const confirm = form.get('confirm')?.value;
-
-    if (!confirm) {
-      return null;
-    }
-
-    return password === confirm
-      ? null
-      : { passwordMismatch: true };
   }
 
   setProfileEditing(editing: boolean): void {
@@ -329,94 +287,6 @@ export class PersonalProfileComponent implements OnInit {
     this.showToast('Your preferences have been saved.');
   }
 
-  get passwordStrength(): 'Not entered' | 'Weak' | 'Medium' | 'Strong' {
-    const password = this.passwordForm?.get('new')?.value || '';
-
-    if (!password) {
-      return 'Not entered';
-    }
-
-    let score = 0;
-
-    if (password.length >= 8) score++;
-    if (/[A-Z]/.test(password)) score++;
-    if (/[a-z]/.test(password)) score++;
-    if (/[0-9]/.test(password)) score++;
-    if (/[^A-Za-z0-9]/.test(password)) score++;
-
-    if (score === 5) return 'Strong';
-    if (score >= 3) return 'Medium';
-
-    return 'Weak';
-  }
-
-  get passwordStrengthPercent(): number {
-    switch (this.passwordStrength) {
-      case 'Strong':
-        return 100;
-      case 'Medium':
-        return 60;
-      case 'Weak':
-        return 30;
-      default:
-        return 0;
-    }
-  }
-
-  get passwordStrengthClass(): string {
-    switch (this.passwordStrength) {
-      case 'Strong':
-        return 'bg-success';
-      case 'Medium':
-        return 'bg-warning';
-      case 'Weak':
-        return 'bg-danger';
-      default:
-        return '';
-    }
-  }
-
-  updatePassword(): void {
-    if (this.passwordForm.invalid) {
-      this.passwordForm.markAllAsTouched();
-
-      if (this.passwordForm.hasError('passwordMismatch')) {
-        this.showToast('New password and confirmation do not match.');
-      } else {
-        this.showToast('Please enter valid password details.');
-      }
-
-      return;
-    }
-
-    const passwordData = this.passwordForm.getRawValue();
-
-    // TODO: Send current and new passwords securely to your .NET API.
-    // Never log or store passwords in client-side storage.
-
-    console.log('Password update form is valid.');
-
-    this.passwordForm.reset();
-
-    this.showCurrentPassword = false;
-    this.showNewPassword = false;
-    this.showConfirmPassword = false;
-
-    this.showToast('Password update request is ready to submit.');
-  }
-
-  toggleTwoFactor(): void {
-    this.profile.twoFactorEnabled =
-      !this.profile.twoFactorEnabled;
-
-    // TODO: Connect to your authentication/2FA API.
-
-    this.showToast(
-      this.profile.twoFactorEnabled
-        ? '2FA enabled in this demo.'
-        : '2FA disabled in this demo.'
-    );
-  }
 
   async copyCustomerId(): Promise<void> {
     try {
@@ -430,20 +300,6 @@ export class PersonalProfileComponent implements OnInit {
         `Customer ID: ${this.profile.customerId}`
       );
     }
-  }
-
-  requestAccountDeletion(): void {
-    this.showDeleteConfirmation = false;
-
-    // TODO: Submit deletion request after server-side re-authentication.
-
-    this.showToast(
-      'Account deletion request has not been submitted to a server yet.'
-    );
-  }
-
-  deleteAccount(): void {
-    this.requestAccountDeletion();
   }
 
   private showToast(message: string): void {

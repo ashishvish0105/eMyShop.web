@@ -86,8 +86,8 @@ export const myAccountRouter: Routes = [
   {
     path: 'settings',
     loadComponent: () =>
-      import('./components/personal-profile/personal-profile.component').then(
-        (module) => module.PersonalProfileComponent,
+      import('./components/settings/settings.component').then(
+        (module) => module.SettingsComponent,
       ),
   },
   { path: 'save-address', redirectTo: 'addresses', pathMatch: 'full' },

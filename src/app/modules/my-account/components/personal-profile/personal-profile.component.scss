@@ -382,8 +382,7 @@
   strong { color: #0f172a; font-size: .83rem; }
 }
 
-.icon-button,
-.password-toggle {
+.icon-button {
   display: inline-grid;
   width: 30px;
   height: 30px;
@@ -396,62 +395,6 @@
 }
 
 .status-small { margin-right: .4rem; font-size: .55rem; }
-
-.security-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-  padding: 1rem;
-  border: 1px solid #a7f3d0;
-  border-radius: .8rem;
-  background: #ecfdf5;
-
-  strong { color: #065f46; font-size: .8rem; }
-  p { margin: .2rem 0 0; color: #047857; font-size: .72rem; }
-  &.security-disabled { border-color: #e2e8f0; background: #f8fafc; }
-}
-
-.security-icon {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: .65rem;
-  background: #d1fae5;
-  color: #047857;
-  font-size: 1.2rem;
-}
-
-.password-form { max-width: 760px; }
-.password-input { position: relative; }
-.password-input .form-control { padding-right: 3rem; }
-.password-toggle { position: absolute; top: 7px; right: 7px; }
-
-.password-strength {
-  padding: .85rem;
-  border: 1px solid #e2e8f0;
-  border-radius: .7rem;
-  background: #f8fafc;
-
-  .progress { height: 6px; background: #e2e8f0; }
-  .progress-bar { background: #10b981; transition: width .2s ease; }
-  small { display: block; margin-top: .5rem; color: #94a3b8; font-size: .68rem; }
-}
-
-.danger-card {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-color: #fecdd3;
-
-  h2 { margin: 0 0 .35rem; color: #e11d48; font-size: .95rem; font-weight: 800; }
-  p { max-width: 700px; margin: 0; color: #64748b; font-size: .75rem; line-height: 1.55; }
-}
 
 .profile-toast {
   position: fixed;
@@ -475,42 +418,6 @@
   button { margin-left: auto; border: 0; background: transparent; color: #64748b; }
 }
 
-.modal-backdrop-custom {
-  position: fixed;
-  z-index: 1090;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgba(15, 23, 42, .62);
-  backdrop-filter: blur(3px);
-}
-
-.confirm-dialog {
-  width: min(100%, 430px);
-  padding: 1.75rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 1rem;
-  background: #fff;
-  text-align: center;
-  box-shadow: 0 20px 60px rgba(15, 23, 42, .25);
-
-  h2 { margin: .8rem 0 .4rem; color: #0f172a; font-size: 1.15rem; font-weight: 800; }
-  p { margin-bottom: 1.25rem; color: #64748b; font-size: .8rem; line-height: 1.6; }
-}
-
-.delete-icon {
-  display: grid;
-  width: 52px;
-  height: 52px;
-  margin-inline: auto;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff1f2;
-  color: #e11d48;
-  font-size: 1.5rem;
-}
-
 @media (max-width: 991.98px) {
   .account-sidebar { position: static; }
   .sidebar-group { display: inline-block; width: 100%; }
@@ -529,7 +436,6 @@
   .membership-progress > div:first-child > a { display: none; }
   .section-heading { align-items: flex-start; }
   .saved-label { display: none; }
-  .danger-card { align-items: flex-start; flex-direction: column; }
 }
 
 @media (max-width: 575.98px) {
@@ -538,7 +444,4 @@
   .profile-identity h1 { font-size: 1.35rem; }
   .notification-row { align-items: flex-start; }
   .notification-copy p { margin-left: 0; }
-  .security-banner { align-items: flex-start; flex-direction: column; }
-  .security-banner .btn { width: 100%; }
-  .confirm-dialog { padding: 1.25rem; }
 }
