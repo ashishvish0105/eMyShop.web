@@ -1,5 +1,6 @@
 import { Component, signal, computed } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
+import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 interface Order {
   id: string;
@@ -15,13 +16,18 @@ interface Order {
   standalone: true,
   imports: [
     CommonModule,
-    CurrencyPipe
-  ],
+    CurrencyPipe,
+    SectionTitleComponent
+],
   templateUrl: './order.component.html',
   styleUrl: './order.component.scss'
 })
 export class OrderComponent {
-
+  PageDetails = {
+    Title: 'Order History',
+    Description: 'Track real-time courier movement, manage product exchanges, request VAT invoices, or re-order your favorite shoe sizes.',
+    badge: '28 Purchases | 3 Active Orders'
+  };
   readonly totalPurchases = signal(28);
   readonly activeOrders = signal(3);
 
@@ -31,7 +37,6 @@ export class OrderComponent {
   readonly supportOpen = signal(false);
   readonly selectedOrder = signal<Order | null>(null);
 
-  // Sample order data. Replace with your API response.
   readonly orders = signal<Order[]>([
     {
       id: 'EMY10241',

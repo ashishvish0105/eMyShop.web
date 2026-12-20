@@ -19,10 +19,11 @@ import {
   styleUrl: './section-title.component.scss',
 })
 export class SectionTitleComponent implements AfterViewInit {
+  @Input() titleType: "WithRadius" | "Default" = 'Default';
   @Input() class: string = '';
   @Input() TitleName: string = 'Contact Us';
-  @Input() Description: string =
-    ' Lorem ipsum dolor sit amet, consetetur sadipscing esed diam nonumy eirmod tempor invidunt ut labore et dolore magna.';
+  @Input() Description: string ='Lorem ipsum dolor sit amet';
+  @Input() Badge: string = '';
   @ViewChild('sectionTitleBox',{static:true}) sectionTitleBox!: ElementRef;
   constructor(private rander: Renderer2) {}
 
