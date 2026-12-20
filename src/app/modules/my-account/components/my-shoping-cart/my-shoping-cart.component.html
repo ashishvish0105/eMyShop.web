@@ -1,10 +1,10 @@
 <section class="shopping-cart-page" aria-labelledby="shopping-cart-title">
   <header class="cart-header">
     <div>
-      <p class="eyebrow">My Account / Shopping Cart</p>
       <div class="title-row">
         <h1 id="shopping-cart-title">My Shopping Cart</h1>
-        <span>{{ itemCount() }} {{ itemCount() === 1 ? 'Item' : 'Items' }}</span>
+        <span>{{ itemCount() }} {{ itemCount() === 1 ? 'Item' : 'Items'
+          }}</span>
       </div>
     </div>
 
@@ -13,7 +13,8 @@
         <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
         Clear Cart
       </button>
-      <button type="button" (click)="saveAllToWishlist()" [disabled]="!items().length">
+      <button type="button" (click)="saveAllToWishlist()"
+        [disabled]="!items().length">
         <i class="fa-regular fa-heart" aria-hidden="true"></i>
         Save All to Wishlist
       </button>
@@ -21,88 +22,88 @@
   </header>
 
   @if (cartStatus()) {
-    <div class="cart-status" role="status" aria-live="polite">
-      <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-      {{ cartStatus() }}
-    </div>
+  <div class="cart-status" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    {{ cartStatus() }}
+  </div>
   }
 
   <div class="cart-layout">
     <div class="cart-items">
       @for (item of items(); track item.id) {
-        <article class="cart-item">
-          <img [src]="item.image" [alt]="item.name">
+      <article class="cart-item">
+        <img [src]="item.image" [alt]="item.name">
 
-          <div class="item-content">
-            <div class="item-heading">
-              <div>
-                <div class="item-meta">
-                  <span>In Stock</span>
-                  <small>SKU: {{ item.sku }}</small>
-                </div>
-                <h2>{{ item.name }}</h2>
+        <div class="item-content">
+          <div class="item-heading">
+            <div>
+              <div class="item-meta">
+                <span>In Stock</span>
+                <small>SKU: {{ item.sku }}</small>
               </div>
-              <strong>{{ item.price | currency:'USD':'symbol':'1.2-2' }}</strong>
+              <h2>{{ item.name }}</h2>
+            </div>
+            <strong>{{ item.price | currency:'USD':'symbol':'1.2-2' }}</strong>
+          </div>
+
+          <div class="item-controls">
+            <div class="variant-controls">
+              <label>
+                <span>Size</span>
+                <select [value]="item.selectedSize"
+                  (change)="updateSize(item.id, $any($event.target).value)">
+                  @for (size of item.sizeOptions; track size) {
+                  <option [value]="size">{{ size }}</option>
+                  }
+                </select>
+              </label>
+
+              <label>
+                <span>Color</span>
+                <select [value]="item.selectedColor"
+                  (change)="updateColor(item.id, $any($event.target).value)">
+                  @for (color of item.colorOptions; track color) {
+                  <option [value]="color">{{ color }}</option>
+                  }
+                </select>
+              </label>
             </div>
 
-            <div class="item-controls">
-              <div class="variant-controls">
-                <label>
-                  <span>Size</span>
-                  <select [value]="item.selectedSize"
-                          (change)="updateSize(item.id, $any($event.target).value)">
-                    @for (size of item.sizeOptions; track size) {
-                      <option [value]="size">{{ size }}</option>
-                    }
-                  </select>
-                </label>
-
-                <label>
-                  <span>Color</span>
-                  <select [value]="item.selectedColor"
-                          (change)="updateColor(item.id, $any($event.target).value)">
-                    @for (color of item.colorOptions; track color) {
-                      <option [value]="color">{{ color }}</option>
-                    }
-                  </select>
-                </label>
-              </div>
-
-              <div class="quantity-stepper" aria-label="Quantity">
-                <button type="button"
-                        (click)="decreaseQuantity(item.id)"
-                        [disabled]="item.quantity <= 1"
-                        aria-label="Decrease quantity">
-                  <i class="fa-solid fa-minus" aria-hidden="true"></i>
-                </button>
-                <span>{{ item.quantity }}</span>
-                <button type="button"
-                        (click)="increaseQuantity(item.id)"
-                        [disabled]="item.quantity >= 99"
-                        aria-label="Increase quantity">
-                  <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                </button>
-              </div>
-            </div>
-
-            <div class="item-actions">
-              <button type="button" (click)="moveToWishlist(item.id)">
-                <i class="fa-regular fa-heart" aria-hidden="true"></i>
-                Move to Wishlist
+            <div class="quantity-stepper" aria-label="Quantity">
+              <button type="button"
+                (click)="decreaseQuantity(item.id)"
+                [disabled]="item.quantity <= 1"
+                aria-label="Decrease quantity">
+                <i class="fa-solid fa-minus" aria-hidden="true"></i>
               </button>
-              <button type="button" (click)="removeItem(item.id)">
-                <i class="fa-solid fa-trash" aria-hidden="true"></i>
-                Remove
+              <span>{{ item.quantity }}</span>
+              <button type="button"
+                (click)="increaseQuantity(item.id)"
+                [disabled]="item.quantity >= 99"
+                aria-label="Increase quantity">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
               </button>
             </div>
           </div>
-        </article>
-      } @empty {
-        <div class="empty-cart">
-          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
-          <h2>Your cart is empty</h2>
-          <p>Add products to your cart to see them here.</p>
+
+          <div class="item-actions">
+            <button type="button" (click)="moveToWishlist(item.id)">
+              <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              Move to Wishlist
+            </button>
+            <button type="button" (click)="removeItem(item.id)">
+              <i class="fa-solid fa-trash" aria-hidden="true"></i>
+              Remove
+            </button>
+          </div>
         </div>
+      </article>
+      } @empty {
+      <div class="empty-cart">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+        <h2>Your cart is empty</h2>
+        <p>Add products to your cart to see them here.</p>
+      </div>
       }
     </div>
 
@@ -122,10 +123,10 @@
           <dd class="free">Free</dd>
         </div>
         @if (discountAmount() > 0) {
-          <div>
-            <dt>Gold VIP Discount</dt>
-            <dd>-{{ discountAmount() | currency:'USD':'symbol':'1.2-2' }}</dd>
-          </div>
+        <div>
+          <dt>Gold VIP Discount</dt>
+          <dd>-{{ discountAmount() | currency:'USD':'symbol':'1.2-2' }}</dd>
+        </div>
         }
         <div>
           <dt>Estimated Tax</dt>
@@ -133,27 +134,28 @@
         </div>
       </dl>
 
-      <form [formGroup]="promoForm" class="promo-form" (ngSubmit)="applyPromo()">
+      <form [formGroup]="promoForm" class="promo-form"
+        (ngSubmit)="applyPromo()">
         <label for="promoCode">Promo Code</label>
         <div>
           <input id="promoCode"
-                 type="text"
-                 formControlName="code"
-                 placeholder="Enter code"
-                 maxlength="20">
+            type="text"
+            formControlName="code"
+            placeholder="Enter code"
+            maxlength="20">
           <button type="submit">Apply</button>
         </div>
         <button type="button" class="suggested-coupon"
-                (click)="applySuggestedCoupon()">
+          (click)="applySuggestedCoupon()">
           <i class="fa-solid fa-ticket" aria-hidden="true"></i>
           VIPGOLD15 · 15% Off
         </button>
         @if (promoFeedback()) {
-          <p [class.error]="promoStatus() === 'error'"
-             [class.success]="promoStatus() === 'success'"
-             role="status">
-            {{ promoFeedback() }}
-          </p>
+        <p [class.error]="promoStatus() === 'error'"
+          [class.success]="promoStatus() === 'success'"
+          role="status">
+          {{ promoFeedback() }}
+        </p>
         }
       </form>
 
@@ -163,9 +165,9 @@
       </div>
 
       <button type="button"
-              class="checkout-button"
-              [disabled]="!items().length"
-              (click)="proceedToCheckout()">
+        class="checkout-button"
+        [disabled]="!items().length"
+        (click)="proceedToCheckout()">
         Proceed to Checkout
         <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
       </button>
