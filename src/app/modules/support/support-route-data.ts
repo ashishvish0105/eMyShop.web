@@ -402,6 +402,22 @@ export const privacySupportRouteData = supportRouteData({
   },
 });
 
+export const privacySecurityPolicyRouteData = policyRouteData({
+  seo: {
+    title: 'Privacy & Security | eMyshop',
+    description:
+      'Learn how eMyshop collects, uses, protects, retains, and shares personal information.',
+  },
+  policyInfo: {
+    title: 'Privacy & Security',
+    description:
+      'A clear overview of how eMyshop handles personal information and protects account and checkout activity.',
+    eyebrow: 'Your information',
+    icon: 'fa-solid fa-lock',
+    sections: privacySections,
+  },
+});
+
 export const contactSeoRouteData = seoRouteData({
   seo: {
     title: 'Contact Us | eMyshop',

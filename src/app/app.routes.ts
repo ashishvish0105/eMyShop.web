@@ -14,7 +14,7 @@ import {
   faqSupportRouteData,
   helpSupportRouteData,
   privacyPolicyRouteData,
-  privacySupportRouteData,
+  privacySecurityPolicyRouteData,
   refundPolicyRouteData,
   returnsSeoRouteData,
   sellerPolicyRouteData,
@@ -122,10 +122,10 @@ export const routes = [
       {
         path: 'privacy',
         loadComponent: () =>
-          import('./modules/support/support-info/support-info.component').then(
-            (module) => module.SupportInfoComponent,
+          import('./modules/support/policy-page/policy-page.component').then(
+            (module) => module.PolicyPageComponent,
           ),
-        data: privacySupportRouteData,
+        data: privacySecurityPolicyRouteData,
       },
       {
         path: 'returns',

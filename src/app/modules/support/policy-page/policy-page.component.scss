@@ -11,8 +11,10 @@
   }
 
   &__header {
-    max-width: 780px;
-    margin-bottom: 2.5rem;
+    margin: 0 auto 2.25rem;
+    border-radius: 10px;
+    text-align: left !important;
+    padding: 30px;
 
     h1 {
       margin: 0.75rem 0 1rem;
@@ -46,7 +48,7 @@
 
   &__toc {
     position: sticky;
-    top: 1rem;
+    top: 100px;
     display: grid;
     gap: 0.45rem;
     padding: 1.25rem;

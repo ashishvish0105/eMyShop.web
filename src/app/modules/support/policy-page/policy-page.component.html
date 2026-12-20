@@ -11,14 +11,13 @@
       </header>
 
       <div class="row g-4 align-items-start">
-        <aside class="col-lg-3 policy-page__toc" [attr.aria-label]="page.title + ' sections'">
-          <!-- <nav class="policy-page__toc"
-               > -->
+        <aside class="col-lg-3 policy-page__toc"
+               [attr.aria-label]="page.title + ' sections'">
+
             <h2>On this page</h2>
             @for (section of page.sections; track section.id) {
               <a [routerLink]="[]" [fragment]="section.id">{{ section.title }}</a>
             }
-          <!-- </nav> -->
         </aside>
 
         <div class="col-lg-9">
