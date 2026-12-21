@@ -56,6 +56,32 @@
     border: 1px solid #e2e8f0;
     border-radius: 0.85rem;
 
+    .on-page-list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      li {
+        position: relative;
+        // padding-left: 15px;
+      }
+
+      li.active {
+        // content: "";
+        // position: absolute;
+        // height: 4px;
+        // width: 10px;
+        color: #c70255;
+        // top: 50%;
+        // left: 0;
+        // border-radius: 2px;
+        // transform: translateY(-50%);
+      }
+    }
+
     h2 {
       margin: 0 0 0.45rem;
       color: #2d3748 !important;
@@ -89,7 +115,7 @@
     gap: 1rem;
     margin-bottom: 1.25rem;
 
-    > i {
+    >i {
       color: #d81b60;
       font-size: 1.35rem;
     }

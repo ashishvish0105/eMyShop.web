@@ -1,59 +1,62 @@
 @if (policyPage(); as page) {
-  <main class="policy-page">
-    <div class="container py-5">
-      <header class="policy-page__header text-center mx-auto">
-        <span class="policy-page__eyebrow">
-          <i [class]="page.icon" aria-hidden="true"></i>
-          {{ page.eyebrow }}
-        </span>
-        <h1>{{ page.title }}</h1>
-        <p>{{ page.description }}</p>
-      </header>
+<main class="policy-page">
+  <div class="container py-5">
+    <header class="policy-page__header text-center mx-auto">
+      <span class="policy-page__eyebrow">
+        <i [class]="page.icon" aria-hidden="true"></i>
+        {{ page.eyebrow }}
+      </span>
+      <h1>{{ page.title }}</h1>
+      <p>{{ page.description }}</p>
+    </header>
 
-      <div class="row g-4 align-items-start">
-        <aside class="col-lg-3 policy-page__toc"
-               [attr.aria-label]="page.title + ' sections'">
+    <div class="row g-4 align-items-start">
+      <aside class="col-lg-3 policy-page__toc" [attr.aria-label]="page.title + ' sections'">
 
-            <h2>On this page</h2>
-            @for (section of page.sections; track section.id) {
-              <a [routerLink]="[]" [fragment]="section.id">{{ section.title }}</a>
-            }
-        </aside>
-
-        <div class="col-lg-9">
+        <h2>On this page</h2>
+        <ul class="on-page-list">
           @for (section of page.sections; track section.id) {
-            <section class="policy-page__section" [id]="section.id">
-              <div class="policy-page__section-heading">
-                <i [class]="section.icon" aria-hidden="true"></i>
-                <div>
-                  <h2>{{ section.title }}</h2>
-                  <p>{{ section.description }}</p>
-                </div>
-              </div>
-
-              @if (section.items.length) {
-                <div class="row g-3">
-                  @for (item of section.items; track item.title) {
-                    <div class="col-12 col-md-6">
-                      <article class="policy-page__item h-100">
-                        <h3>{{ item.title }}</h3>
-                        <p>{{ item.description }}</p>
-                        @if (item.points?.length) {
-                          <ul>
-                            @for (point of item.points; track point) {
-                              <li>{{ point }}</li>
-                            }
-                          </ul>
-                        }
-                      </article>
-                    </div>
-                  }
-                </div>
-              }
-            </section>
+          <li [class.active]="activeClass() === section.title" (click)="scrollToSection(section.id, section.title)">
+            {{ section.title }}
+          </li>
           }
-        </div>
+        </ul>
+
+      </aside>
+      <div class="col-lg-9">
+        @for (section of page.sections; track section.id) {
+        <section class="policy-page__section" [id]="section.id">
+          <div class="policy-page__section-heading">
+            <i [class]="section.icon" aria-hidden="true"></i>
+            <div>
+              <h2>{{ section.title }}</h2>
+              <p>{{ section.description }}</p>
+            </div>
+          </div>
+
+          @if (section.items.length) {
+          <div class="row g-3">
+            @for (item of section.items; track item.title) {
+            <div class="col-12 col-md-6">
+              <article class="policy-page__item h-100">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+                @if (item.points?.length) {
+                <ul>
+                  @for (point of item.points; track point) {
+                  <li>{{ point }}</li>
+                  }
+                </ul>
+                }
+              </article>
+            </div>
+            }
+          </div>
+          }
+        </section>
+        }
       </div>
     </div>
-  </main>
+  </div>
+</main>
 }
