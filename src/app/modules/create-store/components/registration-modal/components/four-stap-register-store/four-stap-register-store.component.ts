@@ -4,6 +4,8 @@ import { Component, computed, inject, OnInit, output, signal } from '@angular/co
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { environment } from '../../../../../../../environments/environment';
+import { Router } from '@angular/router';
+import { StoreService } from '../../../../../../core/services/store.service';
 import {
   COMMON_SHOP_FIELDS,
   SHOP_CATEGORY_CONFIGS,
@@ -40,6 +42,8 @@ export interface PaymentMethodOption {
 export class FourStapRegisterStoreComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
+  private readonly storeService = inject(StoreService);
 
   readonly categorySelected = output<StoreCategory>();
   readonly registrationSubmitted = output<any>();
@@ -324,10 +328,7 @@ readonly categories: StoreCategory[] = [
     { id: 1, title: 'Category' },
     { id: 2, title: 'Store Info' },
     { id: 3, title: 'Location & Contact' },
-    { id: 4, title: 'Shop Details' },
-    { id: 5, title: 'Images & Documents' },
-    { id: 6, title: 'Operations & Payments' },
-    { id: 7, title: 'Review & Submit' }
+    { id: 4, title: 'Review & Submit' }
   ];
 
   readonly activeCategoryConfig = computed<ShopCategoryConfig | null>(() => {
@@ -363,7 +364,7 @@ readonly categories: StoreCategory[] = [
 
   readonly categoryCount = computed(() => this.filteredCategories().length);
   readonly selectedCategoryData = computed(() => this.selectedCategory());
-  readonly progressWidth = computed(() => `${((this.currentStep() - 1) / 6) * 100}%`);
+  readonly progressWidth = computed(() => `${((this.currentStep() - 1) / 3) * 100}%`);
 
   readonly storeForm = this.fb.group({
     storeName: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(60)]],
@@ -561,7 +562,7 @@ isCategoryFieldVisible(field: ShopRegistrationField): boolean {
   }
 
   goToStep(step: number): void {
-    if (step < 1 || step > 7 || this.isSubmitting()) return;
+    if (step < 1 || step > 4 || this.isSubmitting()) return;
 
     if (step <= this.currentStep()) {
       this.currentStep.set(step);
@@ -571,10 +572,6 @@ isCategoryFieldVisible(field: ShopRegistrationField): boolean {
     if (!this.selectedCategory()) { this.currentStep.set(1); return; }
     if (step >= 3 && this.storeForm.invalid) { this.storeForm.markAllAsTouched(); this.currentStep.set(2); return; }
     if (step >= 4 && this.locationForm.invalid) { this.locationForm.markAllAsTouched(); this.currentStep.set(3); return; }
-    if (step >= 5 && this.categoryForm.invalid) { this.categoryForm.markAllAsTouched(); this.currentStep.set(4); return; }
-    if (step >= 7 && this.documentsForm.invalid) { this.documentsForm.markAllAsTouched(); this.currentStep.set(5); return; }
-    if (step >= 7 && this.operationsForm.invalid) { this.operationsForm.markAllAsTouched(); this.currentStep.set(6); return; }
-    if (step >= 7 && this.paymentCount === 0) { this.paymentError.set('Enable at least one payment method.'); this.currentStep.set(6); return; }
     this.currentStep.set(step);
   }
 
@@ -597,41 +594,37 @@ isCategoryFieldVisible(field: ShopRegistrationField): boolean {
   backToStoreInfo(): void { this.currentStep.set(2); }
 
   continueToReview(): void {
-    if (this.paymentCount === 0) {
-      this.paymentError.set('Enable at least one payment method.');
-      return;
-    }
-    if (this.operationsForm.invalid) {
-      this.operationsForm.markAllAsTouched();
-      return;
-    }
-    this.paymentError.set('');
-    this.currentStep.set(7);
-  }
-
-  continueToPayment(): void {
     if (this.locationForm.invalid) {
       this.locationForm.markAllAsTouched();
       return;
     }
-    this.paymentError.set('');
     this.currentStep.set(4);
   }
 
   backToLocation(): void { this.currentStep.set(3); }
-  backToPayment(): void { this.currentStep.set(6); }
-  continueToCategoryDetails(): void {
-    if (this.categoryForm.invalid) {
-      this.categoryForm.markAllAsTouched();
-      return;
-    }
-    this.currentStep.set(5);
-  }
-  backToCategoryDetails(): void { this.currentStep.set(4); }
-  backToDocuments(): void { this.currentStep.set(5); }
-  continueToOperations(): void {
-    this.currentStep.set(6);
-  }
+
+  // Old methods for 7-step wizard - commented out as they are no longer needed
+  // continueToPayment(): void {
+  //   if (this.locationForm.invalid) {
+  //     this.locationForm.markAllAsTouched();
+  //     return;
+  //   }
+  //   this.paymentError.set('');
+  //   this.currentStep.set(4);
+  // }
+  // backToPayment(): void { this.currentStep.set(6); }
+  // continueToCategoryDetails(): void {
+  //   if (this.categoryForm.invalid) {
+  //     this.categoryForm.markAllAsTouched();
+  //     return;
+  //   }
+  //   this.currentStep.set(5);
+  // }
+  // backToCategoryDetails(): void { this.currentStep.set(4); }
+  // backToDocuments(): void { this.currentStep.set(5); }
+  // continueToOperations(): void {
+  //   this.currentStep.set(6);
+  // }
 
   getCurrentLocation(): void {
     this.locationError.set('');
@@ -732,14 +725,8 @@ isCategoryFieldVisible(field: ShopRegistrationField): boolean {
       category: this.selectedCategory(),
       storeInfo: this.storeForm.getRawValue(),
       locationInfo: this.locationForm.getRawValue(),
-      categoryInfo: this.categoryForm.getRawValue(),
-      operationsInfo: this.operationsForm.getRawValue(),
-      paymentInfo: this.paymentForm.getRawValue(),
-      documentNames: {
-        logo: this.logoFileName(),
-        cover: this.coverFileName(),
-        gallery: this.galleryFileNames()
-      },
+      // Removed categoryInfo, operationsInfo, paymentInfo, documentNames
+      // as these are now handled in Shop Configuration page
       gps: {
         enabled: this.gpsEnabled(),
         latitude: this.latitude(),
@@ -775,20 +762,8 @@ isCategoryFieldVisible(field: ShopRegistrationField): boolean {
       if (draft.locationInfo && typeof draft.locationInfo === 'object') {
         this.locationForm.patchValue(draft.locationInfo);
       }
-      if (draft.categoryInfo && typeof draft.categoryInfo === 'object') {
-        this.categoryForm.patchValue(draft.categoryInfo);
-      }
-      if (draft.operationsInfo && typeof draft.operationsInfo === 'object') {
-        this.operationsForm.patchValue(draft.operationsInfo);
-      }
-      if (draft.documentNames && typeof draft.documentNames === 'object') {
-        this.logoFileName.set(draft.documentNames.logo ?? '');
-        this.coverFileName.set(draft.documentNames.cover ?? '');
-        this.galleryFileNames.set(Array.isArray(draft.documentNames.gallery) ? draft.documentNames.gallery : []);
-      }
-      if (draft.paymentInfo && typeof draft.paymentInfo === 'object') {
-        this.paymentForm.patchValue(draft.paymentInfo);
-      }
+      // Removed restoration of categoryInfo, operationsInfo, paymentInfo, documentNames
+      // as these are now handled in Shop Configuration page, not during registration
       if (draft.gps && typeof draft.gps === 'object') {
         this.gpsEnabled.set(draft.gps.enabled === true);
         this.latitude.set(typeof draft.gps.latitude === 'number' ? draft.gps.latitude : null);
@@ -805,15 +780,10 @@ if (!this.selectedCategory()) {
   restoredStep = 2;
 } else if (restoredStep >= 4 && this.locationForm.invalid) {
   restoredStep = 3;
-} else if (restoredStep >= 5 && this.categoryForm.invalid) {
-  restoredStep = 4;
-} else if (restoredStep >= 6 && this.operationsForm.invalid) {
-  restoredStep = 6;
-} else if (restoredStep >= 7 && this.paymentCount === 0) {
-  restoredStep = 6;
 }
 
-this.currentStep.set(Math.max(1, Math.min(7, restoredStep)));
+// Cap at 4 steps for new registration flow
+this.currentStep.set(Math.max(1, Math.min(4, restoredStep)));
     } catch {
       this.draftStatus.set('Saved draft could not be restored.');
     }
@@ -850,57 +820,22 @@ this.currentStep.set(Math.max(1, Math.min(7, restoredStep)));
       this.currentStep.set(3);
       return;
     }
-    if (this.categoryForm.invalid) {
-      this.categoryForm.markAllAsTouched();
-      this.currentStep.set(4);
-      return;
-    }
-    if (this.operationsForm.invalid) {
-      this.operationsForm.markAllAsTouched();
-      this.currentStep.set(6);
-      return;
-    }
-    if (this.paymentCount === 0) {
-      this.paymentError.set('Enable at least one payment method.');
-      this.currentStep.set(4);
-      return;
-    }
 
-const registrationData = {
-  category: this.selectedCategory(),
-
-  storeInfo: this.storeForm.getRawValue(),
-
-  locationInfo: this.locationForm.getRawValue(),
-
-  categoryInfo: this.categoryForm.getRawValue(),
-  operationsInfo: this.operationsForm.getRawValue(),
-
-  paymentInfo: {
-    ...this.paymentForm.getRawValue(),
-    enabledMethods: this.activePaymentMethods.map(
-      method => method.id
-    )
-  },
-
-  gps: {
-    enabled: this.gpsEnabled(),
-    latitude: this.latitude(),
-    longitude: this.longitude()
-  },
-
-  submittedAt: new Date().toISOString()
-};
+    // Simplified registration data - only basic info for 4-step registration
+    const registrationData = {
+      category: this.selectedCategory(),
+      storeInfo: this.storeForm.getRawValue(),
+      locationInfo: this.locationForm.getRawValue(),
+      gps: {
+        enabled: this.gpsEnabled(),
+        latitude: this.latitude(),
+        longitude: this.longitude()
+      },
+      submittedAt: new Date().toISOString()
+    };
 
     const formData = new FormData();
     formData.append('registration', JSON.stringify(registrationData));
-    for (const key of ['logo', 'coverImage', 'gstCertificate', 'businessLicense', 'shopPhoto'] as const) {
-      const file = this.documentsForm.controls[key].value;
-      if (file) formData.append(key, file);
-    }
-    for (const file of this.documentsForm.controls.galleryImages.value ?? []) {
-      formData.append('galleryImages', file);
-    }
 
     this.isSubmitting.set(true);
     this.http.post(`${environment.BaseUrl}Store/InsertStore`, formData).pipe(
@@ -917,11 +852,21 @@ const registrationData = {
           response?.data?.storeId ??
           response?.data?.registrationId;
 
+        // Save store ID for use in Shop Configuration page
+        if (registrationId) {
+          this.storeService.setStoreId(String(registrationId));
+        }
+
         this.registrationSubmitted.emit({
           ...registrationData,
           registrationId: registrationId != null ? String(registrationId) : undefined
         });
         try { localStorage.removeItem('storeforge-draft'); } catch {}
+
+        // Redirect to seller dashboard after successful registration
+        setTimeout(() => {
+          this.router.navigate(['/seller-Account/dashboard']);
+        }, 1500);
       },
       error: () => {
         this.submitError.set('Registration could not be submitted. Please try again.');

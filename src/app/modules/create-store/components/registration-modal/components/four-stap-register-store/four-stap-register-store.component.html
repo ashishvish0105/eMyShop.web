@@ -36,12 +36,6 @@
     <ng-container [ngTemplateOutlet]="storeInfoTemplate"></ng-container>
     } @else if (currentStep() === 3) {
     <ng-container [ngTemplateOutlet]="locationContactTemplate"></ng-container>
-    } @else if (currentStep() === 4) {
-    <ng-container [ngTemplateOutlet]="categoryDetailsTemplate"></ng-container>
-    } @else if (currentStep() === 5) {
-    <ng-container [ngTemplateOutlet]="documentsTemplate"></ng-container>
-    } @else if (currentStep() === 6) {
-    <ng-container [ngTemplateOutlet]="operationsPaymentTemplate"></ng-container>
     } @else {
     <ng-container [ngTemplateOutlet]="reviewLaunchTemplate"></ng-container>
     }
@@ -852,9 +846,9 @@
       <button
         type="button"
         class="continue-button"
-        (click)="continueToPayment()">
+        (click)="continueToReview()">
 
-        Continue to Payments
+        Review & Submit
         <i class="fa-solid fa-arrow-right"></i>
 
       </button>
@@ -865,6 +859,8 @@
 
 </ng-template>
 
+<!-- OLD TEMPLATES FOR 7-STEP WIZARD - NOW MOVED TO SHOP CONFIGURATION PAGE -->
+<!--
 <ng-template #categoryDetailsTemplate>
   <section class="heading-section">
     <div class="heading-content">
@@ -962,7 +958,9 @@
     </div>
   </section>
 </ng-template>
+-->
 
+<!--
 <ng-template #documentsTemplate>
   <section class="heading-section">
     <div class="heading-content">
@@ -1039,7 +1037,9 @@
     </div>
   </section>
 </ng-template>
+-->
 
+<!--
 <ng-template #operationsPaymentTemplate>
 
   <!-- PAGE HEADING -->
@@ -1396,6 +1396,7 @@
   </section>
 
 </ng-template>
+-->
 
 <ng-template #reviewLaunchTemplate>
 
@@ -1648,6 +1649,8 @@
 
       </section>
 
+      <!-- OLD REVIEW SECTIONS MOVED TO SHOP CONFIGURATION PAGE -->
+      <!--
       <section class="wizard-panel review-panel">
         <div class="review-panel-header">
           <h2><i class="fa-solid fa-sliders"></i>Category Details</h2>
@@ -1690,63 +1693,53 @@
         </dl>
       </section>
 
-<!-- PAYMENT REVIEW -->
-<section class="wizard-panel review-panel">
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header">
+          <h2><i class="fa-solid fa-credit-card"></i>Payment Methods</h2>
+          <button type="button" class="edit-button" (click)="goToStep(4)">Edit</button>
+        </div>
+        <dl>
+          <div>
+            <dt>Enabled Payment Methods</dt>
+            <dd>
+              @if (activePaymentMethods.length > 0) {
+                {{ enabledPaymentTitles }}
+              } @else {
+                No payment methods selected
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Default Currency</dt>
+            <dd>{{ paymentForm.controls.currency.value }}</dd>
+          </div>
+          <div>
+            <dt>Generate In-Store QR</dt>
+            <dd>{{ paymentForm.controls.generateQr.value ? 'Enabled' : 'Disabled' }}</dd>
+          </div>
+          <div>
+            <dt>Digital Receipts</dt>
+            <dd>{{ paymentForm.controls.digitalReceipts.value ? 'Enabled' : 'Disabled' }}</dd>
+          </div>
+        </dl>
+      </section>
+      -->
 
-  <div class="review-panel-header">
-
-    <h2>
-      <i class="fa-solid fa-credit-card"></i>
-      Payment Methods
-    </h2>
-
-    <button
-      type="button"
-      class="edit-button"
-      (click)="goToStep(4)">
-
-      <i class="fa-solid fa-pen"></i>
-      Edit
-
-    </button>
-
-  </div>
-
-  <dl>
-
-    <div>
-      <dt>Enabled Payment Methods</dt>
-      <dd>
-        @if (activePaymentMethods.length > 0) {
-          {{ enabledPaymentTitles }}
-        } @else {
-          No payment methods selected
-        }
-      </dd>
-    </div>
-
-    <div>
-      <dt>Default Currency</dt>
-      <dd>{{ paymentForm.controls.currency.value }}</dd>
-    </div>
-
-    <div>
-      <dt>Generate In-Store QR</dt>
-      <dd>
-        {{ paymentForm.controls.generateQr.value ? 'Enabled' : 'Disabled' }}
-      </dd>
-    </div>
-
-    <div>
-      <dt>Digital Receipts</dt>
-      <dd>
-        {{ paymentForm.controls.digitalReceipts.value ? 'Enabled' : 'Disabled' }}
-      </dd>
-    </div>
-
-  </dl>
-
-</section>
+      <!-- MESSAGE ABOUT SHOP CONFIGURATION -->
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header">
+          <h2><i class="fa-solid fa-cog"></i>Shop Configuration</h2>
+        </div>
+        <p style="margin: 0; color: #666;">
+          After registration, you can complete your shop configuration from the seller dashboard. This includes:
+        </p>
+        <ul style="margin-top: 10px; padding-left: 20px; color: #666;">
+          <li>Category-specific details</li>
+          <li>Shop images and documents</li>
+          <li>Business operations and service areas</li>
+          <li>Payment settings</li>
+        </ul>
+      </section>
 
     </div>
 
@@ -1789,10 +1782,7 @@
         @if (
         selectedCategory() &&
         storeForm.valid &&
-        locationForm.valid &&
-        categoryForm.valid &&
-        operationsForm.valid &&
-        paymentCount > 0
+        locationForm.valid
         ) {
 
         <i class="fa-solid fa-circle-check"></i>
