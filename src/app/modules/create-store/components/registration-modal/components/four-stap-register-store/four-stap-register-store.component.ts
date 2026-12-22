@@ -5,6 +5,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { environment } from '../../../../../../../environments/environment';
 import {
+  COMMON_SHOP_FIELDS,
   SHOP_CATEGORY_CONFIGS,
   ShopCategoryConfig,
   ShopRegistrationField
@@ -17,6 +18,8 @@ export interface StoreCategory {
   icon: string;
   subtitle: string;
   popular?: boolean;
+  order: number;
+  isActive: boolean;
 }
 
 export interface PaymentMethodOption {
@@ -73,7 +76,9 @@ readonly categories: StoreCategory[] = [
     description: 'Mobile shops, laptops, computers, TVs, accessories, and electronic repair services.',
     icon: 'fa-solid fa-laptop',
     subtitle: 'Tech & Devices',
-    popular: true
+    popular: true,
+    order: 1,
+    isActive: false
   },
   {
     id: 'fashion',
@@ -81,42 +86,54 @@ readonly categories: StoreCategory[] = [
     description: 'Clothing, footwear, boutiques, sarees, bags, and fashion accessories.',
     icon: 'fa-solid fa-shirt',
     subtitle: 'Style & Fashion',
-    popular: true
+    popular: true,
+    order: 2,
+    isActive: false
   },
   {
     id: 'home',
     title: 'Furniture & Home Decor',
     description: 'Furniture, kitchen appliances, cookware, lighting, and home decor.',
     icon: 'fa-solid fa-house',
-    subtitle: 'Home & Living'
+    subtitle: 'Home & Living',
+    order: 3,
+    isActive: false
   },
   {
     id: 'beauty',
     title: 'Beauty & Cosmetics',
     description: 'Cosmetics, skincare, haircare, grooming products, and beauty supplies.',
     icon: 'fa-solid fa-wand-magic-sparkles',
-    subtitle: 'Beauty & Care'
+    subtitle: 'Beauty & Care',
+    order: 4,
+    isActive: false
   },
   {
     id: 'sports',
     title: 'Sports & Outdoors',
     description: 'Sports equipment, fitness accessories, outdoor gear, and sportswear.',
     icon: 'fa-solid fa-dumbbell',
-    subtitle: 'Active & Fitness'
+    subtitle: 'Active & Fitness',
+    order: 5,
+    isActive: false
   },
   {
     id: 'books',
     title: 'Books & Stationery',
     description: 'Bookstores, school supplies, stationery, notebooks, and printing products.',
     icon: 'fa-solid fa-book-open',
-    subtitle: 'Print & Education'
+    subtitle: 'Print & Education',
+    order: 6,
+    isActive: false
   },
   {
     id: 'toys',
     title: 'Toys, Gifts & Games',
     description: 'Toy shops, board games, educational toys, gift items, and games.',
     icon: 'fa-solid fa-gamepad',
-    subtitle: 'Play & Gifts'
+    subtitle: 'Play & Gifts',
+    order: 7,
+    isActive: false
   },
   {
     id: 'groceries',
@@ -124,21 +141,27 @@ readonly categories: StoreCategory[] = [
     description: 'Kirana stores, supermarkets, packaged food, snacks, beverages, and household essentials.',
     icon: 'fa-solid fa-basket-shopping',
     subtitle: 'Daily Essentials',
-    popular: true
+    popular: true,
+    order: 8,
+    isActive: false
   },
   {
     id: 'automotive',
     title: 'Automobile Parts & Accessories',
     description: 'Car and bike spare parts, vehicle accessories, batteries, and auto care.',
     icon: 'fa-solid fa-car',
-    subtitle: 'Auto & Mobility'
+    subtitle: 'Auto & Mobility',
+    order: 9,
+    isActive: false
   },
   {
     id: 'health',
     title: 'Health & Wellness',
     description: 'Health supplements, nutrition products, fitness accessories, and wellness items.',
     icon: 'fa-solid fa-heart-pulse',
-    subtitle: 'Health & Care'
+    subtitle: 'Health & Care',
+    order: 10,
+    isActive: false
   },
   {
     id: 'restaurants',
@@ -146,14 +169,18 @@ readonly categories: StoreCategory[] = [
     description: 'Restaurants, cafes, fast food shops, tiffin services, and cloud kitchens.',
     icon: 'fa-solid fa-utensils',
     subtitle: 'Food & Dining',
-    popular: true
+    popular: true,
+    order: 11,
+    isActive: true
   },
   {
     id: 'bakery',
     title: 'Bakery & Sweets',
     description: 'Bakeries, cake shops, sweet shops, chocolates, and dessert stores.',
     icon: 'fa-solid fa-cake-candles',
-    subtitle: 'Fresh & Sweet'
+    subtitle: 'Fresh & Sweet',
+    order: 12,
+    isActive: false
   },
   {
     id: 'fruits-vegetables',
@@ -161,87 +188,137 @@ readonly categories: StoreCategory[] = [
     description: 'Fresh fruit shops, vegetable vendors, organic produce, and fruit markets.',
     icon: 'fa-solid fa-carrot',
     subtitle: 'Fresh Produce',
-    popular: true
+    popular: true,
+    order: 13,
+    isActive: false
   },
   {
     id: 'medical',
     title: 'Medical & Pharmacy',
     description: 'Medical stores, pharmacies, surgical supplies, and healthcare equipment.',
     icon: 'fa-solid fa-prescription-bottle-medical',
-    subtitle: 'Medical Supplies'
+    subtitle: 'Medical Supplies',
+    order: 14,
+    isActive: false
   },
   {
     id: 'hardware',
     title: 'Hardware & Home Improvement',
     description: 'Hardware stores, paints, electrical supplies, plumbing, and building materials.',
     icon: 'fa-solid fa-screwdriver-wrench',
-    subtitle: 'Tools & Hardware'
+    subtitle: 'Tools & Hardware',
+    order: 15,
+    isActive: false
   },
   {
     id: 'dairy',
     title: 'Dairy & Milk Products',
     description: 'Milk shops, dairy products, paneer, cheese, butter, and ice cream.',
     icon: 'fa-solid fa-cow',
-    subtitle: 'Fresh Dairy'
+    subtitle: 'Fresh Dairy',
+    order: 16,
+    isActive: false
   },
   {
     id: 'meat',
     title: 'Meat, Fish & Poultry',
     description: 'Chicken shops, meat stores, fish markets, seafood, and egg shops.',
     icon: 'fa-solid fa-fish',
-    subtitle: 'Fresh & Frozen'
+    subtitle: 'Fresh & Frozen',
+    order: 17,
+    isActive: false
   },
   {
     id: 'pets',
     title: 'Pet Shops & Supplies',
     description: 'Pet food, pet accessories, grooming products, and aquarium supplies.',
     icon: 'fa-solid fa-paw',
-    subtitle: 'Pet Essentials'
+    subtitle: 'Pet Essentials',
+    order: 18,
+    isActive: false
   },
   {
     id: 'jewellery',
     title: 'Jewellery & Watches',
     description: 'Gold, silver, diamond, artificial jewellery, and watch stores.',
     icon: 'fa-solid fa-gem',
-    subtitle: 'Jewellery & Style'
+    subtitle: 'Jewellery & Style',
+    order: 19,
+    isActive: false
   },
   {
     id: 'tailoring',
     title: 'Tailoring & Boutique',
     description: 'Tailoring shops, blouse stitching, boutiques, embroidery, and alterations.',
     icon: 'fa-solid fa-scissors',
-    subtitle: 'Custom Stitching'
+    subtitle: 'Custom Stitching',
+    order: 20,
+    isActive: false
   },
   {
     id: 'flowers-gifts',
     title: 'Flowers & Gift Shops',
     description: 'Flower shops, bouquets, personalized gifts, greeting cards, and decorations.',
     icon: 'fa-solid fa-gift',
-    subtitle: 'Flowers & Gifts'
+    subtitle: 'Flowers & Gifts',
+    order: 21,
+    isActive: false
   },
   {
     id: 'optical',
     title: 'Optical & Eyewear',
     description: 'Eyeglasses, sunglasses, contact lenses, optical frames, and lens services.',
     icon: 'fa-solid fa-glasses',
-    subtitle: 'Vision & Eyewear'
+    subtitle: 'Vision & Eyewear',
+    order: 22,
+    isActive: false
   },
   {
     id: 'agriculture',
     title: 'Agriculture & Farming',
     description: 'Seeds, fertilizers, farming tools, irrigation supplies, and animal feed.',
     icon: 'fa-solid fa-seedling',
-    subtitle: 'Farming Supplies'
+    subtitle: 'Farming Supplies',
+    order: 23,
+    isActive: false
   },
   {
     id: 'services',
     title: 'Local Repair & Services',
     description: 'Mobile repair, appliance repair, electricians, AC repair, and local technicians.',
     icon: 'fa-solid fa-screwdriver-wrench',
-    subtitle: 'Repair & Services'
-  }
+    subtitle: 'Repair & Services',
+    order: 24,
+    isActive: false
+  },
+  {
+  id: 'haircutting',
+  title: 'Haircutting & Salon',
+  description: 'Haircut shops, barber shops, beauty salons, hair styling, and grooming services.',
+  icon: 'fa-solid fa-scissors',
+  subtitle: 'Hair & Grooming',
+  order: 25,
+  isActive: true
+},
+{
+  id: 'street-food',
+  title: 'Street Food',
+  description: 'Street food stalls, chaat shops, pani puri, fast food, snacks, and food vendors.',
+  icon: 'fa-solid fa-burger',
+  subtitle: 'Street Eats',
+  order: 26,
+  isActive: true
+},
+{
+  id: 'shoes',
+  title: 'Shoes & Footwear',
+  description: 'Shoe shops, sports shoes, sandals, slippers, sneakers, and footwear accessories.',
+  icon: 'fa-solid fa-shoe-prints',
+  subtitle: 'Shoes & Style',
+  order: 27,
+  isActive: true
+}
 ];
-
 
   readonly stepItems = [
     { id: 1, title: 'Category' },
@@ -266,12 +343,22 @@ readonly categories: StoreCategory[] = [
     { id: 'wallet', title: 'Digital Wallet', subtitle: 'Online wallet', description: 'Accept supported customer digital wallets.', icon: 'fa-solid fa-wallet' }
   ];
 
+  readonly activeCategories = computed(() =>
+    this.categories
+      .filter(category => category.isActive)
+      .sort((a, b) => a.order - b.order)
+  );
+
   readonly filteredCategories = computed(() => {
     const search = this.searchTerm().trim().toLowerCase();
-    if (!search) return this.categories;
-    return this.categories.filter(category =>
-      `${category.title} ${category.description}`.toLowerCase().includes(search)
-    );
+
+    return this.activeCategories().filter(category => {
+      if (!search) return true;
+
+      return `${category.title} ${category.description}`
+        .toLowerCase()
+        .includes(search);
+    });
   });
 
   readonly categoryCount = computed(() => this.filteredCategories().length);
@@ -379,32 +466,64 @@ readonly categories: StoreCategory[] = [
     this.buildCategoryForm(category.id);
   }
 
-  private buildCategoryForm(categoryId: string): void {
-    const config = SHOP_CATEGORY_CONFIGS.find(item => item.categoryId === categoryId);
-    this.categoryForm.reset({});
-    if (!config) return;
+ private buildCategoryForm(categoryId: string): void {
+  const config = SHOP_CATEGORY_CONFIGS.find(
+    item => item.categoryId === categoryId
+  );
 
-    const controls: Record<string, any> = {};
-    for (const field of config.fields) {
-      const validators = field.required ? [Validators.required] : [];
-      if (field.type === 'number') {
-        controls[field.key] = this.fb.control<number | null>(null, validators);
-      } else if (field.type === 'multiselect') {
-        controls[field.key] = this.fb.control<string[]>([], validators);
-      } else if (field.type === 'toggle' || field.type === 'checkbox') {
-        controls[field.key] = this.fb.control(false);
-      } else {
-        controls[field.key] = this.fb.control('', validators);
-      }
+  this.categoryForm.reset({});
+
+  if (!config) return;
+
+  // Combine common and category-specific fields
+  const allFields = [
+    ...COMMON_SHOP_FIELDS,
+    ...config.fields
+  ];
+
+  const controls: Record<string, any> = {};
+
+  for (const field of allFields) {
+    const validators = field.required
+      ? [Validators.required]
+      : [];
+
+    if (field.type === 'number') {
+      controls[field.key] = this.fb.control<number | null>(
+        null,
+        validators
+      );
+    } else if (field.type === 'multiselect') {
+      controls[field.key] = this.fb.control<string[]>(
+        [],
+        validators
+      );
+    } else if (
+      field.type === 'toggle' ||
+      field.type === 'checkbox'
+    ) {
+      controls[field.key] = this.fb.control(false);
+    } else {
+      controls[field.key] = this.fb.control('', validators);
     }
-    this.categoryForm = this.fb.group(controls);
   }
 
-  isCategoryFieldVisible(field: ShopRegistrationField): boolean {
-    if (!field.conditionalOn) return true;
-    const [key, value] = field.conditionalOn.split(':');
-    return this.categoryForm.controls[key]?.value === value;
+  this.categoryForm = this.fb.group(controls);
+}
+
+isCategoryFieldVisible(field: ShopRegistrationField): boolean {
+  if (!field.conditionalOn) return true;
+
+  const [key, expectedValue] = field.conditionalOn.split(':');
+
+  const actualValue = this.categoryForm.controls[key]?.value;
+
+  if (expectedValue === undefined) {
+    return !!actualValue;
   }
+
+  return String(actualValue) === expectedValue;
+}
 
   toggleCategoryOption(field: ShopRegistrationField, option: string): void {
     const control = this.categoryForm.controls[field.key];

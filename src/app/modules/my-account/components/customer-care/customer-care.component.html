@@ -1,18 +1,5 @@
 <section class="customer-care-page">
-  <div class="page-heading">
-    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-      <a href="#">Home</a>
-      <i class="fa-solid fa-chevron-right"></i>
-      <a href="#">My Account</a>
-      <i class="fa-solid fa-chevron-right"></i>
-      <span>24/7 Customer Care</span>
-    </nav>
-  </div>
-
-  <app-section-title
-    [titleType]="'WithRadius'"
-    [TitleName]="PageDetails.Title"
-    [Description]="PageDetails.Description"
+  <app-section-title [titleType]="'WithRadius'" [TitleName]="PageDetails.Title" [Description]="PageDetails.Description"
     [Badge]="PageDetails.badge">
   </app-section-title>
 
@@ -98,17 +85,16 @@
             </thead>
             <tbody>
               @for (ticket of tickets(); track ticket.id) {
-                <tr>
-                  <td><strong>#{{ ticket.id }}</strong></td>
-                  <td>{{ ticket.subject }}</td>
-                  <td>{{ ticket.updated }}</td>
-                  <td class="text-end">
-                    <span [class.resolved]="ticket.status === 'Resolved'"
-                          [class.open]="ticket.status === 'Open'">
-                      <b></b>{{ ticket.status }}
-                    </span>
-                  </td>
-                </tr>
+              <tr>
+                <td><strong>#{{ ticket.id }}</strong></td>
+                <td>{{ ticket.subject }}</td>
+                <td>{{ ticket.updated }}</td>
+                <td class="text-end">
+                  <span [class.resolved]="ticket.status === 'Resolved'" [class.open]="ticket.status === 'Open'">
+                    <b></b>{{ ticket.status }}
+                  </span>
+                </td>
+              </tr>
               }
             </tbody>
           </table>
@@ -127,15 +113,15 @@
         <label for="support-order">Select an order</label>
         <select id="support-order" class="form-select" [formControl]="orderControl">
           @for (order of orders(); track order.id) {
-            <option [value]="order.id">Order #{{ order.id }} — {{ order.label }}</option>
+          <option [value]="order.id">Order #{{ order.id }} — {{ order.label }}</option>
           }
         </select>
 
         @if (selectedOrder(); as order) {
-          <p class="selected-order">
-            <i class="fa-solid fa-circle-check"></i>
-            Selected: #{{ order.id }} • {{ order.status }}
-          </p>
+        <p class="selected-order">
+          <i class="fa-solid fa-circle-check"></i>
+          Selected: #{{ order.id }} • {{ order.status }}
+        </p>
         }
 
         <div class="quick-actions">
@@ -170,18 +156,15 @@
 
         <div class="faq-list">
           @for (faq of faqs(); track faq.question; let index = $index) {
-            <div class="faq-item">
-              <button type="button"
-                      [attr.aria-expanded]="openFaqIndex() === index"
-                      (click)="toggleFaq(index)">
-                <span>{{ faq.question }}</span>
-                <i class="fa-solid fa-chevron-down"
-                   [class.rotated]="openFaqIndex() === index"></i>
-              </button>
-              @if (openFaqIndex() === index) {
-                <p>{{ faq.answer }}</p>
-              }
-            </div>
+          <div class="faq-item">
+            <button type="button" [attr.aria-expanded]="openFaqIndex() === index" (click)="toggleFaq(index)">
+              <span>{{ faq.question }}</span>
+              <i class="fa-solid fa-chevron-down" [class.rotated]="openFaqIndex() === index"></i>
+            </button>
+            @if (openFaqIndex() === index) {
+            <p>{{ faq.answer }}</p>
+            }
+          </div>
           }
         </div>
       </section>
@@ -190,8 +173,8 @@
 </section>
 
 @if (toast(); as toastState) {
-  <div class="toast-message">
-    <i class="fa-solid fa-circle-check"></i>
-    <span>{{ toastState.message }}</span>
-  </div>
+<div class="toast-message">
+  <i class="fa-solid fa-circle-check"></i>
+  <span>{{ toastState.message }}</span>
+</div>
 }
