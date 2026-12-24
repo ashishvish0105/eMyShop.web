@@ -1,7 +1,7 @@
 
 :host {
   display: block;
-  min-height: 100vh;
+  // min-height: 100vh;
   font-family: 'Inter', sans-serif;
   color: #0b1c30;
   background: #f8f9ff;
@@ -148,7 +148,7 @@ $border-color: #e7ebf5;
 // ================= MAIN CONTENT =================
 
 .main-content {
-  min-height: calc(100vh - 140px);
+  // min-height: calc(100vh - 140px);
   padding: 24px 0 30px;
   background: $surface;
   background-color:#fff;
