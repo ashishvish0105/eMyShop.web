@@ -78,7 +78,7 @@ export class CategoryDetailsComponent implements OnInit {
     if (!field.conditionalOn) return true;
 
     const [key, expectedValue] = field.conditionalOn.split(':');
-    const actualValue = this.form().controls[key]?.value;
+    const actualValue = this.form().controls[key as string]?.value;
 
     if (expectedValue === undefined) {
       return !!actualValue;
@@ -88,7 +88,7 @@ export class CategoryDetailsComponent implements OnInit {
   }
 
   toggleCategoryOption(field: ShopRegistrationField, option: string): void {
-    const control = this.form().controls[field.key];
+    const control = this.form().controls[field.key as string];
     const selected = Array.isArray(control?.value) ? [...control.value] : [];
     const index = selected.indexOf(option);
     if (index >= 0) selected.splice(index, 1);
@@ -98,7 +98,7 @@ export class CategoryDetailsComponent implements OnInit {
   }
 
   isCategoryOptionSelected(field: ShopRegistrationField, option: string): boolean {
-    const value = this.form().controls[field.key]?.value;
+    const value = this.form().controls[field.key as string]?.value;
     return Array.isArray(value) && value.includes(option);
   }
 

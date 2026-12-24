@@ -838,40 +838,49 @@ this.currentStep.set(Math.max(1, Math.min(4, restoredStep)));
     formData.append('registration', JSON.stringify(registrationData));
 
     this.isSubmitting.set(true);
-    this.http.post(`${environment.BaseUrl}Store/InsertStore`, formData).pipe(
-      finalize(() => this.isSubmitting.set(false))
-    ).subscribe({
-      next: (response: any) => {
-        this.isSubmitted.set(true);
-        this.submitSuccess.set('Your store registration was submitted successfully.');
-        const registrationId =
-          response?.id ??
-          response?.storeId ??
-          response?.registrationId ??
-          response?.data?.id ??
-          response?.data?.storeId ??
-          response?.data?.registrationId;
+    this.router.navigate(['/store/registration-success']);
+    // this.http.post(`${environment.BaseUrl}Store/InsertStore`, formData).pipe(
+    //   finalize(() => this.isSubmitting.set(false))
+    // ).subscribe({
+    //   next: (response: any) => {
+    //     this.isSubmitted.set(true);
+    //     this.submitSuccess.set('Your store registration was submitted successfully.');
+    //     const registrationId =
+    //       response?.id ??
+    //       response?.storeId ??
+    //       response?.registrationId ??
+    //       response?.data?.id ??
+    //       response?.data?.storeId ??
+    //       response?.data?.registrationId;
 
-        // Save store ID for use in Shop Configuration page
-        if (registrationId) {
-          this.storeService.setStoreId(String(registrationId));
-        }
+    //     // Save store ID for use in Shop Configuration page
+    //     if (registrationId) {
+    //       this.storeService.setStoreId(String(registrationId));
+    //     }
 
-        this.registrationSubmitted.emit({
-          ...registrationData,
-          registrationId: registrationId != null ? String(registrationId) : undefined
-        });
-        try { localStorage.removeItem('storeforge-draft'); } catch {}
+    //     this.registrationSubmitted.emit({
+    //       ...registrationData,
+    //       registrationId: registrationId != null ? String(registrationId) : undefined
+    //     });
+    //     try { localStorage.removeItem('storeforge-draft'); } catch {}
 
-        // Redirect to seller dashboard after successful registration
-        setTimeout(() => {
-          this.router.navigate(['/seller-Account/dashboard']);
-        }, 1500);
-      },
-      error: () => {
-        this.submitError.set('Registration could not be submitted. Please try again.');
-      }
-    });
+    //     // Redirect to registration success page after successful registration
+    //     setTimeout(() => {
+    //       this.router.navigate(['/store/registration-success'], {
+    //         state: {
+    //           registrationSuccess: {
+    //             shopName: this.storeForm.value.storeName,
+    //             categoryName: this.selectedCategory()?.title,
+    //             registrationId: registrationId != null ? String(registrationId) : undefined
+    //           }
+    //         }
+    //       });
+    //     }, 1500);
+    //   },
+    //   error: () => {
+    //     this.submitError.set('Registration could not be submitted. Please try again.');
+    //   }
+    // });
   }
 
   cancelSetup(): void {

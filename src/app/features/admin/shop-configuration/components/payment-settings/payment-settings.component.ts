@@ -39,13 +39,13 @@ export class PaymentSettingsComponent {
 
   readonly paymentCount = computed(() => {
     return this.paymentMethods.filter(method =>
-      this.form().controls[method.id].value === true
+      this.form().controls[method.id as keyof FormGroup]?.value === true
     ).length;
   });
 
   readonly activePaymentMethods = computed(() => {
     return this.paymentMethods.filter(method =>
-      this.form().controls[method.id].value === true
+      this.form().controls[method.id as keyof FormGroup]?.value === true
     );
   });
 
