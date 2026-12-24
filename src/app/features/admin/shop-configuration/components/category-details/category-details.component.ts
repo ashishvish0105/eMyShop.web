@@ -68,7 +68,9 @@ export class CategoryDetailsComponent implements OnInit {
 
     const parentForm = this.form();
     Object.keys(controls).forEach(key => {
-      parentForm.addControl(key, controls[key]);
+      if (!parentForm.contains(key)) {
+        parentForm.addControl(key, controls[key]);
+      }
     });
 
     this.activeCategoryConfig.set(config);

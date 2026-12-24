@@ -62,6 +62,48 @@ export const routes = [
         loadComponent: () =>
           import('./features/admin/shop-configuration/shop-configuration.component')
             .then((c) => c.ShopConfigurationComponent),
+        children: [
+          {
+            path: '',
+            redirectTo: 'category-details',
+            pathMatch: 'full',
+          },
+          {
+            path: 'category-details',
+            loadComponent: () =>
+              import('./features/admin/shop-configuration/shop-configuration-section.component')
+                .then((c) => c.ShopConfigurationSectionComponent),
+            data: { section: 'category-details' },
+          },
+          {
+            path: 'images-documents',
+            loadComponent: () =>
+              import('./features/admin/shop-configuration/shop-configuration-section.component')
+                .then((c) => c.ShopConfigurationSectionComponent),
+            data: { section: 'images-documents' },
+          },
+          {
+            path: 'business-operations',
+            loadComponent: () =>
+              import('./features/admin/shop-configuration/shop-configuration-section.component')
+                .then((c) => c.ShopConfigurationSectionComponent),
+            data: { section: 'business-operations' },
+          },
+          {
+            path: 'delivery-service-areas',
+            loadComponent: () =>
+              import('./features/admin/shop-configuration/shop-configuration-section.component')
+                .then((c) => c.ShopConfigurationSectionComponent),
+            data: { section: 'delivery-service-areas' },
+          },
+          {
+            path: 'payment-settings',
+            loadComponent: () =>
+              import('./features/admin/shop-configuration/shop-configuration-section.component')
+                .then((c) => c.ShopConfigurationSectionComponent),
+            data: { section: 'payment-settings' },
+          },
+        ],
       }
     ]
   },

@@ -1,0 +1,37 @@
+@if (activeSection() === 'category-details') {
+<app-category-details
+  [selectedCategory]="state.selectedCategory()"
+  [form]="state.categoryForm"
+  (categorySelected)="onCategorySelected($event)"
+  (save)="saveSection('category-details', $event)">
+</app-category-details>
+}
+
+@if (activeSection() === 'images-documents') {
+<app-shop-images-documents
+  [form]="state.documentsForm"
+  (save)="saveSection('images-documents', $event)">
+</app-shop-images-documents>
+}
+
+@if (activeSection() === 'business-operations') {
+<app-business-operations
+  [form]="state.operationsForm"
+  (save)="saveSection('business-operations', $event)">
+</app-business-operations>
+}
+
+@if (activeSection() === 'delivery-service-areas') {
+<app-business-operations
+  [form]="state.operationsForm"
+  [showDeliveryOnly]="true"
+  (save)="saveSection('delivery-service-areas', $event)">
+</app-business-operations>
+}
+
+@if (activeSection() === 'payment-settings') {
+<app-payment-settings
+  [form]="state.paymentForm"
+  (save)="saveSection('payment-settings', $event)">
+</app-payment-settings>
+}

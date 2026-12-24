@@ -45,7 +45,7 @@
       <div class="form-field">
         <label for="serviceAreas">Service areas *</label>
         <textarea id="serviceAreas" rows="3" class="form-control" formControlName="serviceAreas" placeholder="Neighborhoods, cities or PIN codes"></textarea>
-        @if (form().controls.serviceAreas.touched && form().controls.serviceAreas.invalid) {
+        @if (form().controls['serviceAreas'].touched && form().controls['serviceAreas'].invalid) {
         <small class="text-danger">Enter at least one service area.</small>
         }
       </div>

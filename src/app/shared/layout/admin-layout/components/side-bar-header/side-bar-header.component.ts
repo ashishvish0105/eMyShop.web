@@ -1,19 +1,20 @@
-import { Component, inject, OnInit, viewChild } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { LocalStarageService } from '../../../../../core/Comman/local-starage.service';
 import { StoreService } from '../../../../../core/services/store.service';
 
 @Component({
   selector: 'app-side-bar-header',
   standalone: true,
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './side-bar-header.component.html',
   styleUrl: './side-bar-header.component.scss',
 })
 export class SideBarHeaderComponent implements OnInit {
-  routes = inject(Router);
-  activeRoute = inject(ActivatedRoute)
+  private readonly router = inject(Router);
   activeItemName = 'dashboard';
+  activeShopConfigSection = '';
+  isShopConfigExpanded = false;
   isSideNavBarOpen = true;
   private localStarageService = inject(LocalStarageService)
   private storeService = inject(StoreService)
@@ -27,18 +28,47 @@ export class SideBarHeaderComponent implements OnInit {
     // { routerLink: 'marketing', name: 'Marketing', icon: 'campaign' },
     // { routerLink: 'integrations', name: 'Integrations', icon: 'hub' },
   ];
+  readonly shopConfigItems: IShopConfigItem[] = [
+    { route: 'category-details', name: 'Category Details' },
+    { route: 'images-documents', name: 'Images & Documents' },
+    { route: 'business-operations', name: 'Business Operations' },
+    { route: 'delivery-service-areas', name: 'Delivery & Service Areas' },
+    { route: 'payment-settings', name: 'Payment Settings' },
+  ];
 
   ngOnInit(): void {
-
-    // this.activeRoute
+    this.updateActiveRoute(this.router.url);
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.updateActiveRoute(event.urlAfterRedirects);
+      }
+    });
   }
-    activeMenuItem(urlName: string) {
-      console.log(urlName);
-    // if (this.routes.url.includes(urlName)) {
-      this.routes.navigate(["/","seller-Account",urlName]);
-      console.log(urlName);
-      this.activeItemName = urlName;
-    // }
+
+  activeMenuItem(urlName: string, event?: Event) {
+    if (urlName === 'shop-configuration') {
+      if (this.activeItemName === 'shop-configuration') {
+        event?.preventDefault();
+        this.isShopConfigExpanded = !this.isShopConfigExpanded;
+        return;
+      }
+    }
+  }
+
+  private updateActiveRoute(url: string): void {
+    const shopConfigMatch = url.match(/\/seller-Account\/shop-configuration(?:\/([^/?#]+))?/);
+
+    if (shopConfigMatch) {
+      this.activeItemName = 'shop-configuration';
+      this.activeShopConfigSection = shopConfigMatch[1] ?? 'category-details';
+      this.isShopConfigExpanded = true;
+      return;
+    }
+
+    const activeItem = this.navItems.find((item) =>
+      url.includes(`/seller-Account/${item.routerLink}`)
+    );
+    this.activeItemName = activeItem?.routerLink ?? '';
   }
   toggleSideNavBar() {
     console.log("toggleSideNavBar called");
@@ -50,7 +80,7 @@ export class SideBarHeaderComponent implements OnInit {
     localStorage.removeItem('CurrentUser');
     localStorage.removeItem('UserRegister');
     this.storeService.clearStoreId();
-    this.routes.navigateByUrl('/');
+    this.router.navigateByUrl('/');
     this.localStarageService.clearLocalStorage();
   }
 
@@ -60,4 +90,9 @@ export interface INavItem {
   icon: string;
   active?: boolean;
   routerLink: string;
+}
+
+export interface IShopConfigItem {
+  name: string;
+  route: string;
 }

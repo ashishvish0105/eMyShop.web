@@ -10,21 +10,7 @@
   </div>
   } @else {
   <div class="shop-configuration-container">
-    <!-- Tab Navigation -->
-    <div class="config-tabs">
-      @for (tab of tabs; track tab.id) {
-      <button
-        type="button"
-        class="config-tab"
-        [class.active]="activeTab() === tab.id"
-        (click)="setActiveTab(tab.id)">
-        <i [class]="tab.icon"></i>
-        <span>{{ tab.title }}</span>
-      </button>
-      }
-    </div>
-
-    <!-- Tab Content -->
+    <!-- Configuration Section Content -->
     <div class="config-content">
       @if (isLoading()) {
       <div class="loading-state">
@@ -33,64 +19,22 @@
       </div>
       } @else {
 
-      <!-- Category Details Tab -->
-      @if (activeTab() === 'category-details') {
-      <app-category-details
-        [selectedCategory]="selectedCategory()"
-        [form]="categoryForm"
-        (categorySelected)="onCategorySelected($event)"
-        (save)="saveSection('category-details', $event)">
-      </app-category-details>
-      }
-
-      <!-- Images & Documents Tab -->
-      @if (activeTab() === 'images-documents') {
-      <app-shop-images-documents
-        [form]="documentsForm"
-        (save)="saveSection('images-documents', $event)">
-      </app-shop-images-documents>
-      }
-
-      <!-- Business Operations Tab -->
-      @if (activeTab() === 'business-operations') {
-      <app-business-operations
-        [form]="operationsForm"
-        (save)="saveSection('business-operations', $event)">
-      </app-business-operations>
-      }
-
-      <!-- Delivery & Service Areas Tab -->
-      @if (activeTab() === 'delivery-service') {
-      <app-business-operations
-        [form]="operationsForm"
-        [showDeliveryOnly]="true"
-        (save)="saveSection('business-operations', $event)">
-      </app-business-operations>
-      }
-
-      <!-- Payment Settings Tab -->
-      @if (activeTab() === 'payment-settings') {
-      <app-payment-settings
-        [form]="paymentForm"
-        (save)="saveSection('payment-settings', $event)">
-      </app-payment-settings>
-      }
-
+      <router-outlet></router-outlet>
       }
     </div>
 
     <!-- Success/Error Messages -->
-    @if (saveSuccess()) {
+    @if (state.saveSuccess()) {
     <div class="alert alert-success" role="status">
       <i class="fa-solid fa-circle-check"></i>
-      {{ saveSuccess() }}
+      {{ state.saveSuccess() }}
     </div>
     }
 
-    @if (saveError()) {
+    @if (state.saveError()) {
     <div class="alert alert-danger" role="alert">
       <i class="fa-solid fa-circle-exclamation"></i>
-      {{ saveError() }}
+      {{ state.saveError() }}
     </div>
     }
   </div>
