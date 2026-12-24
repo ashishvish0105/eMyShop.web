@@ -3,7 +3,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
-import { StoreService } from '../../../../core/services/store.service';
+import { StoreService } from '../../../core/services/store.service';
+import { SectionTitleWithbuttonsComponent } from '../../components/section-title-withbuttons/section-title-withbuttons.component';
 import { CategoryDetailsComponent } from './components/category-details/category-details.component';
 import { ShopImagesDocumentsComponent } from './components/shop-images-documents/shop-images-documents.component';
 import { BusinessOperationsComponent } from './components/business-operations/business-operations.component';
@@ -26,6 +27,7 @@ export interface StoreCategory {
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    SectionTitleWithbuttonsComponent,
     CategoryDetailsComponent,
     ShopImagesDocumentsComponent,
     BusinessOperationsComponent,
@@ -91,7 +93,7 @@ export class ShopConfigurationComponent implements OnInit {
   }
 
   loadStoreData(): void {
-    const storeId = this.storeService.getStoreId();
+    const storeId: string | null = this.storeService.getStoreId();
     if (!storeId) {
       this.loadingError.set('No store ID found. Please register your store first.');
       return;
@@ -154,7 +156,7 @@ export class ShopConfigurationComponent implements OnInit {
   }
 
   saveSection(section: string, data: any): void {
-    const storeId = this.storeService.getStoreId();
+    const storeId: string | null = this.storeService.getStoreId();
     if (!storeId) {
       this.saveError.set('No store ID found.');
       return;

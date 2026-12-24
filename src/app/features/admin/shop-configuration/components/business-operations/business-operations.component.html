@@ -1,0 +1,99 @@
+<div class="business-operations-section">
+  <div class="section-header">
+    <h2>{{ showDeliveryOnly() ? 'Delivery & Service Areas' : 'Business Operations' }}</h2>
+    <p>{{ showDeliveryOnly() ? 'Configure delivery options and service coverage areas.' : 'Set your business hours, service availability, and delivery options.' }}</p>
+  </div>
+
+  <form [formGroup]="form()" novalidate>
+    @if (!showDeliveryOnly()) {
+    <section class="wizard-panel">
+      <h3>Working Hours</h3>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="openingTime">Opening time *</label>
+          <input id="openingTime" type="time" class="form-control" formControlName="openingTime">
+        </div>
+        <div class="form-field">
+          <label for="closingTime">Closing time *</label>
+          <input id="closingTime" type="time" class="form-control" formControlName="closingTime">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="weeklyHoliday">Weekly holiday</label>
+        <select id="weeklyHoliday" class="form-select" formControlName="weeklyHoliday">
+          @for (option of weeklyHolidayOptions; track option) {
+          <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Working Days</label>
+        <div class="working-days-grid">
+          @for (day of workingDaysOptions; track day) {
+          <label class="working-day-checkbox" [class.active]="isWorkingDaySelected(day)">
+            <input type="checkbox" [checked]="isWorkingDaySelected(day)" (change)="toggleWorkingDay(day)">
+            <span>{{ day }}</span>
+          </label>
+          }
+        </div>
+      </div>
+    </section>
+    }
+
+    <section class="wizard-panel">
+      <h3>Service Areas</h3>
+      <div class="form-field">
+        <label for="serviceAreas">Service areas *</label>
+        <textarea id="serviceAreas" rows="3" class="form-control" formControlName="serviceAreas" placeholder="Neighborhoods, cities or PIN codes"></textarea>
+        @if (form().controls.serviceAreas.touched && form().controls.serviceAreas.invalid) {
+        <small class="text-danger">Enter at least one service area.</small>
+        }
+      </div>
+    </section>
+
+    <section class="wizard-panel">
+      <h3>Fulfillment Options</h3>
+      <div class="fulfillment-options">
+        <label class="fulfillment-option">
+          <input type="checkbox" formControlName="onlineOrdering">
+          <span class="fulfillment-option-icon">
+            <i class="fa-solid fa-globe"></i>
+          </span>
+          <span class="fulfillment-option-content">
+            <strong>Online Ordering</strong>
+            <small>Accept orders through your online store</small>
+          </span>
+        </label>
+
+        <label class="fulfillment-option">
+          <input type="checkbox" formControlName="homeDelivery">
+          <span class="fulfillment-option-icon">
+            <i class="fa-solid fa-truck"></i>
+          </span>
+          <span class="fulfillment-option-content">
+            <strong>Home Delivery</strong>
+            <small>Deliver orders directly to customers</small>
+          </span>
+        </label>
+
+        <label class="fulfillment-option">
+          <input type="checkbox" formControlName="pickupAvailable">
+          <span class="fulfillment-option-icon">
+            <i class="fa-solid fa-store"></i>
+          </span>
+          <span class="fulfillment-option-content">
+            <strong>Store Pickup</strong>
+            <small>Allow customers to collect orders from your store</small>
+          </span>
+        </label>
+      </div>
+    </section>
+  </form>
+
+  <div class="section-actions">
+    <button type="button" class="btn btn-primary" (click)="onSave()">
+      <i class="fa-solid fa-save"></i>
+      Save {{ showDeliveryOnly() ? 'Delivery Settings' : 'Operations' }}
+    </button>
+  </div>
+</div>

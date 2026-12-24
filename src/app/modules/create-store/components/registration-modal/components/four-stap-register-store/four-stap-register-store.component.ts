@@ -5,7 +5,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { environment } from '../../../../../../../environments/environment';
 import { Router } from '@angular/router';
-import { StoreService } from '../../../../../../core/services/store.service';
+import { StoreService } from '../../../../../core/services/store.service';
 import {
   COMMON_SHOP_FIELDS,
   SHOP_CATEGORY_CONFIGS,
@@ -604,27 +604,27 @@ isCategoryFieldVisible(field: ShopRegistrationField): boolean {
   backToLocation(): void { this.currentStep.set(3); }
 
   // Old methods for 7-step wizard - commented out as they are no longer needed
-  // continueToPayment(): void {
-  //   if (this.locationForm.invalid) {
-  //     this.locationForm.markAllAsTouched();
-  //     return;
-  //   }
-  //   this.paymentError.set('');
-  //   this.currentStep.set(4);
-  // }
-  // backToPayment(): void { this.currentStep.set(6); }
-  // continueToCategoryDetails(): void {
-  //   if (this.categoryForm.invalid) {
-  //     this.categoryForm.markAllAsTouched();
-  //     return;
-  //   }
-  //   this.currentStep.set(5);
-  // }
-  // backToCategoryDetails(): void { this.currentStep.set(4); }
-  // backToDocuments(): void { this.currentStep.set(5); }
-  // continueToOperations(): void {
-  //   this.currentStep.set(6);
-  // }
+  continueToPayment(): void {
+    if (this.locationForm.invalid) {
+      this.locationForm.markAllAsTouched();
+      return;
+    }
+    this.paymentError.set('');
+    this.currentStep.set(4);
+  }
+  backToPayment(): void { this.currentStep.set(6); }
+  continueToCategoryDetails(): void {
+    if (this.categoryForm.invalid) {
+      this.categoryForm.markAllAsTouched();
+      return;
+    }
+    this.currentStep.set(5);
+  }
+  backToCategoryDetails(): void { this.currentStep.set(4); }
+  backToDocuments(): void { this.currentStep.set(5); }
+  continueToOperations(): void {
+    this.currentStep.set(6);
+  }
 
   getCurrentLocation(): void {
     this.locationError.set('');

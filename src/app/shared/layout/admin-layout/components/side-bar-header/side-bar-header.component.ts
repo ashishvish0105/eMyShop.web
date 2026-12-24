@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, viewChild } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { LocalStarageService } from '../../../../../core/Comman/local-starage.service';
-import { StoreService } from '../../../../../core/services/store.service';
+import { LocalStarageService } from '../../../../core/Comman/local-starage.service';
+import { StoreService } from '../../../../core/services/store.service';
 
 @Component({
   selector: 'app-side-bar-header',

@@ -56,6 +56,12 @@ export const routes = [
         //   import('./features/admin/product-management/product-outlet/product-outlet.component').then(
         //     (component) => component.ProductOutletComponent,
         //   ),
+      },
+      {
+        path: 'shop-configuration',
+        loadComponent: () =>
+          import('./features/admin/shop-configuration/shop-configuration.component')
+            .then((c) => c.ShopConfigurationComponent),
       }
     ]
   },

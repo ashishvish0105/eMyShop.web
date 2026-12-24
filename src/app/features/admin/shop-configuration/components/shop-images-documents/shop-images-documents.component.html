@@ -1,0 +1,100 @@
+<div class="images-documents-section">
+  <div class="section-header">
+    <h2>Shop Images & Documents</h2>
+    <p>Upload your logo, storefront, gallery and applicable business documents.</p>
+  </div>
+
+  <div class="documents-grid">
+    <section class="wizard-panel">
+      <h3>Shop Images</h3>
+      <div class="document-upload-grid">
+        <label class="document-upload-card">
+          <i class="fa-solid fa-image"></i>
+          <strong>Shop Logo</strong>
+          @if (logoFileName()) { <span>{{ logoFileName() }}</span> } @else { <span>PNG, JPG or WebP · Max 5 MB</span> }
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" (change)="onDocumentSelected($event, 'logo')">
+          @if (logoPreview()) { <img [src]="logoPreview()" alt="Shop logo preview"> }
+          @if (logoFileName()) {
+          <button type="button" class="clear-btn" (click)="clearFile('logo')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          }
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-panorama"></i>
+          <strong>Cover Image</strong>
+          @if (coverFileName()) { <span>{{ coverFileName() }}</span> } @else { <span>PNG, JPG or WebP · Max 5 MB</span> }
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" (change)="onDocumentSelected($event, 'coverImage')">
+          @if (coverPreview()) { <img [src]="coverPreview()" alt="Cover image preview"> }
+          @if (coverFileName()) {
+          <button type="button" class="clear-btn" (click)="clearFile('coverImage')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          }
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-images"></i>
+          <strong>Gallery Images</strong>
+          @if (galleryFileNames().length) { <span>{{ galleryFileNames().length }} image(s) selected</span> } @else { <span>Up to 8 images</span> }
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" multiple (change)="onGallerySelected($event)">
+          @if (galleryFileNames().length) {
+          <button type="button" class="clear-btn" (click)="clearGallery()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          }
+        </label>
+      </div>
+      @if (galleryPreview().length) {
+      <div class="gallery-preview">
+        @for (preview of galleryPreview(); track $index) { <img [src]="preview" alt="Shop gallery preview"> }
+      </div>
+      }
+    </section>
+
+    <section class="wizard-panel">
+      <h3>Business Documents</h3>
+      <div class="document-upload-grid">
+        <label class="document-upload-card">
+          <i class="fa-solid fa-file-lines"></i>
+          <strong>GST Certificate</strong>
+          <span>PDF, JPG or PNG · Optional</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'gstCertificate')">
+          @if (form().controls.gstCertificate.value) {
+          <button type="button" class="clear-btn" (click)="clearFile('gstCertificate')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          }
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-file-shield"></i>
+          <strong>Business License</strong>
+          <span>PDF, JPG or PNG · Optional</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'businessLicense')">
+          @if (form().controls.businessLicense.value) {
+          <button type="button" class="clear-btn" (click)="clearFile('businessLicense')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          }
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-store"></i>
+          <strong>Storefront Photo</strong>
+          <span>JPG or PNG · Optional</span>
+          <input type="file" accept=".jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'shopPhoto')">
+          @if (form().controls.shopPhoto.value) {
+          <button type="button" class="clear-btn" (click)="clearFile('shopPhoto')">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          }
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <div class="section-actions">
+    <button type="button" class="btn btn-primary" (click)="onSave()">
+      <i class="fa-solid fa-save"></i>
+      Save Images & Documents
+    </button>
+  </div>
+</div>

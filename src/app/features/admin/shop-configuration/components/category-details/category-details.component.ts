@@ -6,7 +6,7 @@ import {
   SHOP_CATEGORY_CONFIGS,
   ShopCategoryConfig,
   ShopRegistrationField
-} from '../../../../../modules/create-store/components/registration-modal/components/four-stap-register-store/store-category-registration.config';
+} from '../../../../modules/create-store/components/registration-modal/components/four-stap-register-store/store-category-registration.config';
 
 export interface StoreCategory {
   id: string;
