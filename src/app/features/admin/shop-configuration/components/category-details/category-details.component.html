@@ -1,0 +1,105 @@
+<div class="category-details-section">
+  <div class="section-header">
+    <h2>Category Details</h2>
+    <p>Configure category-specific settings for your store.</p>
+  </div>
+
+  @if (!selectedCategory()) {
+  <div class="empty-state">
+    <i class="fa-solid fa-info-circle"></i>
+    <p>No category selected. Please ensure your store has a category assigned.</p>
+  </div>
+  } @else {
+  <div class="category-info">
+    <div class="category-badge">
+      <i [class]="selectedCategory()!.icon"></i>
+      <span>{{ selectedCategory()!.title }}</span>
+    </div>
+  </div>
+
+  <form [formGroup]="form()" novalidate>
+    <div class="wizard-panel">
+      <div class="dynamic-category-grid">
+        @if (activeCategoryConfig(); as config) {
+        @for (field of config.fields; track field.key) {
+        @if (isCategoryFieldVisible(field)) {
+        <div class="form-field">
+          <label [for]="field.key">
+            {{ field.label }}
+            @if (field.required) { <span class="required">*</span> }
+          </label>
+
+          @switch (field.type) {
+          @case ('textarea') {
+          <textarea [id]="field.key" rows="3" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''"></textarea>
+          }
+          @case ('number') {
+          <input [id]="field.key" type="number" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+          }
+          @case ('email') {
+          <input [id]="field.key" type="email" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+          }
+          @case ('tel') {
+          <input [id]="field.key" type="tel" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+          }
+          @case ('select') {
+          <select [id]="field.key" class="form-select" [formControlName]="field.key">
+            <option value="">Select {{ field.label.toLowerCase() }}</option>
+            @for (option of field.options ?? []; track option) {
+            <option [value]="option">{{ option }}</option>
+            }
+          </select>
+          }
+          @case ('radio') {
+          <div class="dynamic-radio-group">
+            @for (option of field.options ?? []; track option) {
+            <label class="dynamic-radio-option">
+              <input type="radio" [formControlName]="field.key" [value]="option">
+              <span>{{ option }}</span>
+            </label>
+            }
+          </div>
+          }
+          @case ('multiselect') {
+          <div class="dynamic-option-grid">
+            @for (option of field.options ?? []; track option) {
+            <label class="dynamic-option">
+              <input type="checkbox" [checked]="isCategoryOptionSelected(field, option)" (change)="toggleCategoryOption(field, option)">
+              <span>{{ option }}</span>
+            </label>
+            }
+          </div>
+          }
+          @case ('toggle') {
+          <label class="payment-switch">
+            <input type="checkbox" [formControlName]="field.key">
+            <span class="payment-switch-slider"></span>
+          </label>
+          }
+          @default {
+          <input [id]="field.key" type="text" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+          }
+          }
+
+          @if (field.helpText) { <small class="text-muted">{{ field.helpText }}</small> }
+          @if (form().controls[field.key].touched && form().controls[field.key].invalid) {
+          <small class="text-danger">{{ field.label }} is required.</small>
+          }
+        </div>
+        }
+        } @empty {
+        <p>No category-specific fields are configured.</p>
+        }
+        }
+      </div>
+    </div>
+  </form>
+
+  <div class="section-actions">
+    <button type="button" class="btn btn-primary" (click)="onSave()">
+      <i class="fa-solid fa-save"></i>
+      Save Category Details
+    </button>
+  </div>
+  }
+</div>

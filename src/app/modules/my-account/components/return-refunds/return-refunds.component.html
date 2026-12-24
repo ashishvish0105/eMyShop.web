@@ -1,1 +1,320 @@
-<p>return-refunds works!</p>
+<section class="returns-page">
+  <app-section-title
+    [titleType]="'WithRadius'"
+    [TitleName]="PageDetails.Title"
+    [Description]="PageDetails.Description"
+    [Badge]="PageDetails.badge">
+    <div class="header-actions" slot-section-title>
+      <button type="button" class="btn btn-primary" (click)="openStartReturn()">
+        <i class="fa-solid fa-plus"></i>
+        Start a New Return
+      </button>
+    </div>
+  </app-section-title>
+
+  <section class="return-process" aria-labelledby="return-process-title">
+    <div class="return-process__heading">
+      <div>
+        <span>Simple returns</span>
+        <h2 id="return-process-title">How the return process works</h2>
+      </div>
+      <p>Follow the steps below and keep your return request details available.</p>
+    </div>
+    <div class="return-process__steps">
+      <article>
+        <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+        <h3>1. Submit request</h3>
+        <p>Choose the order, item, and reason for your return.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+        <h3>2. Pack item</h3>
+        <p>Use the provided instructions and include all original parts.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+        <h3>3. Send it back</h3>
+        <p>Schedule pickup or use the approved carrier option.</p>
+      </article>
+      <article>
+        <i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i>
+        <h3>4. Receive refund</h3>
+        <p>Your refund is issued after inspection and approval.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="return-eligibility" aria-labelledby="return-eligibility-title">
+    <div>
+      <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+      <h2 id="return-eligibility-title">Return eligibility</h2>
+    </div>
+    <ul>
+      <li>Items should be unused and in their original condition.</li>
+      <li>Keep original packaging, accessories, and proof of purchase.</li>
+      <li>Some items may have seller-specific restrictions or exceptions.</li>
+    </ul>
+  </section>
+
+  <section class="row g-3 metrics-row">
+    <div class="col-12 col-sm-4">
+      <article class="metric-card">
+        <div><span>Active Returns</span><strong>{{ activeReturnCount()
+            }}</strong></div>
+        <i class="fa-solid fa-truck primary-icon"></i>
+      </article>
+    </div>
+    <div class="col-12 col-sm-4">
+      <article class="metric-card">
+        <div><span>Completed Refunds</span><strong>{{ completedRefundCount()
+            }}</strong></div>
+        <i class="fa-solid fa-circle-check success-icon"></i>
+      </article>
+    </div>
+    <div class="col-12 col-sm-4">
+      <article class="metric-card">
+        <div><span>Total Refunded</span><strong>$314.00</strong></div>
+        <i class="fa-solid fa-money-bill-transfer secondary-icon"></i>
+      </article>
+    </div>
+  </section>
+
+  <nav class="filter-tabs" aria-label="Filter return requests">
+    <button type="button"
+      [class.active]="activeFilter() === 'all'"
+      (click)="setFilter('all')">
+      All Requests
+    </button>
+    <button type="button"
+      [class.active]="activeFilter() === 'in_progress'"
+      (click)="setFilter('in_progress')">
+      In Progress
+    </button>
+    <button type="button"
+      [class.active]="activeFilter() === 'refunded'"
+      (click)="setFilter('refunded')">
+      Refunded
+    </button>
+    <button type="button"
+      [class.active]="activeFilter() === 'cancelled'"
+      (click)="setFilter('cancelled')">
+      Cancelled
+    </button>
+  </nav>
+
+  <div class="row g-4 align-items-start">
+    <section class="col-12 col-xl-8 return-list">
+      @for (request of filteredReturns(); track request.id) {
+      <article class="return-card">
+        <header>
+          <div>
+            <h2>Return #{{ request.id }}</h2>
+            <span [class.refunded]="request.status === 'refunded'"
+              [class.in-progress]="request.status === 'in_progress'">
+              {{ request.statusLabel }}
+            </span>
+          </div>
+          <strong>{{ request.amount }}</strong>
+        </header>
+
+        <div class="return-product">
+          @if (request.image) {
+          <img [src]="request.image" [alt]="request.productName" loading="lazy">
+          } @else {
+          <i class="fa-solid fa-box-open"></i>
+          }
+          <div>
+            <h3>{{ request.productName }}</h3>
+            @if (request.reason) {
+            <p>Reason: <strong>{{ request.reason }}</strong></p>
+            } @else {
+            <p>{{ request.completed }} • {{ request.refundMethod }}</p>
+            }
+            @if (request.reason) {
+            <small><i class="fa-solid fa-credit-card"></i>{{
+              request.refundMethod }}</small>
+            }
+          </div>
+
+          @if (request.status === 'in_progress') {
+          <button type="button" class="btn btn-light"
+            (click)="managePickup(request)">
+            Manage Pickup
+          </button>
+          } @else {
+          <button type="button" class="btn btn-light"
+            (click)="viewReceipt(request)">
+            View Receipt
+          </button>
+          }
+        </div>
+
+        @if (request.progress; as progress) {
+        <div class="return-progress">
+          <div [class.complete]="progress.requested">
+            <span></span>
+            <small>Requested</small>
+          </div>
+          <div [class.complete]="progress.pickupScheduled">
+            <span></span>
+            <small>Pickup Scheduled</small>
+          </div>
+          <div [class.complete]="progress.inspected">
+            <span></span>
+            <small>Inspected</small>
+          </div>
+          <div [class.complete]="progress.refunded">
+            <span></span>
+            <small>Refunded</small>
+          </div>
+        </div>
+        }
+      </article>
+      } @empty {
+      <div class="empty-state">
+        <i class="fa-solid fa-arrow-rotate-left"></i>
+        <h2>No cancelled return requests</h2>
+        <p>You have no cancelled returns in this view.</p>
+      </div>
+      }
+    </section>
+
+    <aside class="col-12 col-xl-4 refund-speeds">
+      <div class="refund-heading">
+        <i class="fa-solid fa-wallet"></i>
+        <h2>Refund Speeds</h2>
+      </div>
+
+      <div class="speed-card instant">
+        <div>
+          <strong>eMyshop Wallet Credit</strong>
+          <span>Instant</span>
+        </div>
+        <p>
+          Available immediately upon carrier scan so you can reorder your right
+          size
+          without waiting.
+        </p>
+      </div>
+
+      <div class="speed-card">
+        <div>
+          <strong>Original Bank / Card</strong>
+          <span>3–5 Days</span>
+        </div>
+        <p>
+          Processed to your original Visa or Mastercard within 3–5 business days
+          after warehouse inspection.
+        </p>
+      </div>
+
+      <a routerLink="/refund-policy">
+        Read full 30-day return policy
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </aside>
+  </div>
+</section>
+
+@if (startReturnOpen()) {
+<div class="overlay" (click)="closeStartReturn()">
+  <section class="modal-card" role="dialog" aria-modal="true"
+    aria-labelledby="start-return-title" (click)="$event.stopPropagation()">
+    <header>
+      <div>
+        <i class="fa-solid fa-arrow-rotate-left"></i>
+        <div>
+          <h2 id="start-return-title">Start a New Return</h2>
+          <p>Submit your return request for review.</p>
+        </div>
+      </div>
+      <button type="button" (click)="closeStartReturn()" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </header>
+
+    <form [formGroup]="returnForm" (ngSubmit)="submitReturn()" novalidate>
+      <div class="field-group">
+        <label for="return-order-id">Order ID <span>*</span></label>
+        <input id="return-order-id" type="text" formControlName="orderId"
+          placeholder="e.g. ORD-884192">
+        @if (returnForm.controls.orderId.touched &&
+        returnForm.controls.orderId.invalid) {
+        <small>Enter a valid order ID.</small>
+        }
+      </div>
+
+      <div class="field-group">
+        <label for="return-item-name">Item Name <span>*</span></label>
+        <input id="return-item-name" type="text" formControlName="itemName"
+          placeholder="e.g. Pro Training HyperLift">
+        @if (returnForm.controls.itemName.touched &&
+        returnForm.controls.itemName.invalid) {
+        <small>Enter the item name.</small>
+        }
+      </div>
+
+      <div class="field-group">
+        <label for="return-reason">Reason <span>*</span></label>
+        <textarea id="return-reason" rows="3" formControlName="reason"
+          placeholder="Tell us why you are returning this item."></textarea>
+        @if (returnForm.controls.reason.touched &&
+        returnForm.controls.reason.invalid) {
+        <small>Enter a reason (maximum 180 characters).</small>
+        }
+      </div>
+
+      <div class="field-group">
+        <label for="return-refund-method">Refund Method <span>*</span></label>
+        <select id="return-refund-method" formControlName="refundMethod">
+          <option value="original">Original payment method</option>
+          <option value="wallet">eMyshop Wallet</option>
+        </select>
+      </div>
+
+      <footer>
+        <button type="button" class="btn btn-light"
+          (click)="closeStartReturn()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit Return</button>
+      </footer>
+    </form>
+  </section>
+</div>
+}
+
+@if (selectedReturn(); as request) {
+<div class="overlay" (click)="closePickup()">
+  <section class="modal-card pickup-modal" role="dialog" aria-modal="true"
+    (click)="$event.stopPropagation()">
+    <header>
+      <div>
+        <i class="fa-solid fa-truck"></i>
+        <div>
+          <h2>Manage Pickup</h2>
+          <p>Return #{{ request.id }}</p>
+        </div>
+      </div>
+      <button type="button" (click)="closePickup()" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </header>
+    <div class="pickup-details">
+      <p><strong>Pickup:</strong> Tomorrow, 10:00 AM – 2:00 PM</p>
+      <p><strong>Courier:</strong> eMyshop Express</p>
+      <p><strong>Address:</strong> Flat 402, Emerald Residency, Bengaluru</p>
+    </div>
+    <footer>
+      <button type="button" class="btn btn-primary"
+        (click)="closePickup()">Done</button>
+    </footer>
+  </section>
+</div>
+}
+
+@if (toast(); as toastState) {
+<div class="toast-message">
+  <i class="fa-solid fa-check"></i>
+  <div><strong>{{ toastState.title }}</strong><span>{{ toastState.message
+      }}</span></div>
+</div>
+}

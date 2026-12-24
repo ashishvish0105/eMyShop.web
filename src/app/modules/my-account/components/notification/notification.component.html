@@ -1,1 +1,104 @@
-<p>notification works!</p>
+<section class="notification-page">
+  <app-section-title
+    [titleType]="'WithRadius'"
+    [TitleName]="PageDetails.Title"
+    [Description]="PageDetails.Description"
+    [Badge]="PageDetails.badge">
+    <div class="header-actions" slot-section-title>
+      <button type="button" class="btn btn-light" (click)="markAllAsRead()">
+        <i class="fa-solid fa-check-double"></i> Mark All as Read
+      </button>
+      <a href="#">
+        <i class="fa-solid fa-gear"></i> Notification Settings
+      </a>
+    </div>
+  </app-section-title>
+
+  <nav class="filter-pills" aria-label="Notification categories">
+    <button type="button"
+            [class.active]="activeFilter() === 'all'"
+            (click)="setFilter('all')">
+      All
+    </button>
+    <button type="button"
+            [class.active]="activeFilter() === 'orders'"
+            (click)="setFilter('orders')">
+      Orders &amp; Delivery
+    </button>
+    <button type="button"
+            [class.active]="activeFilter() === 'price-drops'"
+            (click)="setFilter('price-drops')">
+      Price Drops
+    </button>
+    <button type="button"
+            [class.active]="activeFilter() === 'promos'"
+            (click)="setFilter('promos')">
+      Promos &amp; VIP
+    </button>
+    <button type="button"
+            [class.active]="activeFilter() === 'security'"
+            (click)="setFilter('security')">
+      Account Security
+    </button>
+  </nav>
+
+  <div class="notification-feed">
+    @for (group of visibleGroups(); track group.name) {
+      <section class="notification-group">
+        <h2>{{ group.name }}</h2>
+
+        @for (notification of group.notifications; track notification.id) {
+          <article class="notification-card"
+                   [class.unread]="notification.unread">
+            <div class="notification-main">
+              <div class="notification-icon" [class]="notification.iconClass">
+                <i [class]="notification.icon"></i>
+              </div>
+
+              <div class="notification-content">
+                <div class="notification-title">
+                  @if (notification.unread) {
+                    <b></b>
+                  }
+                  <h3>{{ notification.title }}</h3>
+                </div>
+                <p>{{ notification.message }}</p>
+                <small>{{ notification.time }}</small>
+              </div>
+            </div>
+
+            <div class="notification-actions">
+              <a [class.primary-action]="notification.actionStyle === 'primary'"
+                 [class.secondary-action]="notification.actionStyle === 'secondary'"
+                 href="#">
+                {{ notification.actionLabel }}
+              </a>
+
+              @if (notification.unread) {
+                <button type="button"
+                        title="Mark as read"
+                        aria-label="Mark notification as read"
+                        (click)="markAsRead(notification.id)">
+                  <i class="fa-solid fa-envelope-open"></i>
+                </button>
+              }
+
+              <button type="button"
+                      title="Dismiss"
+                      aria-label="Dismiss notification"
+                      (click)="dismiss(notification.id)">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </article>
+        }
+      </section>
+    } @empty {
+      <div class="empty-state">
+        <i class="fa-solid fa-bell-slash"></i>
+        <h2>No notifications in this category</h2>
+        <p>Choose another filter or check back later.</p>
+      </div>
+    }
+  </div>
+</section>

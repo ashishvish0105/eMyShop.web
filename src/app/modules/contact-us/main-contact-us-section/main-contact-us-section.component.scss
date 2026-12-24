@@ -1,3 +1,66 @@
+.contact-page {
+    min-height: 65vh;
+    background: #f8fafc;
+    color: #334155;
+    font-family: "Plus Jakarta Sans", sans-serif;
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    ::ng-deep app-section-title {
+        .section-title-with-radius {
+            padding: 1.35rem;
+            border-radius: 16px;
+        }
+
+        h1 {
+            color: #2d3748 !important;
+            font-family: "Montserrat", sans-serif !important;
+            font-size: clamp(1.85rem, 4vw, 2.5rem) !important;
+            font-weight: 800 !important;
+            line-height: 1.15;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .badge {
+            color: #c2185b;
+            background: #fdebf3;
+        }
+    }
+
+    form {
+        padding: 1.35rem;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .form-label {
+        color: #2d3748;
+        font-weight: 700;
+    }
+
+    .form-control {
+        min-height: 48px;
+        border-color: #dbe4ee;
+
+        &:focus {
+            border-color: #d81b60;
+            box-shadow: 0 0 0 0.2rem rgba(216, 27, 96, 0.15);
+        }
+    }
+}
+
 .map-box {
     height: 750px;
     width: 100%;
@@ -6,6 +69,54 @@
     iframe {
         height: inherit;
         width: inherit;
+    }
+
+    .contact-details {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+
+        > div {
+            display: flex;
+            min-width: 0;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.85rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+
+        i {
+            display: inline-grid;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            place-items: center;
+            color: #c2185b;
+            background: #fdebf3;
+            border-radius: 10px;
+        }
+
+        span {
+            min-width: 0;
+            color: #64748b;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        strong {
+            display: block;
+            margin-bottom: 0.15rem;
+            color: #2d3748;
+        }
+    }
+
+    .contact-status {
+        margin-top: 1rem;
+        color: #475569;
     }
 }
 
@@ -16,6 +127,22 @@
         iframe {
             height: inherit;
             width: inherit;
+        }
+
+        .contact-details {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media screen and (max-width:575.98px) {
+        .contact-page {
+            ::ng-deep app-section-title h1 {
+                font-size: 1.85rem !important;
+            }
+
+            form {
+                padding: 1.1rem;
+            }
         }
     }
 }

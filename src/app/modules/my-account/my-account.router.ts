@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { returnsSeoRouteData } from '../support/support-route-data';
 
 export const myAccountRouter: Routes = [
   {
@@ -57,6 +58,7 @@ export const myAccountRouter: Routes = [
   },
   {
     path: 'returns',
+    data: returnsSeoRouteData,
     loadComponent: () =>
       import('./components/return-refunds/return-refunds.component').then(
         (module) => module.ReturnRefundsComponent,
@@ -86,8 +88,8 @@ export const myAccountRouter: Routes = [
   {
     path: 'settings',
     loadComponent: () =>
-      import('./components/personal-profile/personal-profile.component').then(
-        (module) => module.PersonalProfileComponent,
+      import('./components/settings/settings.component').then(
+        (module) => module.SettingsComponent,
       ),
   },
   { path: 'save-address', redirectTo: 'addresses', pathMatch: 'full' },

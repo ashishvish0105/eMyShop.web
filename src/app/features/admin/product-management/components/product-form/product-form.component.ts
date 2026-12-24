@@ -181,11 +181,7 @@ export class ProductFormComponent implements OnInit, OnDestroy {
     };
 
     this.isSubmitting = true;
-    const saveRequest = this.productId === null
-      ? this.productManagementService.create(product)
-      : this.productManagementService.update(this.productId, product);
-
-    saveRequest.subscribe({
+    this.productManagementService.save(this.productId, product).subscribe({
       next: response => {
         this.isSubmitting = false;
         this.snackBar.open(response.message || 'Product saved successfully.', 'Close', { duration: 4000 });

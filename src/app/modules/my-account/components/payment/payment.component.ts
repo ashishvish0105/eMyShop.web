@@ -3,16 +3,30 @@ import { NewPaymentMethod, PaymentFilter, PaymentMethod } from '../../../../inte
 import { PaymentMethodCardComponent } from './components/payment-method-card/payment-method-card.component';
 import { PaymentMethodDialogComponent } from './components/payment-method-dialog/payment-method-dialog.component';
 import { PaymentService } from './payment.service';
+import { SectionTitleComponent } from '../../../../shared/components/section-title/section-title.component';
 
 @Component({
   selector: 'app-payment',
   standalone: true,
-  imports: [PaymentMethodCardComponent, PaymentMethodDialogComponent],
+  imports: [PaymentMethodCardComponent, PaymentMethodDialogComponent, SectionTitleComponent],
   templateUrl: './payment.component.html',
   styleUrl: './payment.component.scss'
 })
 export class PaymentComponent {
 readonly paymentService = inject(PaymentService);
+
+  get PageDetails(): {
+    Title: string;
+    Description: string;
+    badge: string;
+  } {
+    return {
+      Title: 'Payment Methods',
+      Description:
+        'Manage your credit cards, UPI IDs, and digital wallets for fast and seamless one-click checkout. Set a default payment source for automated order billing.',
+      badge: `${this.totalSaved()} Saved Methods`
+    };
+  }
 
   readonly methods = this.paymentService.methods;
   readonly totalSaved = this.paymentService.totalSaved;

@@ -59,23 +59,31 @@
             </li>
 
           </ul>
-
-          <!-- SHOPKEEPER IMAGE -->
-          <div class="shopkeeper-image">
-            <img src="/create-store/Images/cta-right.png"
-              alt="Local shopkeepers managing their online store"
-            >
-          </div>
-
         </div>
       </div>
 
       <!-- RIGHT CONTENT -->
       <div class="col-lg-7">
+        <div class="shopkeeper-image">
+          <img src="/create-store/Images/cta-right.png"
+            alt="Local shopkeepers managing their online store">
+        </div>
+      </div>
+    </div>
+     <app-four-stap-register-store
+       (registrationSubmitted)="onRegistrationSubmitted($event)">
+    </app-four-stap-register-store>
+  </div>
+
+</main>
+
+<!--
+    <div class="row">
+      <div class="col-12">
 
         <section class="registration-card">
 
-          <!-- FORM HEADER -->
+
           <div class="form-header">
             <div>
               <h2>Shop Registration Form</h2>
@@ -86,274 +94,249 @@
 
             <a
               routerLink="/shop-registration"
-              class="wizard-link"
-            >
+              class="wizard-link">
               Use Guided 4-Step Wizard →
             </a>
           </div>
 
-          <!-- REGISTRATION FORM -->
           @if (!isSubmitted) {
 
-            <form
-              [formGroup]="registrationForm"
-              (ngSubmit)="onSubmit()"
-              novalidate
-            >
+          <form
+            [formGroup]="registrationForm"
+            (ngSubmit)="onSubmit()"
+            novalidate>
 
-              <div class="row g-3">
+            <div class="row g-3">
 
-                <!-- SHOP NAME -->
-                <div class="col-12">
-                  <label for="shopName" class="form-label">
-                    Shop Name
-                  </label>
 
-                  <input
-                    id="shopName"
-                    type="text"
-                    class="form-control"
-                    placeholder="e.g. Oakwood Corner Market"
-                    formControlName="shopName"
-                    [class.is-invalid]="f.shopName.touched && f.shopName.invalid"
-                  >
-
-                  @if (f.shopName.touched && f.shopName.invalid) {
-                    <div class="invalid-feedback">
-                      Shop name is required.
-                    </div>
-                  }
-                </div>
-
-                <!-- OWNER NAME -->
-                <div class="col-md-6">
-                  <label for="ownerName" class="form-label">
-                    Owner Full Name
-                  </label>
-
-                  <input
-                    id="ownerName"
-                    type="text"
-                    class="form-control"
-                    placeholder="e.g. Hannah Brooks"
-                    formControlName="ownerName"
-                    [class.is-invalid]="f.ownerName.touched && f.ownerName.invalid"
-                  >
-
-                  @if (f.ownerName.touched && f.ownerName.invalid) {
-                    <div class="invalid-feedback">
-                      Owner name is required.
-                    </div>
-                  }
-                </div>
-
-                <!-- CATEGORY -->
-                <div class="col-md-6">
-                  <label for="category" class="form-label">
-                    Shop Category
-                  </label>
-
-                  <select
-                    id="category"
-                    class="form-select"
-                    formControlName="category"
-                  >
-                    @for (category of categories; track category) {
-                      <option [value]="category">
-                        {{ category }}
-                      </option>
-                    }
-                  </select>
-                </div>
-
-                <!-- EMAIL -->
-                <div class="col-md-6">
-                  <label for="email" class="form-label">
-                    Business Email
-                  </label>
-
-                  <div class="input-icon">
-                    <span aria-hidden="true">✉</span>
-
-                    <input
-                      id="email"
-                      type="email"
-                      class="form-control"
-                      placeholder="owner@yourshop.com"
-                      formControlName="email"
-                      [class.is-invalid]="f.email.touched && f.email.invalid"
-                    >
-                  </div>
-
-                  @if (f.email.touched && f.email.errors) {
-                    <div class="validation-message">
-                      @if (f.email.errors['required']) {
-                        Email is required.
-                      }
-
-                      @if (f.email.errors['email']) {
-                        Enter a valid email address.
-                      }
-                    </div>
-                  }
-                </div>
-
-                <!-- PHONE -->
-                <div class="col-md-6">
-                  <label for="phone" class="form-label">
-                    Phone Number
-                  </label>
-
-                  <div class="input-icon">
-                    <span aria-hidden="true">☎</span>
-
-                    <input
-                      id="phone"
-                      type="tel"
-                      class="form-control"
-                      placeholder="(555) 234-8910"
-                      formControlName="phone"
-                      [class.is-invalid]="f.phone.touched && f.phone.invalid"
-                    >
-                  </div>
-
-                  @if (f.phone.touched && f.phone.errors) {
-                    <div class="validation-message">
-                      @if (f.phone.errors['required']) {
-                        Phone number is required.
-                      }
-
-                      @if (f.phone.errors['pattern']) {
-                        Enter a valid phone number.
-                      }
-                    </div>
-                  }
-                </div>
-
-                <!-- SHOP ADDRESS -->
-                <div class="col-12">
-                  <label for="address" class="form-label">
-                    Shop Street Address
-                  </label>
-
-                  <input
-                    id="address"
-                    type="text"
-                    class="form-control"
-                    placeholder="742 Maple Avenue, Brookside"
-                    formControlName="address"
-                    [class.is-invalid]="f.address.touched && f.address.invalid"
-                  >
-
-                  @if (f.address.touched && f.address.invalid) {
-                    <div class="invalid-feedback">
-                      Shop address is required.
-                    </div>
-                  }
-                </div>
-
-              </div>
-
-              <!-- FULFILLMENT OPTIONS -->
-              <div class="fulfillment-section">
-
-                <label class="form-label">
-                  Fulfillment Options
+              <div class="col-12">
+                <label for="shopName" class="form-label">
+                  Shop Name
                 </label>
 
-                <div class="row g-2">
+                <input
+                  id="shopName"
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g. Oakwood Corner Market"
+                  formControlName="shopName"
+                  [class.is-invalid]="f.shopName.touched && f.shopName.invalid">
 
-                  <div class="col-sm-6">
-                    <label class="fulfillment-option">
+                @if (f.shopName.touched && f.shopName.invalid) {
+                <div class="invalid-feedback">
+                  Shop name is required.
+                </div>
+                }
+              </div>
 
-                      <input
-                        type="checkbox"
-                        formControlName="homeDelivery"
-                      >
 
-                      <span>Home Delivery</span>
+              <div class="col-md-6">
+                <label for="ownerName" class="form-label">
+                  Owner Full Name
+                </label>
 
-                    </label>
-                  </div>
+                <input
+                  id="ownerName"
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g. Hannah Brooks"
+                  formControlName="ownerName"
+                  [class.is-invalid]="f.ownerName.touched && f.ownerName.invalid">
 
-                  <div class="col-sm-6">
-                    <label class="fulfillment-option">
+                @if (f.ownerName.touched && f.ownerName.invalid) {
+                <div class="invalid-feedback">
+                  Owner name is required.
+                </div>
+                }
+              </div>
+             <div class="col-md-6">
+                <label for="category" class="form-label">
+                  Shop Category
+                </label>
 
-                      <input
-                        type="checkbox"
-                        formControlName="storePickup"
-                      >
+                <select
+                  id="category"
+                  class="form-select"
+                  formControlName="category">
+                  @for (category of categories; track category) {
+                  <option [value]="category">
+                    {{ category }}
+                  </option>
+                  }
+                </select>
+              </div>
 
-                      <span>In-Store Pickup</span>
+              <div class="col-md-6">
+                <label for="email" class="form-label">
+                  Business Email
+                </label>
 
-                    </label>
-                  </div>
+                <div class="input-icon">
+                  <span aria-hidden="true">✉</span>
 
+                  <input
+                    id="email"
+                    type="email"
+                    class="form-control"
+                    placeholder="owner@yourshop.com"
+                    formControlName="email"
+                    [class.is-invalid]="f.email.touched && f.email.invalid">
+                </div>
+
+                @if (f.email.touched && f.email.errors) {
+                <div class="validation-message">
+                  @if (f.email.errors['required']) {
+                  Email is required.
+                  }
+
+                  @if (f.email.errors['email']) {
+                  Enter a valid email address.
+                  }
+                </div>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label for="phone" class="form-label">
+                  Phone Number
+                </label>
+
+                <div class="input-icon">
+                  <span aria-hidden="true">☎</span>
+
+                  <input
+                    id="phone"
+                    type="tel"
+                    class="form-control"
+                    placeholder="(555) 234-8910"
+                    formControlName="phone"
+                    [class.is-invalid]="f.phone.touched && f.phone.invalid">
+                </div>
+
+                @if (f.phone.touched && f.phone.errors) {
+                <div class="validation-message">
+                  @if (f.phone.errors['required']) {
+                  Phone number is required.
+                  }
+
+                  @if (f.phone.errors['pattern']) {
+                  Enter a valid phone number.
+                  }
+                </div>
+                }
+              </div>
+
+              <div class="col-12">
+                <label for="address" class="form-label">
+                  Shop Street Address
+                </label>
+
+                <input
+                  id="address"
+                  type="text"
+                  class="form-control"
+                  placeholder="742 Maple Avenue, Brookside"
+                  formControlName="address"
+                  [class.is-invalid]="f.address.touched && f.address.invalid">
+
+                @if (f.address.touched && f.address.invalid) {
+                <div class="invalid-feedback">
+                  Shop address is required.
+                </div>
+                }
+              </div>
+
+            </div>
+
+            <div class="fulfillment-section">
+
+              <label class="form-label">
+                Fulfillment Options
+              </label>
+
+              <div class="row g-2">
+
+                <div class="col-sm-6">
+                  <label class="fulfillment-option">
+
+                    <input
+                      type="checkbox"
+                      formControlName="homeDelivery">
+
+                    <span>Home Delivery</span>
+
+                  </label>
+                </div>
+
+                <div class="col-sm-6">
+                  <label class="fulfillment-option">
+
+                    <input
+                      type="checkbox"
+                      formControlName="storePickup">
+
+                    <span>In-Store Pickup</span>
+
+                  </label>
                 </div>
 
               </div>
 
-              <!-- SUBMIT BUTTON -->
-              <button
-                type="submit"
-                class="btn btn-register w-100"
-              >
-                Create Business Account
-                <span aria-hidden="true">→</span>
-              </button>
+            </div>
 
-            </form>
+            <button
+              type="submit"
+              class="btn btn-register w-100">
+              Create Business Account
+              <span aria-hidden="true">→</span>
+            </button>
+
+          </form>
 
           }
 
-          <!-- SUCCESS SCREEN -->
           @if (isSubmitted) {
 
-            <div class="registration-success">
+          <div class="registration-success">
 
-              <div class="success-icon">
-                ✓
-              </div>
+            <div class="success-icon">
+              ✓
+            </div>
 
-              <h3>Your Shop Is Registered!</h3>
+            <h3>Your Shop Is Registered!</h3>
 
-              <p>
-                <strong>{{ registeredShopName }}</strong>
-                is now ready to customize and publish.
-              </p>
+            <p>
+              <strong>{{ registeredShopName }}</strong>
+              is now ready to customize and publish.
+            </p>
 
-              <div class="success-actions">
-
-                <button
-                  routerLink="/add-product"
-                  class="btn btn-primary"
-                >
-                  Arrage product in shop
-                </button>
-
-                <a
-                  routerLink="/shopkeeper-dashboard"
-                  class="btn btn-outline-primary"
-                >
-                  Open Dashboard
-                </a>
-
-              </div>
+            <div class="success-actions">
 
               <button
-                type="button"
-                class="btn btn-link mt-3"
-                (click)="resetForm()"
-              >
-                Register Another Shop
+                routerLink="/add-product"
+                class="btn btn-primary">
+                Arrage product in shop
               </button>
 
+              <a
+                routerLink="/shopkeeper-dashboard"
+                class="btn btn-outline-primary">
+                Open Dashboard
+              </a>
+
             </div>
+
+            <button
+              type="button"
+              class="btn btn-link mt-3"
+              (click)="resetForm()">
+              Register Another Shop
+            </button>
+
+          </div>
 
           }
 
         </section>
       </div>
-    </div>
-  </div>
-</main>
+    </div> -->

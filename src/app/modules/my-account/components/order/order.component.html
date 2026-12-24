@@ -1,1 +1,342 @@
-<p>order works!</p>
+<!-- https://stitch.google.com/projects/5217200414685461820?usegapi=1&jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.en.smUXTMp7CeY.O%2Fd%3D1%2Frs%3DAHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A%2Fm%3D__features__ -->
+
+<div class="order-page">
+    <app-section-title [titleType]="'WithRadius'" [TitleName]="PageDetails.Title" [Description]="PageDetails.Description" [Badge]="PageDetails.badge">
+      <div class="header-actions" slot-section-title>
+        <button
+          type="button"
+          class="btn export-button"
+          (click)="exportCsv()">
+          <i class="fa-solid fa-download"></i>
+          Export CSV / Tax
+        </button>
+        <button
+          type="button"
+          class="btn support-button"
+          (click)="openSupport()">
+          <i class="fa-solid fa-headset"></i>
+          Customer Support
+        </button>
+      </div>
+    </app-section-title>
+
+    <!-- ORDER CONTENT -->
+    <section class="orders-card">
+
+      <div class="orders-header">
+
+        <div>
+          <h2>My Orders</h2>
+          <p>Manage and review your purchase history.</p>
+        </div>
+
+        <span class="active-badge">
+          {{ activeOrders() }} Active
+        </span>
+
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div class="row g-3 order-summary">
+
+        <div class="col-12 col-md-6">
+
+          <div class="summary-box">
+
+            <div class="summary-icon blue">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+
+            <div>
+              <h3>{{ totalPurchases() }}</h3>
+              <p>Total Purchases</p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="col-12 col-md-6">
+
+          <div class="summary-box">
+
+            <div class="summary-icon green">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+
+            <div>
+              <h3>{{ activeOrders() }}</h3>
+              <p>Active Orders</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ORDER FILTERS -->
+      <div class="order-toolbar">
+
+        <div>
+          <h3>Recent Orders</h3>
+          <p>View and manage your purchases.</p>
+        </div>
+
+        <div class="filter-controls">
+
+          <input
+            type="text"
+            class="form-control search-input"
+            placeholder="Search orders..."
+            [value]="searchTerm()"
+            (input)="updateSearch($event)">
+
+          <select
+            class="form-select status-select"
+            [value]="selectedStatus()"
+            (change)="updateStatus($event)">
+
+            <option value="All">All Orders</option>
+            <option value="Processing">Processing</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- ORDER LIST -->
+      <div class="order-list">
+
+        @for (order of filteredOrders(); track order.id) {
+
+        <article class="order-item">
+
+          <div class="order-top">
+
+            <div>
+              <span class="order-label">ORDER ID</span>
+              <h4>#{{ order.id }}</h4>
+            </div>
+
+            <span
+              class="status-badge"
+              [class.processing]="order.status === 'Processing'"
+              [class.shipped]="order.status === 'Shipped'"
+              [class.delivered]="order.status === 'Delivered'"
+              [class.cancelled]="order.status === 'Cancelled'">
+
+              {{ order.status }}
+
+            </span>
+
+          </div>
+
+          <div class="order-details">
+
+            <div>
+              <span>Order Date</span>
+              <strong>{{ order.date }}</strong>
+            </div>
+
+            <div>
+              <span>Items</span>
+              <strong>{{ order.items }} Items</strong>
+            </div>
+
+            <div>
+              <span>Total Amount</span>
+              <strong>{{ order.amount | currency:'INR':'symbol':'1.2-2'
+                }}</strong>
+            </div>
+
+          </div>
+
+          <div class="order-bottom">
+
+            <span class="delivery-info">
+              <i class="fa-solid fa-truck"></i>
+              {{ order.delivery }}
+            </span>
+
+            <div class="order-actions">
+
+              <button
+                type="button"
+                class="btn btn-outline-primary btn-sm"
+                (click)="viewOrder(order)">
+                View Details
+              </button>
+
+              @if (order.status === 'Delivered') {
+
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                (click)="reorder(order)">
+                <i class="fa-solid fa-rotate-right"></i>
+                Reorder
+              </button>
+
+              }
+
+            </div>
+
+          </div>
+
+        </article>
+
+        } @empty {
+
+        <div class="empty-state">
+          <i class="fa-solid fa-box-open"></i>
+          <h3>No orders found</h3>
+          <p>Try changing your search or order status filter.</p>
+        </div>
+
+        }
+
+      </div>
+
+    </section>
+
+    <!-- ORDER DETAILS MODAL -->
+    @if (selectedOrder()) {
+
+    <div
+      class="modal-backdrop-custom"
+      (click)="closeOrder()">
+
+      <div
+        class="order-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="order-modal-title"
+        (click)="$event.stopPropagation()">
+
+        <div class="modal-heading">
+
+          <h3 id="order-modal-title">Order Details</h3>
+
+          <button
+            type="button"
+            (click)="closeOrder()"
+            aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+        </div>
+
+        <div class="modal-content-body">
+
+          <p>
+            Order ID:
+            <strong>#{{ selectedOrder()!.id }}</strong>
+          </p>
+
+          <p>
+            Order Date:
+            <strong>{{ selectedOrder()!.date }}</strong>
+          </p>
+
+          <p>
+            Status:
+            <strong>{{ selectedOrder()!.status }}</strong>
+          </p>
+
+          <p>
+            Items:
+            <strong>{{ selectedOrder()!.items }}</strong>
+          </p>
+
+          <p>
+            Total:
+            <strong>
+              {{ selectedOrder()!.amount | currency:'INR':'symbol':'1.2-2' }}
+            </strong>
+          </p>
+
+          <p>
+            Delivery:
+            <strong>{{ selectedOrder()!.delivery }}</strong>
+          </p>
+
+        </div>
+
+        <div class="modal-footer-custom">
+
+          <button
+            class="btn btn-secondary"
+            type="button"
+            (click)="closeOrder()">
+            Close
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    }
+
+    <!-- SUPPORT MODAL -->
+    @if (supportOpen()) {
+
+    <div
+      class="modal-backdrop-custom"
+      (click)="closeSupport()">
+
+      <div
+        class="order-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="support-title"
+        (click)="$event.stopPropagation()">
+
+        <div class="modal-heading">
+          <h3 id="support-title">Customer Support</h3>
+
+          <button
+            type="button"
+            (click)="closeSupport()"
+            aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="modal-content-body">
+          <p>Need help with your orders?</p>
+
+          <p>
+            <i class="fa-solid fa-envelope text-primary"></i>
+            {{ 'support@emyshop.example' }}
+          </p>
+
+          <p>
+            Our customer support team can help with deliveries,
+            returns, exchanges and invoices.
+          </p>
+        </div>
+
+        <div class="modal-footer-custom">
+          <button
+            class="btn btn-secondary"
+            type="button"
+            (click)="closeSupport()">
+            Close
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    }
+
+  <!-- </div> -->
+</div>

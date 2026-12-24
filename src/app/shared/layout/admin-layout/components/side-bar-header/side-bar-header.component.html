@@ -15,10 +15,42 @@
 
     <nav class="eMy-sideNav-bar">
         <ul class="eMy-nave-list">
-            @for (item of navItems; track $index) {
-            <li class="eMy-nave-item" [class.active]="activeItemName === item.routerLink" (click)="activeMenuItem(item.routerLink)">
-                <span class="material-symbols-outlined" [attr.data-icon]="item.icon">{{ item.icon }}</span>
-                <span class="emy-nave-item-lable">{{ item.name }}</span>
+            @for (item of navItems; track item.routerLink) {
+            <li
+                class="eMy-nave-group"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: item.routerLink !== 'shop-configuration' }">
+                <a
+                    class="eMy-nave-item"
+                    [routerLink]="['/seller-Account', item.routerLink]"
+                    (click)="activeMenuItem(item.routerLink, $event)">
+                    <span class="material-symbols-outlined" [attr.data-icon]="item.icon">{{ item.icon }}</span>
+                    <span class="emy-nave-item-lable">{{ item.name }}</span>
+                    @if (item.routerLink === 'shop-configuration') {
+                    <span
+                        class="material-symbols-outlined eMy-nav-arrow"
+                        [class.expanded]="isShopConfigExpanded"
+                        aria-hidden="true">
+                        chevron_right
+                    </span>
+                    }
+                </a>
+
+                @if (item.routerLink === 'shop-configuration' && isShopConfigExpanded) {
+                <ul class="eMy-shop-config-submenu">
+                    @for (subItem of shopConfigItems; track subItem.route) {
+                    <li>
+                    <a
+                        class="eMy-submenu-item"
+                        [routerLink]="['/seller-Account', 'shop-configuration', subItem.route]"
+                        routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }">
+                        {{ subItem.name }}
+                    </a>
+                    </li>
+                    }
+                </ul>
+                }
             </li>
             }
             <li class="eMy-nave-item">

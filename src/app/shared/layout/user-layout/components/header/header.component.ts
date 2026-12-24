@@ -2,9 +2,9 @@ import { A11yModule } from '@angular/cdk/a11y';
 import { Component, HostListener, inject, OnInit } from '@angular/core';
 import { logintype } from '../../../../../constVariable/user.const';
 import { localStorageObjName } from '../../../../../constVariable/localStorageObjName.const';
-import { LocalStarageService } from '../../../../../core/Comman/local-starage.service';
+import { LocalStorageService } from '../../../../../core/Common/local-storage.service';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { JwtDecodeService } from '../../../../../core/Comman/Jwt-decode.service';
+import { JwtDecodeService } from '../../../../../core/Common/Jwt-decode.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -26,7 +26,7 @@ export class HeaderComponent implements OnInit {
     };
 
     private routes = inject(Router);
-    private localStarageService = inject(LocalStarageService);
+    private localStorageService = inject(LocalStorageService);
     private JwtDecodeService = inject(JwtDecodeService);
 
     menuNameList: any = [
@@ -74,13 +74,13 @@ export class HeaderComponent implements OnInit {
   }
 ];
 
-  constructor(private _LocalStarageService:LocalStarageService) {}
+  constructor(private _localStorageService:LocalStorageService) {}
 
   ngOnInit() {
-    const userRoles: unknown = this._LocalStarageService.getObjLocalStorage(
+    const userRoles: unknown = this._localStorageService.getObjLocalStorage(
       localStorageObjName.userRoles,
     );
-    const legacyUser = this._LocalStarageService.getObjLocalStorage(
+    const legacyUser = this._localStorageService.getObjLocalStorage(
       localStorageObjName.currentUserObj,
     );
     const loginType = Array.isArray(userRoles)
@@ -107,7 +107,7 @@ export class HeaderComponent implements OnInit {
         });
     }
 
-    const decodedToken = this.localStarageService.getObjLocalStorage(localStorageObjName.accessToken);
+    const decodedToken = this.localStorageService.getObjLocalStorage(localStorageObjName.accessToken);
     const currentUser = this.JwtDecodeService.getDecodedToken(decodedToken);
 
     if(currentUser){
@@ -125,7 +125,7 @@ export class HeaderComponent implements OnInit {
     this.isUserLoggedIn = false;
     this.isProfileModelOpen = false;
 
-    this.localStarageService.clearLocalStorage();
+    this.localStorageService.clearLocalStorage();
 
     this.routes.navigateByUrl('/');
     }else{

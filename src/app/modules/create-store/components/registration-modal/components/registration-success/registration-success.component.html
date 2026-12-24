@@ -1,0 +1,186 @@
+<main class="success-page">
+  @if (hasRegistrationData()) {
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Partnership activated
+          </div>
+          <h1>Congratulations! Your Shop Is Ready!</h1>
+          <p>
+            Welcome to the eMyShop family. Your shop and our platform are now connected.
+            Together, let's build stronger customer relationships, reach more people,
+            and grow your business.
+          </p>
+        </div>
+
+        <div class="handshake-stage" aria-label="Animated partnership handshake">
+          <div class="stage-grid"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+
+          <div class="party-mark shop-party">
+            <span class="party-icon"><i class="fa-solid fa-store"></i></span>
+            <span>Your Shop</span>
+          </div>
+
+          <svg class="handshake-art" viewBox="0 0 760 300" role="img" aria-labelledby="handshakeTitle handshakeDesc">
+            <title id="handshakeTitle">Shopkeeper and eMyShop partnership handshake</title>
+            <desc id="handshakeDesc">Two hands meet at the center as a symbol of digital business partnership.</desc>
+            <defs>
+              <linearGradient id="leftSleeve" x1="0" x2="1">
+                <stop offset="0%" stop-color="#dbeafe"/>
+                <stop offset="100%" stop-color="#93c5fd"/>
+              </linearGradient>
+              <linearGradient id="rightSleeve" x1="0" x2="1">
+                <stop offset="0%" stop-color="#c4b5fd"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+              <linearGradient id="handSkin" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffdab8"/>
+                <stop offset="100%" stop-color="#eeb58a"/>
+              </linearGradient>
+              <filter id="handShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1e3a8a" flood-opacity=".15"/>
+              </filter>
+            </defs>
+
+            <g class="left-hand" filter="url(#handShadow)">
+              <path d="M20 210 C75 205 98 195 130 174 L205 130 L255 159 L244 185 L187 223 C160 240 128 252 92 264 L20 264 Z" fill="url(#leftSleeve)" stroke="#1e3a8a" stroke-width="5"/>
+              <path d="M199 132 C216 121 245 120 265 135 L326 171 C339 179 342 194 334 205 C326 216 312 218 299 211 L264 191 C279 207 275 224 260 233 C244 242 230 236 218 227 L176 194 Z" fill="url(#handSkin)" stroke="#a56c48" stroke-width="5"/>
+              <path d="M260 191 L306 218 C318 226 319 241 309 250 C299 260 285 257 273 249 L230 217" fill="none" stroke="#b77a54" stroke-width="5" stroke-linecap="round"/>
+              <path d="M232 153 L275 177" fill="none" stroke="#c58a63" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <g class="right-hand" filter="url(#handShadow)">
+              <path d="M740 210 C685 205 662 195 630 174 L555 130 L505 159 L516 185 L573 223 C600 240 632 252 668 264 L740 264 Z" fill="url(#rightSleeve)" stroke="#4c1d95" stroke-width="5"/>
+              <path d="M561 132 C544 121 515 120 495 135 L434 171 C421 179 418 194 426 205 C434 216 448 218 461 211 L496 191 C481 207 485 224 500 233 C516 242 530 236 542 227 L584 194 Z" fill="url(#handSkin)" stroke="#a56c48" stroke-width="5"/>
+              <path d="M500 191 L454 218 C442 226 441 241 451 250 C461 260 475 257 487 249 L530 217" fill="none" stroke="#b77a54" stroke-width="5" stroke-linecap="round"/>
+              <path d="M528 153 L485 177" fill="none" stroke="#c58a63" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <g class="connected-glow">
+              <circle cx="380" cy="178" r="67" fill="#fff" fill-opacity=".92" stroke="#ec4899" stroke-width="3"/>
+              <circle cx="380" cy="178" r="52" fill="#fdf2f8" stroke="#a78bfa" stroke-width="2" stroke-dasharray="7 8"/>
+              <path d="M346 192 C357 170 366 158 380 158 C394 158 403 170 414 192" fill="none" stroke="#5b21b6" stroke-width="7" stroke-linecap="round"/>
+            </g>
+
+            <g class="success-particles" fill="none" stroke-linecap="round">
+              <path d="M380 82 V62" stroke="#ec4899" stroke-width="5"/>
+              <path d="M438 108 L451 94" stroke="#8b5cf6" stroke-width="5"/>
+              <path d="M322 108 L309 94" stroke="#3b82f6" stroke-width="5"/>
+              <circle cx="280" cy="70" r="7" fill="#60a5fa" stroke="none"/>
+              <circle cx="480" cy="70" r="7" fill="#ec4899" stroke="none"/>
+              <circle cx="244" cy="132" r="5" fill="#a78bfa" stroke="none"/>
+              <circle cx="516" cy="132" r="5" fill="#60a5fa" stroke="none"/>
+              <path d="M466 54 l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#fbbf24" stroke="none"/>
+              <path d="M294 52 l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#ec4899" stroke="none"/>
+            </g>
+          </svg>
+
+          <div class="party-mark emy-party">
+            <span class="party-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span>eMyShop</span>
+          </div>
+        </div>
+
+        <div class="partnership-message">
+          <span>We shake hands today.</span>
+          <strong>We grow together tomorrow.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="partnership-section">
+      <div class="container">
+        <h2>YOUR BUSINESS <span>+</span> EMYSHOP <span>=</span> BIGGER OPPORTUNITIES</h2>
+
+        <div class="partnership-cards">
+          <article class="partner-card shop-card">
+            <div class="partner-illustration">
+              <i class="fa-solid fa-store"></i>
+              <span class="mini-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+            </div>
+            <div>
+              <h3>Your Shop</h3>
+              <p>Your business, products, and customers.</p>
+            </div>
+          </article>
+
+          <div class="partner-link" aria-hidden="true">
+            <span></span>
+            <i class="fa-solid fa-handshake"></i>
+            <span></span>
+          </div>
+
+          <article class="partner-card platform-card">
+            <div class="partner-illustration">
+              <i class="fa-solid fa-layer-group"></i>
+              <span class="mini-badge"><i class="fa-solid fa-arrow-trend-up"></i></span>
+            </div>
+            <div>
+              <h3>eMyShop Platform</h3>
+              <p>Digital tools, visibility, and business opportunities.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="benefit-grid">
+          @for (benefit of benefits; track benefit.title) {
+            <article class="benefit-card">
+              <div class="benefit-icon"><i [class]="benefit.icon"></i></div>
+              <h3>{{ benefit.title }}</h3>
+              <p>{{ benefit.description }}<br><span>{{ benefit.detail }}</span></p>
+            </article>
+          }
+        </div>
+
+        <aside class="registration-summary" aria-label="Shop registration confirmation">
+          <div class="summary-heading">
+            <span class="summary-check"><i class="fa-solid fa-check"></i></span>
+            <div>
+              <small>Shop registration completed</small>
+              <strong>Successfully Submitted</strong>
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt>Shop name</dt>
+              <dd>{{ shopName() || 'Available in your dashboard' }}</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd>{{ categoryName() || 'Available in your dashboard' }}</dd>
+            </div>
+            @if (registrationId()) {
+              <div>
+                <dt>Registration ID</dt>
+                <dd>#{{ registrationId() }}</dd>
+              </div>
+            }
+          </dl>
+        </aside>
+
+        <div class="dashboard-action">
+          <button type="button" class="dashboard-button" (click)="goToDashboard()">
+            Go to My Dashboard
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <p>Your business journey starts here.</p>
+        </div>
+      </div>
+    </section>
+  } @else {
+    <section class="missing-success container">
+      <div class="missing-card">
+        <span class="missing-icon"><i class="fa-solid fa-store-slash"></i></span>
+        <h1>Registration details unavailable</h1>
+        <p>This success page is available after a successful shop registration.</p>
+        <button type="button" class="dashboard-button" (click)="returnToRegistration()">
+          Return to Shop Registration
+        </button>
+      </div>
+    </section>
+  }
+</main>

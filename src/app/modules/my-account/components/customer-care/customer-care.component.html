@@ -1,1 +1,180 @@
-<p>customer-care works!</p>
+<section class="customer-care-page">
+  <app-section-title [titleType]="'WithRadius'" [TitleName]="PageDetails.Title" [Description]="PageDetails.Description"
+    [Badge]="PageDetails.badge">
+  </app-section-title>
+
+  <section class="row g-4 support-channels">
+    <div class="col-12 col-md-4">
+      <article class="support-card">
+        <div>
+          <div class="support-card-heading">
+            <i class="fa-solid fa-comments primary-icon"></i>
+            <span class="fast-badge">Fastest</span>
+          </div>
+          <h2>Live Chat Support</h2>
+          <p>
+            Connect instantly with a dedicated VIP specialist for real-time order,
+            delivery, or account help.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" (click)="startLiveChat()">
+          <i class="fa-solid fa-comment-dots"></i> Start Live Chat
+        </button>
+      </article>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <article class="support-card">
+        <div>
+          <div class="support-card-heading">
+            <i class="fa-solid fa-phone secondary-icon"></i>
+            <span>~3 min callback</span>
+          </div>
+          <h2>Request a Callback</h2>
+          <p>
+            Prefer to talk? Leave your number and our support team will call you
+            right back—no hold music.
+          </p>
+        </div>
+        <button type="button" class="btn btn-light" (click)="requestCallback()">
+          <i class="fa-solid fa-phone-volume"></i> Call Me Back
+        </button>
+      </article>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <article class="support-card">
+        <div>
+          <div class="support-card-heading">
+            <i class="fa-solid fa-envelope secondary-icon"></i>
+            <span>24/7 Inbox</span>
+          </div>
+          <h2>Email &amp; Ticket Support</h2>
+          <p>
+            Submit detailed inquiries with attachments or follow up on existing
+            cases anytime.
+          </p>
+        </div>
+        <button type="button" class="btn btn-light" (click)="createTicket()">
+          <i class="fa-solid fa-circle-plus"></i> Create Support Ticket
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <div class="row g-4 align-items-start">
+    <div class="col-12 col-lg-7">
+      <section class="support-panel recent-tickets">
+        <header>
+          <div>
+            <h2>Recent Support Tickets</h2>
+            <p>Track updates and responses from our care specialists</p>
+          </div>
+          <a href="#">View All</a>
+        </header>
+
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Subject</th>
+                <th>Updated</th>
+                <th class="text-end">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (ticket of tickets(); track ticket.id) {
+              <tr>
+                <td><strong>#{{ ticket.id }}</strong></td>
+                <td>{{ ticket.subject }}</td>
+                <td>{{ ticket.updated }}</td>
+                <td class="text-end">
+                  <span [class.resolved]="ticket.status === 'Resolved'" [class.open]="ticket.status === 'Open'">
+                    <b></b>{{ ticket.status }}
+                  </span>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="support-panel quick-help">
+        <header>
+          <div>
+            <h2>Quick Self-Service Order Help</h2>
+            <p>Select an order to manage delivery, returns, or invoices instantly</p>
+          </div>
+          <i class="fa-solid fa-bolt"></i>
+        </header>
+
+        <label for="support-order">Select an order</label>
+        <select id="support-order" class="form-select" [formControl]="orderControl">
+          @for (order of orders(); track order.id) {
+          <option [value]="order.id">Order #{{ order.id }} — {{ order.label }}</option>
+          }
+        </select>
+
+        @if (selectedOrder(); as order) {
+        <p class="selected-order">
+          <i class="fa-solid fa-circle-check"></i>
+          Selected: #{{ order.id }} • {{ order.status }}
+        </p>
+        }
+
+        <div class="quick-actions">
+          <button type="button" (click)="quickAction('track')">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>Track Package</span>
+          </button>
+          <button type="button" (click)="quickAction('return')">
+            <i class="fa-solid fa-arrow-rotate-left"></i>
+            <span>Return Item</span>
+          </button>
+          <button type="button" (click)="quickAction('invoice')">
+            <i class="fa-solid fa-file-invoice"></i>
+            <span>Get Invoice</span>
+          </button>
+          <button type="button" (click)="quickAction('issue')">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>Report Issue</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <section class="support-panel faq-panel">
+        <header>
+          <div>
+            <h2>Popular Help Topics / FAQs</h2>
+            <p>Quick answers to common questions</p>
+          </div>
+        </header>
+
+        <div class="faq-list">
+          @for (faq of faqs(); track faq.question; let index = $index) {
+          <div class="faq-item">
+            <button type="button" [attr.aria-expanded]="openFaqIndex() === index" (click)="toggleFaq(index)">
+              <span>{{ faq.question }}</span>
+              <i class="fa-solid fa-chevron-down" [class.rotated]="openFaqIndex() === index"></i>
+            </button>
+            @if (openFaqIndex() === index) {
+            <p>{{ faq.answer }}</p>
+            }
+          </div>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+@if (toast(); as toastState) {
+<div class="toast-message">
+  <i class="fa-solid fa-circle-check"></i>
+  <span>{{ toastState.message }}</span>
+</div>
+}

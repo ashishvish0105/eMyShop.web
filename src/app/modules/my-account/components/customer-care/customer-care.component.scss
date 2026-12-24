@@ -1,0 +1,410 @@
+:host {
+  display: block;
+  color: #111c2d;
+}
+
+.customer-care-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page-heading {
+  display: grid;
+  gap: .75rem;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: #464555;
+  font-size: .875rem;
+
+  a {
+    color: #464555;
+    text-decoration: none;
+
+    &:hover {
+      color: #3525cd;
+    }
+  }
+
+  i {
+    color: #777587;
+    font-size: .625rem;
+  }
+
+  span {
+    color: #111c2d;
+    font-weight: 700;
+  }
+}
+
+.support-channels {
+  margin: 0;
+}
+
+.support-card,
+.support-panel {
+  border: 1px solid #c7c4d8;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(17, 28, 45, .05);
+}
+
+.support-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 17rem;
+  padding: 1.5rem;
+  border-radius: .75rem;
+  transition: border-color .2s ease, transform .2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: #4f46e5;
+  }
+
+  h2 {
+    margin: 1rem 0 .25rem;
+    color: #111c2d;
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    color: #464555;
+    font-size: .875rem;
+  }
+
+  .btn {
+    width: 100%;
+    margin-top: 1.25rem;
+    border-radius: .75rem;
+    font-size: .875rem;
+    font-weight: 700;
+  }
+
+  .btn-primary {
+    background: #4f46e5;
+    border-color: #4f46e5;
+
+    &:hover {
+      background: #3525cd;
+      border-color: #3525cd;
+    }
+  }
+}
+
+.support-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  > i {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .75rem;
+  }
+
+  .primary-icon {
+    color: #3525cd;
+    background: #e2dfff;
+  }
+
+  .secondary-icon {
+    color: #111c2d;
+    background: #f0f3ff;
+  }
+
+  span {
+    padding: .25rem .55rem;
+    border-radius: 999px;
+    color: #464555;
+    background: #e7eeff;
+    font-size: .6875rem;
+    font-weight: 700;
+
+    &.fast-badge {
+      color: #005320;
+      background: #7ffc97;
+    }
+  }
+}
+
+.support-panel {
+  overflow: hidden;
+  border-radius: .75rem;
+
+  > header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #c7c4d8;
+
+    h2 {
+      margin: 0;
+      color: #111c2d;
+      font-size: 1.125rem;
+      font-weight: 800;
+    }
+
+    p {
+      margin: .25rem 0 0;
+      color: #464555;
+      font-size: .75rem;
+    }
+
+    a {
+      color: #3525cd;
+      font-size: .75rem;
+      font-weight: 700;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    > i {
+      color: #3525cd;
+    }
+  }
+}
+
+.recent-tickets {
+  margin-bottom: 1.5rem;
+
+  .table {
+    color: #111c2d;
+    font-size: .875rem;
+
+    thead {
+      color: #464555;
+      background: #f0f3ff;
+      font-size: .75rem;
+    }
+
+    th,
+    td {
+      padding: .875rem 1.5rem;
+      border-color: #c7c4d8;
+    }
+
+    tbody tr:hover {
+      background: #f9f9ff;
+    }
+
+    td strong {
+      color: #3525cd;
+    }
+
+    td span {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .25rem .55rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 700;
+
+      b {
+        width: .375rem;
+        height: .375rem;
+        border-radius: 50%;
+      }
+
+      &.open {
+        color: #663500;
+        background: #ffdcc3;
+
+        b {
+          background: #904d00;
+        }
+      }
+
+      &.resolved {
+        color: #005320;
+        background: #7ffc97;
+
+        b {
+          background: #00702f;
+        }
+      }
+    }
+  }
+}
+
+.quick-help {
+  padding: 1.5rem;
+
+  > header {
+    padding: 0 0 1rem;
+  }
+
+  > label {
+    display: block;
+    margin-bottom: .35rem;
+    color: #111c2d;
+    font-size: .75rem;
+    font-weight: 700;
+  }
+
+  .form-select {
+    border-color: #c7c4d8;
+    border-radius: .75rem;
+    color: #111c2d;
+    background-color: #f0f3ff;
+    font-size: .875rem;
+
+    &:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, .12);
+    }
+  }
+}
+
+.selected-order {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin: .75rem 0 0;
+  color: #464555;
+  font-size: .75rem;
+
+  i {
+    color: #00702f;
+  }
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: 1rem;
+
+  button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-height: 5.25rem;
+    padding: .75rem;
+    border: 1px solid #c7c4d8;
+    border-radius: .75rem;
+    color: #111c2d;
+    background: #fff;
+    text-align: center;
+
+    &:hover {
+      border-color: #4f46e5;
+      background: #f0f3ff;
+    }
+
+    i {
+      color: #3525cd;
+      font-size: 1.125rem;
+    }
+
+    span {
+      font-size: .75rem;
+      font-weight: 700;
+    }
+  }
+}
+
+.faq-panel {
+  padding: 1.5rem;
+
+  > header {
+    padding: 0 0 1rem;
+  }
+}
+
+.faq-list {
+  border-top: 1px solid #c7c4d8;
+}
+
+.faq-item {
+  padding: .875rem 0;
+  border-bottom: 1px solid #c7c4d8;
+
+  button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: 0;
+    border: 0;
+    color: #111c2d;
+    background: transparent;
+    font-size: .875rem;
+    font-weight: 700;
+    text-align: left;
+
+    &:hover {
+      color: #3525cd;
+    }
+
+    i {
+      color: #464555;
+      transition: transform .2s ease;
+
+      &.rotated {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  p {
+    margin: .75rem 0 0;
+    color: #464555;
+    font-size: .75rem;
+    line-height: 1.6;
+  }
+}
+
+.toast-message {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: 28rem;
+  padding: .75rem 1rem;
+  border: 1px solid #263143;
+  border-radius: 1rem;
+  color: #fff;
+  background: #263143;
+  box-shadow: 0 12px 30px rgba(17, 28, 45, .25);
+
+  i {
+    color: #7ffc97;
+  }
+
+  span {
+    font-size: .75rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recent-tickets .table th,
+  .recent-tickets .table td {
+    padding: .75rem;
+  }
+}

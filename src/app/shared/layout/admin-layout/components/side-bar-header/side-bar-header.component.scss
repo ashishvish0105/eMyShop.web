@@ -85,29 +85,38 @@ $globle-border: 1px solid #c3c6d7;
         display: flex;
         flex-direction: column;
         gap: 4px;
+        .eMy-nave-group {
+            position: relative;
+            &.active {
+                > .eMy-nave-item {
+                    background-color: $primary-container;
+                    position: relative;
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        height: 100%;
+                        width: 4px;
+                        background-color: $primary;
+                    }
+                }
+            }
+        }
         .eMy-nave-item {
+            width: 100%;
+            border: 0;
+            text-align: left;
             display: flex;
             align-items: center;
             gap: 8px;
             padding: 12px 24px;
             cursor: pointer;
             background-color: $surface-container-lowest;
+            text-decoration: none;
             transition: background-color 0.3s ease;
             &:hover {
                 background-color: rgb(0 0 0 / var(--tw-bg-opacity, 0.05));
-            }
-            &.active {
-                background-color: $primary-container;
-                position: relative;
-                 ::after {
-                    content: '';
-                    position: absolute;
-                    left: 0;
-                    top: 0;
-                    height: 100%;
-                    width: 4px;
-                    background-color: $primary;
-                }
             }
             .emy-nave-item-lable {
                 font-size: 16px;
@@ -118,6 +127,41 @@ $globle-border: 1px solid #c3c6d7;
             .material-symbols-outlined {
                 color: #545f73;
                 font-size: 26px;
+            }
+            .eMy-nav-arrow {
+                margin-left: auto;
+                font-size: 20px;
+                transition: transform 0.2s ease;
+                &.expanded {
+                    transform: rotate(90deg);
+                }
+            }
+        }
+        .eMy-shop-config-submenu {
+            list-style: none;
+            padding: 4px 0 8px;
+            margin: 0;
+            background-color: $surface-container-lowest;
+            .eMy-submenu-item {
+                display: block;
+                padding: 10px 24px 10px 60px;
+                color: #586377;
+                text-decoration: none;
+                font-size: 14px;
+                line-height: 20px;
+                cursor: pointer;
+                transition: background-color 0.2s ease, color 0.2s ease;
+                &:hover {
+                    background-color: rgb(0 0 0 / var(--tw-bg-opacity, 0.05));
+                    color: $primary;
+                }
+                &.active {
+                    background-color: $secondary-container;
+                    color: $on-secondary-container;
+                    font-weight: 600;
+                    border-left: 4px solid $primary;
+                    padding-left: 56px;
+                }
             }
         }
     }
@@ -193,17 +237,62 @@ $globle-border: 1px solid #c3c6d7;
             flex-direction: row !important;
             margin: 0;
             height: 60px !important;
+            > .eMy-nave-item {
+                flex: 1;
+                width: auto;
+            }
+            .eMy-nave-group {
+                flex: 1;
+                min-width: 0;
+                &.active {
+                    > .eMy-nave-item::after {
+                        width: 100%;
+                        height: 4px;
+                    }
+                }
+            }
             .eMy-nave-item {
+                justify-content: center;
+                padding: 12px 4px;
+                gap: 2px;
+                height: 60px;
                 &.active ::after {
                     width: 100%;
                     height: 4px;
+                }
+            }
+            .emy-nave-item-lable {
+                display: none;
+            }
+            .eMy-nav-arrow {
+                font-size: 16px;
+            }
+            .eMy-shop-config-submenu {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 70px;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                padding: 8px;
+                border-top: $globle-border;
+                box-shadow: 0 -4px 12px rgb(0 0 0 / 0.08);
+                .eMy-submenu-item {
+                    padding: 10px 8px;
+                    text-align: center;
+                    border-left: 0;
+                    &.active {
+                        border-left: 0;
+                        border-bottom: 3px solid $primary;
+                        padding-left: 8px;
+                    }
                 }
             }
         }
     }
 }
 
-@media screen and (max-width:1049.99px) {
+@media screen and (min-width:700px) and (max-width:1049.99px) {
     .side-bar {
         min-width: 70px;
         .emy-nave-item-lable,
@@ -215,6 +304,27 @@ $globle-border: 1px solid #c3c6d7;
             justify-content: center;
             .eMy-menuIcon {
                 display: flex;
+            }
+            .eMy-sideNav-bar {
+                .eMy-nave-list {
+                    .eMy-nave-item {
+                        padding: 12px 8px;
+                        gap: 4px;
+                    }
+                    .eMy-shop-config-submenu {
+                        position: fixed;
+                        top: 0;
+                        bottom: 0;
+                        left: 70px;
+                        width: 260px;
+                        z-index: 1000;
+                        box-shadow: 4px 0 12px rgb(0 0 0 / 0.08);
+                        border-right: $globle-border;
+                        .eMy-submenu-item {
+                            padding: 12px 24px;
+                        }
+                    }
+                }
             }
         }
     }

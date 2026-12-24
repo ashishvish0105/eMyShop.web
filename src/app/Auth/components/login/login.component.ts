@@ -11,7 +11,7 @@ import {
 import { AuthService } from '../../auth.service';
 import { localStorageObjName } from '../../../constVariable/localStorageObjName.const';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { LocalStarageService } from '../../../core/Comman/local-starage.service';
+import { LocalStorageService } from '../../../core/Common/local-storage.service';
 import { AuthGuardService } from '../../../core/guards/auth-guard.service';
 
 @Component({
@@ -31,7 +31,7 @@ export class LoginComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    private localStarageService: LocalStarageService,
+    private localStorageService: LocalStorageService,
     private authGuardService: AuthGuardService,
     private activatedRoute: ActivatedRoute,
     private snackBar: MatSnackBar,
@@ -64,11 +64,11 @@ export class LoginComponent implements OnInit {
           return;
         }
 
-        this.localStarageService.setObjLocalStorage(localStorageObjName.accessToken, response.payload.accessToken);
+        this.localStorageService.setObjLocalStorage(localStorageObjName.accessToken, response.payload.accessToken);
         const roles = response.payload.user?.roles ?? [];
-        this.localStarageService.setObjLocalStorage(localStorageObjName.userRoles, roles);
-        this.localStarageService.setObjLocalStorage(localStorageObjName.userId, response.payload.user.userId);
-        this.localStarageService.setObjLocalStorage(localStorageObjName.expiresAt, response.payload.expiresAt);
+        this.localStorageService.setObjLocalStorage(localStorageObjName.userRoles, roles);
+        this.localStorageService.setObjLocalStorage(localStorageObjName.userId, response.payload.user.userId);
+        this.localStorageService.setObjLocalStorage(localStorageObjName.expiresAt, response.payload.expiresAt);
 
         const returnUrl = this.activatedRoute.snapshot.queryParamMap.get('returnUrl');
         if (!this.authGuardService.login(roles, returnUrl ?? undefined)) {

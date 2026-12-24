@@ -1,7 +1,4 @@
-<main class="profile-page">
-  <div class="container-fluid profile-container">
-
-    <!-- Profile header -->
+<main class="container-fluid account-container">
     <section class="profile-hero card border-0 mb-4">
       <div class="profile-cover">
         <span class="membership-badge"><i class="bi bi-award-fill"></i> {{
@@ -11,7 +8,7 @@
       <div class="card-body profile-hero-body">
         <div
           class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 profile-identity-row">
-          <div class="d-flex flex-column flex-sm-row align-items-sm-end gap-3">
+          <div class="d-flex flex-column gap-3">
             <div class="avatar-wrap">
               <div class="avatar">{{ initials }}</div>
               <!-- <button class="avatar-edit" type="button"
@@ -86,7 +83,7 @@
       </div>
     </section>
 
-    <div class="row g-4 align-items-start account-layout">
+    <div class="row g-4 align-items-start account-layout mb-5">
       <aside class="account-navigation col-lg-4 col-xl-3">
         <nav class="account-sidebar card" aria-label="Account navigation">
           <div class="sidebar-group">
@@ -201,5 +198,4 @@
         <router-outlet></router-outlet>
       </section>
     </div>
-  </div>
 </main>

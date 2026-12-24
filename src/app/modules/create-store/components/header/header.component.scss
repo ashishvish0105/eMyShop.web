@@ -1,51 +1,96 @@
 
-// NearShop Header Variables
+// ======================================================
+// NearShop Header — Optimized SCSS
+// ======================================================
+
+// Brand variables
 $nearshop-navy: #142b49;
-$nearshop-secondary: linear-gradient(
-      to bottom right,
-      var(--brand-navy),
-      var(--brand-navy-dark),
-      var(--brand-blue-dark));
-$nearshop-secondary-hover: linear-gradient(
-      to bottom right,
-      var(--brand-navy),
-      var(--brand-navy-dark),
-      #d50068);
 $nearshop-text: #526174;
 $nearshop-border: #e5e9ef;
 $nearshop-background: #ffffff;
 $nearshop-mobile-bg: #f8fafc;
+
+$nearshop-secondary: linear-gradient(
+  to bottom right,
+  var(--brand-navy),
+  var(--brand-navy-dark),
+  var(--brand-blue-dark)
+);
+
+$nearshop-secondary-hover: linear-gradient(
+  to bottom right,
+  var(--brand-navy),
+  var(--brand-navy-dark),
+  #d50068
+);
+
 $nearshop-green: var(--brand-green);
 
-// Header
+// Setup header colors
+$setup-primary: #493ee5;
+$setup-primary-container: #635bff;
+$setup-primary-light: #e9e7ff;
+$setup-text: #0b1c30;
+$setup-muted: #777587;
+$setup-border: #c7c4d8;
+
+// ======================================================
+// Host
+// ======================================================
+
+:host {
+  display: block;
+  min-height: 65px;
+}
+
+// ======================================================
+// Main Header
+// ======================================================
+
 .nearshop-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 1040;
   width: 100%;
-  background: rgba($nearshop-background, 0.96);
-  border-bottom: 1px solid rgba($nearshop-border, 0.8);
+  min-height: 64px;
+  background: rgba($nearshop-background, 0.97);
+  border-bottom: 1px solid rgba($nearshop-border, 0.85);
+  box-shadow: 0 2px 6px rgba(20, 25, 50, 0.035);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
+// ======================================================
 // Container
+// ======================================================
+
 .nearshop-container {
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 12px 24px;
 }
 
+// ======================================================
 // Brand
+// ======================================================
+
 .nearshop-brand {
   flex-shrink: 0;
+  color: $nearshop-navy;
+  text-decoration: none;
 }
 
 .nearshop-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 6px;
+  flex-shrink: 0;
+  border-radius: 8px;
   background: $nearshop-navy;
-  color: #fff;
+  color: #ffffff;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
 
   svg {
@@ -54,114 +99,508 @@ $nearshop-green: var(--brand-green);
 }
 
 .nearshop-brand-name {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
   color: $nearshop-navy;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
 }
 
-// Desktop Navigation
+// ======================================================
+// Landing Page Navigation
+// ======================================================
+
 .nearshop-nav {
   a {
     color: $nearshop-text;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
     text-decoration: none;
     transition: color 0.2s ease;
 
-    &:hover {
+    &:hover,
+    &.active {
       color: $nearshop-navy;
     }
   }
 }
 
+// ======================================================
 // Register Button
+// ======================================================
+
 .nearshop-register-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 9px 17px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   background: $nearshop-secondary;
-  color: #fff;
-  font-size: 15px;
+  color: #ffffff;
+  font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
   transition: all 0.2s ease;
 
   &:hover {
     background: $nearshop-secondary-hover;
-    color: #fff;
+    color: #ffffff;
   }
 
   &:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
 
   &:focus-visible {
-    outline: 2px solid $nearshop-secondary;
+    outline: 2px solid $nearshop-navy;
     outline-offset: 3px;
   }
 }
 
-// Mobile Toggle
-.nearshop-mobile-toggle {
-  width: 40px;
-  height: 40px;
+// ======================================================
+// Setup Badge
+// ======================================================
+
+.setup-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: $setup-primary-light;
+  color: $setup-primary;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  i {
+    font-size: 9px;
+  }
+}
+
+// ======================================================
+// Draft Autosave Status
+// ======================================================
+
+.draft-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: $setup-muted;
+  font-size: 11px;
+  white-space: nowrap;
+
+  i {
+    color: $setup-primary;
+    font-size: 13px;
+  }
+}
+
+// ======================================================
+// Setup Header Actions
+// ======================================================
+
+.setup-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+
+// Save Draft
+.setup-save-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 13px;
+  border: 1px solid $setup-border;
+  border-radius: 8px;
+  background: #ffffff;
+  color: $setup-text;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+
+  i {
+    font-size: 13px;
+  }
+
+  &:hover {
+    border-color: $setup-primary-container;
+    background: #f8f7ff;
+    color: $setup-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $setup-primary-container;
+    outline-offset: 2px;
+  }
+}
+
+// Support, Exit and Text Actions
+.setup-text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 5px;
+  border: 0;
+  background: transparent;
+  color: #464555;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+
+  i {
+    font-size: 13px;
+  }
+
+  &:hover {
+    color: $setup-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $setup-primary-container;
+    outline-offset: 2px;
+  }
+}
+
+.exit-setup-btn {
+  padding: 8px 5px;
+}
+
+// Icon Actions
+.setup-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 36px;
+  flex-shrink: 0;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: 7px;
+  background: transparent;
+  color: #464555;
+  font-size: 16px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f4f3ff;
+    color: $setup-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $setup-primary-container;
+    outline-offset: 2px;
+  }
+}
+
+// Notification Indicator
+.notification-indicator {
+  position: absolute;
+  top: 6px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  background: $setup-primary-container;
+}
+
+// Vertical Divider
+.setup-divider {
+  display: block;
+  width: 1px;
+  height: 23px;
+  flex-shrink: 0;
+  margin: 0 2px;
+  background: #d9d9e3;
+}
+
+// ======================================================
+// Profile
+// ======================================================
+
+.setup-profile-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  padding: 2px;
+  overflow: hidden;
+  border: 1px solid $setup-border;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: $setup-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $setup-primary-container;
+    outline-offset: 2px;
+  }
+}
+
+.profile-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: $setup-primary-light;
+  color: $setup-primary;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+// ======================================================
+// Mobile Toggle
+// ======================================================
+
+.nearshop-mobile-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
   background: $nearshop-mobile-bg;
   color: $nearshop-navy;
+  font-size: 18px;
 
   &:hover {
     background: #edf1f6;
   }
 
   &:focus-visible {
-    outline: 2px solid $nearshop-secondary;
+    outline: 2px solid $nearshop-navy;
     outline-offset: 2px;
   }
 }
 
+// ======================================================
 // Mobile Menu
+// ======================================================
+
 .nearshop-mobile-menu {
-  padding-top: 16px;
-  padding-bottom: 8px;
-  border-top: 1px solid rgba($nearshop-border, 0.8);
+  display: none;
+  padding: 16px 0 8px;
+  border-top: 1px solid $nearshop-border;
+
+  &.mobile-open {
+    display: block;
+  }
 
   nav {
     a {
       padding: 5px 0;
       color: $nearshop-text;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
       text-decoration: none;
       transition: color 0.2s ease;
 
-      &:hover {
+      &:hover,
+      &.active {
         color: $nearshop-navy;
       }
     }
   }
 }
 
-// Responsive
-@media (max-width: 575.98px) {
+// ======================================================
+// Tablet: 768px - 1199px
+// ======================================================
+
+@media (max-width: 1199.98px) {
   .nearshop-container {
-    padding: 12px 16px;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .setup-header-actions {
+    gap: 9px;
+  }
+
+  .draft-status {
+    display: none;
+  }
+}
+
+// ======================================================
+// Mobile: 576px - 767px
+// ======================================================
+
+@media (max-width: 767.98px) {
+  .nearshop-container {
+    padding: 11px 14px;
   }
 
   .nearshop-brand-name {
-    font-size: 20px;
+    font-size: 18px;
+  }
+
+  .setup-header-actions {
+    gap: 7px;
+  }
+
+  .setup-save-btn {
+    min-height: 34px;
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  .setup-icon-btn {
+    width: 30px;
+  }
+
+  .setup-profile-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .setup-divider {
+    height: 19px;
+    margin: 0;
+  }
+}
+
+// ======================================================
+// Small Mobile: Up to 575px
+// ======================================================
+
+@media (max-width: 575.98px) {
+  :host {
+    min-height: 61px;
+  }
+
+  .nearshop-container {
+    padding: 11px 12px;
+  }
+
+  .nearshop-brand-name {
+    font-size: 17px;
+  }
+
+  .setup-badge {
+    display: none;
+  }
+
+  .setup-header-actions {
+    gap: 5px;
+  }
+
+  .setup-save-btn {
+    min-height: 33px;
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .setup-text-btn {
+    font-size: 10px;
+  }
+
+  .exit-setup-btn {
+    padding: 5px 2px;
+  }
+
+  .setup-divider {
+    margin: 0 1px;
   }
 
   .nearshop-mobile-menu {
     padding-top: 14px;
+  }
+}
+
+// ======================================================
+// Extra Small Mobile: Up to 380px
+// ======================================================
+
+@media (max-width: 380px) {
+  .nearshop-container {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .nearshop-brand-name {
+    font-size: 15px;
+  }
+
+  .setup-header-actions {
+    gap: 3px;
+  }
+
+  .setup-save-btn {
+    padding: 5px 6px;
+
+    i {
+      font-size: 11px;
+    }
+  }
+
+  .setup-icon-btn {
+    width: 27px;
+  }
+
+  .setup-profile-btn {
+    width: 29px;
+    height: 29px;
+  }
+
+  .exit-setup-btn {
+    font-size: 9px;
+  }
+}
+
+// ======================================================
+// Desktop Navigation Override
+// ======================================================
+
+@media (min-width: 992px) {
+  .nearshop-mobile-menu,
+  .nearshop-mobile-menu.mobile-open {
+    display: none;
+  }
+}
+
+// ======================================================
+// Accessibility: Reduced Motion
+// ======================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .nearshop-header *,
+  .nearshop-header *::before,
+  .nearshop-header *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

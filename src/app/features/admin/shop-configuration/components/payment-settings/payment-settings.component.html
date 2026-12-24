@@ -1,0 +1,84 @@
+<div class="payment-settings-section">
+  <div class="section-header">
+    <h2>Payment Settings</h2>
+    <p>Configure payment methods and checkout preferences for your store.</p>
+  </div>
+
+  <form [formGroup]="form()" novalidate>
+    <section class="wizard-panel">
+      <div class="panel-header">
+        <div>
+          <h3>Payment Methods</h3>
+          <p>Choose the payment options available at checkout.</p>
+        </div>
+        <span class="payment-count-badge">{{ paymentCount() }} of 4 enabled</span>
+      </div>
+
+      <div class="payment-method-grid">
+        @for (method of paymentMethods; track method.id) {
+        <label class="payment-method-card" [class.payment-selected]="form().get(method.id)?.value">
+          <div class="payment-method-header">
+            <div class="payment-method-info">
+              <div class="payment-method-icon">
+                <i [class]="method.icon"></i>
+              </div>
+              <div>
+                <h4>{{ method.title }}</h4>
+                <span>{{ method.subtitle }}</span>
+              </div>
+            </div>
+            <input type="checkbox" class="payment-checkbox" [formControlName]="method.id">
+          </div>
+          <p>{{ method.description }}</p>
+        </label>
+        }
+      </div>
+    </section>
+
+    <section class="wizard-panel">
+      <h3>Payment Preferences</h3>
+      <div class="payment-preferences">
+        <div class="preference-row">
+          <div>
+            <label for="paymentCurrency">Default Currency</label>
+            <p>Primary currency displayed on product prices and receipts.</p>
+          </div>
+          <select id="paymentCurrency" class="form-select" formControlName="currency">
+            @for (option of currencyOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="preference-row">
+          <div>
+            <strong>Generate In-Store QR Code</strong>
+            <p>Automatically create a printable counter QR for UPI payments.</p>
+          </div>
+          <label class="payment-switch">
+            <input type="checkbox" formControlName="generateQr">
+            <span class="payment-switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="preference-row">
+          <div>
+            <strong>Send Digital Receipts</strong>
+            <p>Deliver transaction receipts via SMS or email.</p>
+          </div>
+          <label class="payment-switch">
+            <input type="checkbox" formControlName="digitalReceipts">
+            <span class="payment-switch-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </form>
+
+  <div class="section-actions">
+    <button type="button" class="btn btn-primary" (click)="onSave()">
+      <i class="fa-solid fa-save"></i>
+      Save Payment Settings
+    </button>
+  </div>
+</div>

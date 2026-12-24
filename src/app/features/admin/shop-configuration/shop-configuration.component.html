@@ -1,0 +1,42 @@
+<div class="eMy-dashboard-containt">
+  <div class="eMy-section-title-withbuttons-containt">
+    <app-section-title-withbuttons sectionTitle="Shop Configuration" description="Complete your store setup with category details, images, operations, and payment settings."></app-section-title-withbuttons>
+  </div>
+
+  @if (loadingError()) {
+  <div class="alert alert-danger" role="alert">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    {{ loadingError() }}
+  </div>
+  } @else {
+  <div class="shop-configuration-container">
+    <!-- Configuration Section Content -->
+    <div class="config-content">
+      @if (isLoading()) {
+      <div class="loading-state">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <p>Loading store data...</p>
+      </div>
+      } @else {
+
+      <router-outlet></router-outlet>
+      }
+    </div>
+
+    <!-- Success/Error Messages -->
+    @if (state.saveSuccess()) {
+    <div class="alert alert-success" role="status">
+      <i class="fa-solid fa-circle-check"></i>
+      {{ state.saveSuccess() }}
+    </div>
+    }
+
+    @if (state.saveError()) {
+    <div class="alert alert-danger" role="alert">
+      <i class="fa-solid fa-circle-exclamation"></i>
+      {{ state.saveError() }}
+    </div>
+    }
+  </div>
+  }
+</div>

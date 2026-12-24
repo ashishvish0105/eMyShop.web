@@ -1,0 +1,1872 @@
+<main class="main-content mt-4">
+  <div class="container-fluid content-wrapper">
+    <section class="progress-section" aria-label="Store registration progress">
+      <div class="stepper">
+        <div class="step-track" aria-hidden="true">
+          <div class="step-track-active" [style.width]="progressWidth()"></div>
+        </div>
+        @for (step of stepItems; track step.id) {
+        <button
+          type="button"
+          class="step-item"
+          [class.active]="currentStep() === step.id"
+          [class.completed]="currentStep() > step.id"
+          [attr.aria-current]="currentStep() === step.id ? 'step' : null"
+          (click)="goToStep(step.id)">
+          <span class="step-circle">
+            @if (currentStep() > step.id) {
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            } @else {
+            {{ step.id }}
+            }
+          </span>
+          <span>{{ step.title }}</span>
+        </button>
+        }
+      </div>
+    </section>
+
+    @if (draftStatus()) {
+    <div class="draft-status" role="status">{{ draftStatus() }}</div>
+    }
+
+    @if (currentStep() === 1) {
+    <ng-container [ngTemplateOutlet]="categoryTemplate"></ng-container>
+    } @else if (currentStep() === 2) {
+    <ng-container [ngTemplateOutlet]="storeInfoTemplate"></ng-container>
+    } @else if (currentStep() === 3) {
+    <ng-container [ngTemplateOutlet]="locationContactTemplate"></ng-container>
+    } @else {
+    <ng-container [ngTemplateOutlet]="reviewLaunchTemplate"></ng-container>
+    }
+  </div>
+</main>
+
+<ng-template #categoryTemplate>
+  <section class="heading-section">
+    <div class="heading-content">
+      <h1>Choose Your Store Category</h1>
+      <p>Select the category that best describes the products you want to
+        sell.</p>
+    </div>
+    <div class="search-section">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Search categories..."
+          [value]="searchTerm()"
+          (input)="onSearchChange($any($event.target).value)"
+          aria-label="Search store categories">
+      </div>
+      <span class="available-badge"><strong>{{ categoryCount() }}</strong>
+        Available</span>
+    </div>
+  </section>
+
+  <section class="category-grid" aria-label="Store categories">
+    @for (category of filteredCategories(); track category.id) {
+    <article
+      class="category-card"
+      [class.selected-card]="selectedCategory()?.id === category.id"
+      (click)="selectCategory(category)"
+      (keydown.enter)="selectCategory(category)"
+      (keydown.space)="selectCategory(category)"
+      tabindex="0"
+      role="button"
+      [attr.aria-pressed]="selectedCategory()?.id === category.id">
+      <div class="check-pill"
+        [class.checked]="selectedCategory()?.id === category.id">
+        <i class="fa-solid fa-check" aria-hidden="true"></i>
+      </div>
+      <div class="category-card-content">
+        <div class="category-icon"
+          [class.active-icon]="selectedCategory()?.id === category.id">
+          <i [class]="category.icon" aria-hidden="true"></i>
+        </div>
+        <h3>{{ category.title }}</h3>
+        <p>{{ category.description }}</p>
+      </div>
+      <div class="category-card-footer"
+        [class.active-footer]="selectedCategory()?.id === category.id">
+        <span>{{ category.subtitle }}</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </div>
+    </article>
+    } @empty {
+    <div class="empty-state">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <h4>No categories found</h4>
+      <p>Try another search.</p>
+      <button type="button" class="btn btn-outline-primary btn-sm"
+        (click)="onSearchChange('')">Clear Search</button>
+    </div>
+    }
+  </section>
+
+  <section class="custom-category-section">
+    <div class="custom-category-content">
+      <div class="custom-category-icon"><i class="fa-regular fa-lightbulb"
+          aria-hidden="true"></i></div>
+      <div class="custom-category-text">
+        <h4>Can't find your exact industry?</h4>
+        <p>Request a custom template tailored to your business.</p>
+        @if (customTemplateRequested()) {
+        <p class="custom-request-status">Custom template request saved for
+          follow-up.</p>
+        }
+      </div>
+    </div>
+    <button type="button" class="btn custom-template-btn"
+      (click)="requestCustomTemplate()">Request Custom Template</button>
+  </section>
+
+  <section class="bottom-action-wrapper">
+    <div class="bottom-action-bar">
+      <div class="bottom-left-actions">
+        <button type="button" class="cancel-button" (click)="cancelSetup()">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Cancel
+            Setup</span>
+        </button>
+        <button type="button" class="btn save-draft-button"
+          (click)="saveDraft()">Save as Draft</button>
+      </div>
+      <div class="bottom-right-actions">
+        @if (selectedCategoryData(); as category) {
+        <div class="selected-status d-none d-sm-inline-flex">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          <span>Selected: {{ category.title }}</span>
+        </div>
+        }
+        <button type="button" class="btn continue-button"
+          [disabled]="!selectedCategory()" (click)="continueToStoreInfo()">
+          <span>Continue to Store Info</span><i class="fa-solid fa-arrow-right"
+            aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+</ng-template>
+
+<ng-template #storeInfoTemplate>
+  <section class="heading-section">
+    <div class="heading-content">
+      <h1>Tell Us About Your Store</h1>
+      <p>Add the core identity and details buyers will recognize.</p>
+    </div>
+  </section>
+
+  <div class="selected-category-recap">
+    <span>Selected Category: <strong>{{ selectedCategory()?.title
+        }}</strong></span>
+    <button type="button" (click)="backToCategory()">Change</button>
+  </div>
+
+  <div class="store-info-grid">
+    <div class="store-form-column">
+      <form [formGroup]="storeForm" novalidate>
+        <div class="wizard-panel">
+          <h2>Store Identity</h2>
+          <div class="form-field">
+            <label for="storeName">Store Name *</label>
+            <input id="storeName" type="text" formControlName="storeName"
+              placeholder="e.g. Acme Studio" class="form-control">
+            @if (f.storeName.touched && f.storeName.invalid) {
+            <small class="text-danger">Store name is required (3–60
+              characters).</small>
+            }
+          </div>
+          <div class="form-field">
+            <label for="tagline">Store Tagline</label>
+            <input id="tagline" type="text" formControlName="tagline"
+              placeholder="Short, punchy one-liner" class="form-control">
+            @if (f.tagline.touched && f.tagline.invalid) {
+            <small class="text-danger">Tagline cannot exceed 100
+              characters.</small>
+            }
+          </div>
+          <div class="form-field">
+            <label for="storeUrl">StoreForge Web Address *</label>
+            <div class="url-field">
+              <span>storeforge.shop/</span>
+              <input id="storeUrl" type="text" formControlName="storeUrl"
+                placeholder="your-handle" class="form-control">
+            </div>
+            @if (f.storeUrl.touched && f.storeUrl.invalid) {
+            <small class="text-danger">Use lowercase letters, numbers and
+              hyphens only.</small>
+            }
+          </div>
+          <div class="form-field">
+            <div class="field-label-row"><label for="description">Store
+                Description *</label><span>{{ descriptionCount }} /
+                300</span></div>
+            <textarea id="description" rows="4" maxlength="300"
+              formControlName="description" placeholder="Describe your store..."
+              class="form-control"></textarea>
+            @if (f.description.touched && f.description.invalid) {
+            <small class="text-danger">Description is required and cannot exceed
+              300 characters.</small>
+            }
+          </div>
+        </div>
+        <div class="wizard-panel">
+          <h2>Primary Contact Details</h2>
+          <div class="form-field">
+            <label for="businessEmail">Business Email *</label>
+            <input id="businessEmail" type="email"
+              formControlName="businessEmail" placeholder="contact@example.com"
+              class="form-control">
+            @if (f.businessEmail.touched && f.businessEmail.invalid) {
+            <small class="text-danger">Enter a valid business email.</small>
+            }
+          </div>
+          <div class="form-field">
+            <label for="ownerName">Owner / Business Contact Person *</label>
+            <input id="ownerName" type="text" formControlName="ownerName" placeholder="Enter owner name" class="form-control">
+            @if (f.ownerName.touched && f.ownerName.invalid) {
+            <small class="text-danger">Owner name is required.</small>
+            }
+          </div>
+          <div class="form-field">
+            <label for="whatsappNumber">WhatsApp Number</label>
+            <input id="whatsappNumber" type="tel" formControlName="whatsappNumber" placeholder="+91 98765 43210" class="form-control">
+          </div>
+          <div class="form-field">
+            <label for="yearEstablished">Year of Establishment</label>
+            <input id="yearEstablished" type="number" formControlName="yearEstablished" placeholder="2018" class="form-control">
+          </div>
+          <div class="form-field">
+            <label for="phone">Customer Support Line</label>
+            <input id="phone" type="tel" formControlName="phone"
+              placeholder="+1 555 234 8901" class="form-control">
+            @if (f.phone.touched && f.phone.invalid) {
+            <small class="text-danger">Enter a valid phone number.</small>
+            }
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <aside class="store-preview-column">
+      <div class="live-preview-card">
+        <div class="preview-header">
+          <h3>Live Storefront Preview</h3>
+          <div class="preview-toggle">
+            <button type="button" [class.active]="previewDevice() === 'desktop'"
+              (click)="setPreviewDevice('desktop')">Desktop</button>
+            <button type="button" [class.active]="previewDevice() === 'mobile'"
+              (click)="setPreviewDevice('mobile')">Mobile</button>
+          </div>
+        </div>
+        <div class="storefront-preview"
+          [class.mobile-preview]="previewDevice() === 'mobile'">
+          <div class="preview-banner"><span>{{ previewName }}</span></div>
+          <div class="preview-content">
+            <div class="preview-store-row">
+              <div class="preview-avatar">{{ previewName.charAt(0).toUpperCase()
+                }}</div>
+              <div><h4>{{ previewName }}</h4><p>{{ selectedCategory()?.title
+                  }}</p></div>
+            </div>
+            <p class="preview-tagline">{{ previewTagline }}</p>
+            <p class="preview-description">{{ previewDescription }}</p>
+            <div class="featured-preview">
+              <h5>Featured Products</h5>
+              <div
+                class="preview-products"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="wizard-action-bar">
+    <div class="bottom-left-actions">
+      <button type="button" class="cancel-button"
+        (click)="cancelSetup()">Cancel</button>
+      <button type="button" class="btn save-draft-button"
+        (click)="saveDraft()">Save as Draft</button>
+    </div>
+    <div class="bottom-right-actions">
+      <button type="button" class="back-button" (click)="backToCategory()"><i
+          class="fa-solid fa-arrow-left"></i>Back</button>
+      <button type="button" class="continue-button"
+        (click)="continueToLocation()">Continue to Location &amp; Contact<i
+          class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #locationContactTemplate>
+
+  <!-- PAGE HEADING -->
+  <section class="heading-section">
+
+    <div class="heading-content">
+
+      <!-- <span class="step-label">
+        <i class="fa-solid fa-location-dot"></i>
+        STEP 3 OF 4
+      </span> -->
+
+      <h1>Where Is Your Store Located?</h1>
+
+      <p>
+        Provide your business location and official contact information
+        for customer invoices, shipping origin, and taxes.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- LOCATION GRID -->
+  <div class="location-grid">
+
+    <!-- LEFT SIDE -->
+    <div class="location-form-column">
+
+      <form [formGroup]="locationForm" novalidate>
+
+        <!-- ADDRESS CARD -->
+        <section class="wizard-panel">
+
+          <div class="panel-heading">
+
+            <div class="panel-icon">
+              <i class="fa-solid fa-building"></i>
+            </div>
+
+            <div>
+              <h2>Store Origin & Tax Jurisdiction</h2>
+              <p>
+                Set your business address for shipping and tax calculations.
+              </p>
+            </div>
+
+            <span class="required-badge">Required</span>
+
+          </div>
+
+          <!-- CURRENT LOCATION BUTTON -->
+          <div class="current-location-section">
+
+            <div class="current-location-content">
+
+              <div class="current-location-icon">
+                <i class="fa-solid fa-location-crosshairs"></i>
+              </div>
+
+              <div>
+                <h3>Use My Current Location</h3>
+
+                <p>
+                  Automatically detect your current GPS coordinates.
+                </p>
+              </div>
+
+            </div>
+
+            <button
+              type="button"
+              class="current-location-button"
+              [disabled]="isGettingLocation()"
+              (click)="getCurrentLocation()">
+
+              @if (isGettingLocation()) {
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              Detecting...
+              } @else {
+              <i class="fa-solid fa-location-dot"></i>
+              Detect Location
+              }
+
+            </button>
+
+          </div>
+
+          <!-- GPS SUCCESS -->
+          @if (locationSuccess()) {
+
+          <div class="location-message success" role="status">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            {{ locationSuccess() }}
+
+          </div>
+
+          }
+
+          <!-- GPS ERROR -->
+          @if (locationError()) {
+
+          <div class="location-message error" role="alert">
+
+            <i class="fa-solid fa-circle-exclamation"></i>
+
+            {{ locationError() }}
+
+          </div>
+
+          }
+
+          <!-- GPS COORDINATES -->
+          @if (gpsEnabled()) {
+
+          <div class="gps-coordinate-panel">
+
+            <div class="gps-header">
+
+              <span>
+                <i class="fa-solid fa-satellite-dish"></i>
+                Current GPS Coordinates
+              </span>
+
+              <button
+                type="button"
+                class="clear-gps-button"
+                (click)="clearGPSLocation()">
+
+                <i class="fa-solid fa-xmark"></i>
+                Clear GPS
+
+              </button>
+
+            </div>
+
+            <div class="gps-coordinate-grid">
+
+              <div>
+                <span>LATITUDE</span>
+                <strong>{{ latitude() | number:'1.4-6' }}°</strong>
+              </div>
+
+              <div>
+                <span>LONGITUDE</span>
+                <strong>{{ longitude() | number:'1.4-6' }}°</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+          }
+
+          <div class="form-divider">
+            <span>OR ENTER ADDRESS MANUALLY</span>
+          </div>
+
+          <!-- COUNTRY AND STATE -->
+          <div class="form-row">
+
+            <div class="form-field">
+
+              <label for="country">
+                Country <span class="required">*</span>
+              </label>
+
+              <select
+                id="country"
+                class="form-select"
+                formControlName="country">
+
+                <option value="India">India</option>
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="Germany">Germany</option>
+
+              </select>
+
+              @if (l.country.touched && l.country.invalid) {
+              <small class="text-danger">
+                Please select a country.
+              </small>
+              }
+
+            </div>
+
+            <div class="form-field">
+
+              <label for="state">
+                State / Province <span class="required">*</span>
+              </label>
+
+              <input
+                id="state"
+                type="text"
+                class="form-control"
+                formControlName="state"
+                placeholder="e.g. Gujarat">
+
+              @if (l.state.touched && l.state.invalid) {
+              <small class="text-danger">
+                State is required.
+              </small>
+              }
+
+            </div>
+
+          </div>
+
+          <!-- STREET ADDRESS -->
+          <div class="form-field">
+
+            <label for="address">
+              Street Address <span class="required">*</span>
+            </label>
+
+            <input
+              id="address"
+              type="text"
+              class="form-control"
+              formControlName="address"
+              placeholder="Enter your street address">
+
+            @if (l.address.touched && l.address.invalid) {
+            <small class="text-danger">
+              Please enter a valid street address.
+            </small>
+            }
+
+          </div>
+
+          <!-- APARTMENT -->
+          <div class="form-field">
+
+            <label for="apartment">
+              Apartment / Suite
+              <span class="optional-label">Optional</span>
+            </label>
+
+            <input
+              id="apartment"
+              type="text"
+              class="form-control"
+              formControlName="apartment"
+              placeholder="Apartment, suite, floor">
+
+          </div>
+
+          <!-- CITY AND POSTAL CODE -->
+          <div class="form-row">
+
+            <div class="form-field">
+
+              <label for="city">
+                City <span class="required">*</span>
+              </label>
+
+              <input
+                id="city"
+                type="text"
+                class="form-control"
+                formControlName="city"
+                placeholder="e.g. Ahmedabad">
+
+              @if (l.city.touched && l.city.invalid) {
+              <small class="text-danger">
+                City is required.
+              </small>
+              }
+
+            </div>
+
+            <div class="form-field">
+
+              <label for="postalCode">
+                ZIP / Postal Code <span class="required">*</span>
+              </label>
+
+              <input
+                id="postalCode"
+                type="text"
+                class="form-control"
+                formControlName="postalCode"
+                placeholder="Postal code">
+
+              @if (l.postalCode.touched && l.postalCode.invalid) {
+              <small class="text-danger">
+                Postal code is required.
+              </small>
+              }
+
+            </div>
+
+          </div>
+
+          <div class="form-field">
+            <label for="area">Area / Locality <span class="required">*</span></label>
+            <input id="area" type="text" class="form-control" formControlName="area" placeholder="Neighborhood or locality">
+            @if (l.area.touched && l.area.invalid) {
+            <small class="text-danger">Area / locality is required.</small>
+            }
+          </div>
+
+        </section>
+
+        <!-- CONTACT INFORMATION -->
+        <section class="wizard-panel">
+
+          <div class="panel-heading">
+
+            <div class="panel-icon">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+              <h2>Store Contact & Operations</h2>
+
+              <p>
+                Displayed on receipts, order slips, and customer emails.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- CONTACT PERSON -->
+          <div class="form-field">
+
+            <label for="contactPerson">
+              Contact Person <span class="required">*</span>
+            </label>
+
+            <input
+              id="contactPerson"
+              type="text"
+              class="form-control"
+              formControlName="contactPerson"
+              placeholder="Enter contact person's name">
+
+            @if (l.contactPerson.touched && l.contactPerson.invalid) {
+            <small class="text-danger">
+              Contact person is required.
+            </small>
+            }
+
+          </div>
+
+          <!-- PHONE -->
+          <div class="form-field">
+
+            <label for="contactPhone">
+              Contact Phone Number <span class="required">*</span>
+            </label>
+
+            <input
+              id="contactPhone"
+              type="tel"
+              class="form-control"
+              formControlName="contactPhone"
+              placeholder="+91 98765 43210">
+
+            @if (l.contactPhone.touched && l.contactPhone.invalid) {
+            <small class="text-danger">
+              Enter a valid phone number.
+            </small>
+            }
+
+          </div>
+
+        </section>
+
+        <section class="wizard-panel">
+          <h2>Business Details</h2>
+          <div class="form-field">
+            <label for="businessType">Business type *</label>
+            <select id="businessType" class="form-select" formControlName="businessType">
+              <option>Individual</option><option>Partnership</option><option>Company</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="businessRegistrationNumber">Business registration number</label>
+            <input id="businessRegistrationNumber" type="text" class="form-control" formControlName="businessRegistrationNumber" placeholder="Optional registration number">
+          </div>
+          <label class="fulfillment-option">
+            <input type="checkbox" formControlName="gstRegistered">
+            <span class="fulfillment-option-content"><strong>GST registered</strong><small>Enable if your business has GST registration.</small></span>
+          </label>
+          @if (l.gstRegistered.value) {
+          <div class="form-field">
+            <label for="gstNumber">GST number *</label>
+            <input id="gstNumber" type="text" class="form-control" formControlName="gstNumber" placeholder="Enter GST registration number">
+            @if (l.gstNumber.touched && l.gstNumber.invalid) {
+            <small class="text-danger">GST number is required.</small>
+            }
+          </div>
+          }
+        </section>
+
+        <!-- FULFILLMENT -->
+        <section class="wizard-panel fulfillment-panel">
+
+          <div class="panel-heading">
+
+            <div class="panel-icon">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+
+            <div>
+              <h2>Fulfillment Options</h2>
+
+              <p>
+                Select how customers can receive their orders.
+              </p>
+            </div>
+
+          </div>
+
+          <label class="fulfillment-option">
+
+            <input
+              type="checkbox"
+              formControlName="homeDelivery">
+
+            <span class="fulfillment-option-icon">
+              <i class="fa-solid fa-truck"></i>
+            </span>
+
+            <span class="fulfillment-option-content">
+              <strong>Home Delivery</strong>
+              <small>Deliver orders directly to customers.</small>
+            </span>
+
+          </label>
+
+          <label class="fulfillment-option">
+
+            <input
+              type="checkbox"
+              formControlName="storePickup">
+
+            <span class="fulfillment-option-icon">
+              <i class="fa-solid fa-store"></i>
+            </span>
+
+            <span class="fulfillment-option-content">
+              <strong>Store Pickup</strong>
+              <small>Allow customers to collect orders from your store.</small>
+            </span>
+
+          </label>
+
+        </section>
+
+      </form>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <aside class="location-preview-column">
+
+      <section class="wizard-panel location-help-panel">
+
+        <div class="panel-heading">
+
+          <div class="panel-icon">
+            <i class="fa-solid fa-circle-info"></i>
+          </div>
+
+          <div>
+            <h2>Why Do We Need This?</h2>
+          </div>
+
+        </div>
+
+        <p>
+          Your business address helps determine shipping origin,
+          delivery availability, tax jurisdiction, and your legal
+          return address.
+        </p>
+
+      </section>
+
+      <section class="wizard-panel location-summary-panel">
+
+        <h3>
+          <i class="fa-solid fa-shield-halved"></i>
+          Location Security
+        </h3>
+
+        <p>
+          Your location and contact information should be securely
+          stored and used only for your store operations.
+        </p>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+  <!-- ACTION BAR -->
+  <section class="wizard-action-bar">
+
+    <div class="bottom-left-actions">
+
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="cancelSetup()">
+
+        <i class="fa-solid fa-xmark"></i>
+        Cancel Setup
+
+      </button>
+
+      <button
+        type="button"
+        class="save-draft-button"
+        (click)="saveDraft()">
+
+        <i class="fa-solid fa-floppy-disk"></i>
+        Save as Draft
+
+      </button>
+
+    </div>
+
+    <div class="bottom-right-actions">
+
+      <button
+        type="button"
+        class="back-button"
+        (click)="backToStoreInfo()">
+
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+
+      </button>
+
+      <button
+        type="button"
+        class="continue-button"
+        (click)="continueToReview()">
+
+        Review & Submit
+        <i class="fa-solid fa-arrow-right"></i>
+
+      </button>
+
+    </div>
+
+  </section>
+
+</ng-template>
+
+<!-- OLD TEMPLATES FOR 7-STEP WIZARD - NOW MOVED TO SHOP CONFIGURATION PAGE -->
+<!--
+<ng-template #categoryDetailsTemplate>
+  <section class="heading-section">
+    <div class="heading-content">
+      <h1>{{ selectedCategory()?.title }} Shop Details</h1>
+      <p>Complete only the fields that apply to this shop category.</p>
+    </div>
+  </section>
+
+  <form [formGroup]="categoryForm" novalidate>
+    <section class="wizard-panel">
+      <div class="dynamic-category-grid">
+        @if (activeCategoryConfig(); as config) {
+          @for (field of config.fields; track field.key) {
+            @if (isCategoryFieldVisible(field)) {
+              <div class="form-field">
+                <label [for]="field.key">
+                  {{ field.label }}
+                  @if (field.required) { <span class="required">*</span> }
+                </label>
+
+                @switch (field.type) {
+                  @case ('textarea') {
+                    <textarea [id]="field.key" rows="3" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''"></textarea>
+                  }
+                  @case ('number') {
+                    <input [id]="field.key" type="number" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+                  }
+                  @case ('email') {
+                    <input [id]="field.key" type="email" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+                  }
+                  @case ('tel') {
+                    <input [id]="field.key" type="tel" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+                  }
+                  @case ('select') {
+                    <select [id]="field.key" class="form-select" [formControlName]="field.key">
+                      <option value="">Select {{ field.label.toLowerCase() }}</option>
+                      @for (option of field.options ?? []; track option) {
+                        <option [value]="option">{{ option }}</option>
+                      }
+                    </select>
+                  }
+                  @case ('radio') {
+                    <div class="dynamic-radio-group">
+                      @for (option of field.options ?? []; track option) {
+                        <label class="dynamic-radio-option">
+                          <input type="radio" [formControlName]="field.key" [value]="option">
+                          <span>{{ option }}</span>
+                        </label>
+                      }
+                    </div>
+                  }
+                  @case ('multiselect') {
+                    <div class="dynamic-option-grid">
+                      @for (option of field.options ?? []; track option) {
+                        <label class="dynamic-option">
+                          <input type="checkbox" [checked]="isCategoryOptionSelected(field, option)" (change)="toggleCategoryOption(field, option)">
+                          <span>{{ option }}</span>
+                        </label>
+                      }
+                    </div>
+                  }
+                  @case ('toggle') {
+                    <label class="payment-switch">
+                      <input type="checkbox" [formControlName]="field.key">
+                      <span class="payment-switch-slider"></span>
+                    </label>
+                  }
+                  @default {
+                    <input [id]="field.key" type="text" class="form-control" [formControlName]="field.key" [placeholder]="field.placeholder ?? ''">
+                  }
+                }
+
+                @if (field.helpText) { <small class="text-muted">{{ field.helpText }}</small> }
+                @if (categoryForm.controls[field.key].touched && categoryForm.controls[field.key].invalid) {
+                  <small class="text-danger">{{ field.label }} is required.</small>
+                }
+              </div>
+            }
+          } @empty {
+            <p>No category-specific fields are configured.</p>
+          }
+        }
+      </div>
+    </section>
+  </form>
+
+  <section class="wizard-action-bar">
+    <div class="bottom-left-actions">
+      <button type="button" class="cancel-button" (click)="cancelSetup()">Cancel Setup</button>
+      <button type="button" class="save-draft-button" (click)="saveDraft()">Save as Draft</button>
+    </div>
+    <div class="bottom-right-actions">
+      <button type="button" class="back-button" (click)="backToLocation()"><i class="fa-solid fa-arrow-left"></i>Back</button>
+      <button type="button" class="continue-button" (click)="continueToCategoryDetails()">Continue to Images &amp; Documents<i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </section>
+</ng-template>
+-->
+
+<!--
+<ng-template #documentsTemplate>
+  <section class="heading-section">
+    <div class="heading-content">
+      <h1>Shop Images &amp; Documents</h1>
+      <p>Upload your logo, storefront, gallery and applicable business documents.</p>
+    </div>
+  </section>
+
+  <div class="documents-grid">
+    <section class="wizard-panel">
+      <h2>Shop Images</h2>
+      <div class="document-upload-grid">
+        <label class="document-upload-card">
+          <i class="fa-solid fa-image"></i>
+          <strong>Shop Logo</strong>
+          @if (logoFileName()) { <span>{{ logoFileName() }}</span> } @else { <span>PNG, JPG or WebP · Max 5 MB</span> }
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" (change)="onDocumentSelected($event, 'logo')">
+          @if (logoPreview()) { <img [src]="logoPreview()" alt="Shop logo preview"> }
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-panorama"></i>
+          <strong>Cover Image</strong>
+          @if (coverFileName()) { <span>{{ coverFileName() }}</span> } @else { <span>PNG, JPG or WebP · Max 5 MB</span> }
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" (change)="onDocumentSelected($event, 'coverImage')">
+          @if (coverPreview()) { <img [src]="coverPreview()" alt="Cover image preview"> }
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-images"></i>
+          <strong>Gallery Images</strong>
+          @if (galleryFileNames().length) { <span>{{ galleryFileNames().length }} image(s) selected</span> } @else { <span>Up to 8 images</span> }
+          <input type="file" accept=".jpg,.jpeg,.png,.webp" multiple (change)="onGallerySelected($event)">
+        </label>
+      </div>
+      @if (galleryPreview().length) {
+        <div class="gallery-preview">
+          @for (preview of galleryPreview(); track $index) { <img [src]="preview" alt="Shop gallery preview"> }
+        </div>
+      }
+    </section>
+
+    <section class="wizard-panel">
+      <h2>Business Documents</h2>
+      <div class="document-upload-grid">
+        <label class="document-upload-card">
+          <i class="fa-solid fa-file-lines"></i>
+          <strong>GST Certificate</strong>
+          <span>PDF, JPG or PNG · Optional</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'gstCertificate')">
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-file-shield"></i>
+          <strong>Business License</strong>
+          <span>PDF, JPG or PNG · Optional</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'businessLicense')">
+        </label>
+        <label class="document-upload-card">
+          <i class="fa-solid fa-store"></i>
+          <strong>Storefront Photo</strong>
+          <span>JPG or PNG · Optional</span>
+          <input type="file" accept=".jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'shopPhoto')">
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <section class="wizard-action-bar">
+    <div class="bottom-left-actions">
+      <button type="button" class="cancel-button" (click)="cancelSetup()">Cancel Setup</button>
+      <button type="button" class="save-draft-button" (click)="saveDraft()">Save as Draft</button>
+    </div>
+    <div class="bottom-right-actions">
+      <button type="button" class="back-button" (click)="backToCategoryDetails()"><i class="fa-solid fa-arrow-left"></i>Back</button>
+      <button type="button" class="continue-button" (click)="continueToOperations()">Continue to Operations &amp; Payments<i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </section>
+</ng-template>
+-->
+
+<!--
+<ng-template #operationsPaymentTemplate>
+
+  <section class="heading-section">
+    <div class="heading-content">
+      <h1>Shop Operations &amp; Payments</h1>
+      <p>
+        Configure business hours, service availability and accepted payment methods.
+      </p>
+    </div>
+  </section>
+
+  <div class="payment-grid">
+
+    <div class="payment-form-column">
+
+      <section class="wizard-panel">
+        <div class="panel-heading">
+          <div class="panel-icon"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <h2>Shop Operations</h2>
+            <p>Set opening hours and service availability.</p>
+          </div>
+        </div>
+
+        <form [formGroup]="operationsForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="openingTime">Opening time *</label>
+              <input id="openingTime" type="time" class="form-control" formControlName="openingTime">
+            </div>
+            <div class="form-field">
+              <label for="closingTime">Closing time *</label>
+              <input id="closingTime" type="time" class="form-control" formControlName="closingTime">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="weeklyHoliday">Weekly holiday</label>
+            <select id="weeklyHoliday" class="form-select" formControlName="weeklyHoliday">
+              <option>Sunday</option><option>Monday</option><option>Tuesday</option>
+              <option>Wednesday</option><option>Thursday</option><option>Friday</option>
+              <option>Saturday</option><option>No fixed holiday</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="serviceAreas">Service areas *</label>
+            <textarea id="serviceAreas" rows="2" class="form-control" formControlName="serviceAreas" placeholder="Neighborhoods, cities or PIN codes"></textarea>
+            @if (operationsForm.controls.serviceAreas.touched && operationsForm.controls.serviceAreas.invalid) {
+              <small class="text-danger">Enter at least one service area.</small>
+            }
+          </div>
+          <div class="fulfillment-panel">
+            <div class="form-check"><input id="onlineOrdering" type="checkbox" class="form-check-input" formControlName="onlineOrdering"><label class="form-check-label" for="onlineOrdering">Online ordering</label></div>
+            <div class="form-check"><input id="operationsHomeDelivery" type="checkbox" class="form-check-input" formControlName="homeDelivery"><label class="form-check-label" for="operationsHomeDelivery">Home delivery</label></div>
+            <div class="form-check"><input id="pickupAvailable" type="checkbox" class="form-check-input" formControlName="pickupAvailable"><label class="form-check-label" for="pickupAvailable">Customer pickup</label></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="wizard-panel">
+
+        <div class="panel-heading">
+          <div class="panel-icon">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+
+          <div>
+            <h2>In-Store & Online Payment Methods</h2>
+            <p>Choose the payment options available at checkout.</p>
+          </div>
+
+          <span class="required-badge">
+            {{ paymentCount }} of 4 enabled
+          </span>
+        </div>
+
+        <form [formGroup]="paymentForm">
+
+          <div class="payment-method-grid">
+
+            @for (method of paymentMethods; track method.id) {
+
+            <label
+              class="payment-method-card"
+              [class.payment-selected]="paymentForm.get(method.id)?.value">
+
+              <div class="payment-method-header">
+
+                <div class="payment-method-info">
+
+                  <div class="payment-method-icon">
+                    <i [class]="method.icon" aria-hidden="true"></i>
+                  </div>
+
+                  <div>
+                    <h3>{{ method.title }}</h3>
+                    <span>{{ method.subtitle }}</span>
+                  </div>
+
+                </div>
+
+                <input
+                  type="checkbox"
+                  class="payment-checkbox"
+                  [formControlName]="method.id"
+                  [attr.aria-label]="'Enable ' + method.title">
+
+              </div>
+
+              <p>{{ method.description }}</p>
+
+            </label>
+
+            }
+
+          </div>
+
+          @if (paymentError()) {
+          <div class="payment-error" role="alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            {{ paymentError() }}
+          </div>
+          }
+
+        </form>
+
+      </section>
+
+      <section class="wizard-panel">
+
+        <div class="panel-heading">
+
+          <div class="panel-icon">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+
+          <div>
+            <h2>Payment Preferences</h2>
+            <p>Configure currency and checkout preferences.</p>
+          </div>
+
+        </div>
+
+        <form [formGroup]="paymentForm">
+
+          <div class="payment-preference-row">
+
+            <div>
+              <label for="paymentCurrency">Default Currency</label>
+              <p>
+                Primary currency displayed on product prices and receipts.
+              </p>
+            </div>
+
+            <select
+              id="paymentCurrency"
+              class="form-select payment-currency-select"
+              formControlName="currency">
+
+              <option value="INR">INR (₹) - Indian Rupee</option>
+              <option value="USD">USD ($) - US Dollar</option>
+              <option value="EUR">EUR (€) - Euro</option>
+              <option value="GBP">GBP (£) - British Pound</option>
+
+            </select>
+
+          </div>
+
+          <div class="payment-preference-row">
+
+            <div>
+              <strong>Generate In-Store QR Code</strong>
+              <p>
+                Automatically create a printable counter QR for UPI payments.
+              </p>
+            </div>
+
+            <label class="payment-switch">
+              <input type="checkbox" formControlName="generateQr">
+              <span class="payment-switch-slider"></span>
+            </label>
+
+          </div>
+
+          <div class="payment-preference-row">
+
+            <div>
+              <strong>Send Digital Receipts</strong>
+              <p>
+                Deliver transaction receipts via SMS or email.
+              </p>
+            </div>
+
+            <label class="payment-switch">
+              <input type="checkbox" formControlName="digitalReceipts">
+              <span class="payment-switch-slider"></span>
+            </label>
+
+          </div>
+
+        </form>
+
+      </section>
+
+    </div>
+
+    <aside class="payment-preview-column">
+
+      <section class="wizard-panel checkout-preview-panel">
+
+        <div class="checkout-preview-heading">
+          <h2>Checkout Payment Preview</h2>
+
+          <span class="available-badge">
+            {{ paymentCount }} active
+          </span>
+        </div>
+
+        <div class="checkout-preview">
+
+          <div class="checkout-browser">
+            <div class="browser-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <small>storeforge.shop/checkout</small>
+          </div>
+
+          <div class="checkout-total">
+            <span>Sample Order Total</span>
+            <strong>{{ previewTotal }}</strong>
+          </div>
+
+          <p class="checkout-label">Select payment method</p>
+
+          <div class="checkout-method-list">
+
+            @for (method of activePaymentMethods; track method.id) {
+
+            <div class="checkout-method">
+
+              <div>
+                <i [class]="method.icon"></i>
+                <span>{{ method.title }}</span>
+              </div>
+
+              <i class="fa-solid fa-circle-check selected-payment-icon"></i>
+
+            </div>
+
+            } @empty {
+
+            <div class="empty-payment-preview">
+              <i class="fa-solid fa-wallet"></i>
+              <p>No payment methods selected.</p>
+              <small>Enable at least one payment method.</small>
+            </div>
+
+            }
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="wizard-panel payment-security-panel">
+
+        <div class="panel-heading">
+          <div class="panel-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+
+          <div>
+            <h2>Secure & Instant</h2>
+          </div>
+        </div>
+
+        <p>
+          Payment processing will be handled through your configured
+          payment gateway. You can configure gateway credentials
+          from your Store Dashboard.
+        </p>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+  <section class="wizard-action-bar">
+
+    <div class="bottom-left-actions">
+
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="cancelSetup()">
+
+        <i class="fa-solid fa-xmark"></i>
+        Cancel Setup
+
+      </button>
+
+      <button
+        type="button"
+        class="save-draft-button"
+        (click)="saveDraft()">
+
+        <i class="fa-solid fa-floppy-disk"></i>
+        Save as Draft
+
+      </button>
+
+    </div>
+
+    <div class="bottom-right-actions">
+
+      <button
+        type="button"
+        class="back-button"
+        (click)="backToDocuments()">
+
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+
+      </button>
+
+      <button
+        type="button"
+        class="continue-button"
+        [disabled]="paymentCount === 0"
+        (click)="continueToReview()">
+
+        Continue to Review
+        <i class="fa-solid fa-arrow-right"></i>
+
+      </button>
+
+    </div>
+
+  </section>
+
+</ng-template>
+-->
+
+<ng-template #reviewLaunchTemplate>
+
+  <!-- HEADING -->
+  <section class="heading-section">
+
+    <div class="heading-content">
+
+      <!-- <span class="step-label">
+        <i class="fa-solid fa-circle-check"></i>
+        STEP 4 OF 4
+      </span> -->
+
+      <h1>Review Your Store</h1>
+
+      <p>
+        Review your store details, location, and contact information
+        before completing registration.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- SUCCESS MESSAGE -->
+  @if (submitSuccess()) {
+
+  <div class="submit-alert success" role="status">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    {{ submitSuccess() }}
+
+  </div>
+
+  }
+
+  <!-- ERROR MESSAGE -->
+  @if (submitError()) {
+
+  <div class="submit-alert error" role="alert">
+
+    <i class="fa-solid fa-circle-exclamation"></i>
+
+    {{ submitError() }}
+
+  </div>
+
+  }
+
+  <!-- REVIEW GRID -->
+  <div class="review-grid">
+
+    <div class="review-sections">
+
+      <!-- CATEGORY -->
+      <section class="wizard-panel review-panel">
+
+        <div class="review-panel-header">
+
+          <div>
+            <h2>
+              <i class="fa-solid fa-layer-group"></i>
+              Store Category
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            class="edit-button"
+            (click)="goToStep(1)">
+
+            <i class="fa-solid fa-pen"></i>
+            Edit
+
+          </button>
+
+        </div>
+
+        @if (selectedCategory(); as category) {
+
+        <div class="review-category">
+
+          <div class="review-category-icon">
+            <i [class]="category.icon"></i>
+          </div>
+
+          <div>
+            <h3>{{ category.title }}</h3>
+            <p>{{ category.description }}</p>
+          </div>
+
+        </div>
+
+        } @else {
+
+        <p>No category selected.</p>
+
+        }
+
+      </section>
+
+      <!-- STORE INFORMATION -->
+      <section class="wizard-panel review-panel">
+
+        <div class="review-panel-header">
+
+          <h2>
+            <i class="fa-solid fa-store"></i>
+            Store Information
+          </h2>
+
+          <button
+            type="button"
+            class="edit-button"
+            (click)="goToStep(2)">
+
+            <i class="fa-solid fa-pen"></i>
+            Edit
+
+          </button>
+
+        </div>
+
+        <dl>
+
+          <div>
+            <dt>Store Name</dt>
+            <dd>{{ f.storeName.value || 'N/A' }}</dd>
+          </div>
+
+          <div>
+            <dt>Tagline</dt>
+            <dd>{{ f.tagline.value || 'N/A' }}</dd>
+          </div>
+
+          <div>
+            <dt>Store URL</dt>
+            <dd>storeforge.shop/{{ f.storeUrl.value }}</dd>
+          </div>
+
+          <div>
+            <dt>Description</dt>
+            <dd>{{ f.description.value || 'N/A' }}</dd>
+          </div>
+
+          <div>
+            <dt>Business Email</dt>
+            <dd>{{ f.businessEmail.value || 'N/A' }}</dd>
+          </div>
+
+          <div>
+            <dt>Business Phone</dt>
+            <dd>{{ f.phone.value || 'N/A' }}</dd>
+          </div>
+
+        </dl>
+
+      </section>
+
+      <!-- LOCATION INFORMATION -->
+      <section class="wizard-panel review-panel">
+
+        <div class="review-panel-header">
+
+          <h2>
+            <i class="fa-solid fa-location-dot"></i>
+            Location & Contact
+          </h2>
+
+          <button
+            type="button"
+            class="edit-button"
+            (click)="goToStep(3)">
+
+            <i class="fa-solid fa-pen"></i>
+            Edit
+
+          </button>
+
+        </div>
+
+        <dl>
+
+          <div>
+            <dt>Street Address</dt>
+            <dd>
+              {{ l.address.value || 'N/A' }}
+              {{ l.apartment.value ? ', ' + l.apartment.value : '' }}
+            </dd>
+          </div>
+
+          <div>
+            <dt>City</dt>
+            <dd>{{ l.city.value || 'N/A' }}</dd>
+          </div>
+
+          <div>
+            <dt>State / Province</dt>
+            <dd>{{ l.state.value || 'N/A' }}</dd>
+          </div>
+
+          <div>
+            <dt>Postal Code</dt>
+            <dd>{{ l.postalCode.value || 'N/A' }}</dd>
+          </div>
+
+          <div>
+            <dt>Country</dt>
+            <dd>{{ l.country.value || 'N/A' }}</dd>
+          </div>
+
+          <div>
+            <dt>Contact Person</dt>
+            <dd>{{ l.contactPerson.value || 'N/A' }}</dd>
+          </div>
+
+          <div>
+            <dt>Contact Phone</dt>
+            <dd>{{ l.contactPhone.value || 'N/A' }}</dd>
+          </div>
+
+          <div>
+            <dt>Home Delivery</dt>
+            <dd>
+              {{ l.homeDelivery.value ? 'Enabled' : 'Disabled' }}
+            </dd>
+          </div>
+
+          <div>
+            <dt>Store Pickup</dt>
+            <dd>
+              {{ l.storePickup.value ? 'Enabled' : 'Disabled' }}
+            </dd>
+          </div>
+
+          <div>
+            <dt>GPS Location</dt>
+            <dd>
+              @if (gpsEnabled()) {
+              {{ latitude() | number:'1.4-6' }},
+              {{ longitude() | number:'1.4-6' }}
+              } @else {
+              Manual Address
+              }
+            </dd>
+          </div>
+
+        </dl>
+
+      </section>
+
+      <!-- OLD REVIEW SECTIONS MOVED TO SHOP CONFIGURATION PAGE -->
+      <!--
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header">
+          <h2><i class="fa-solid fa-sliders"></i>Category Details</h2>
+          <button type="button" class="edit-button" (click)="goToStep(4)">Edit</button>
+        </div>
+        <dl>
+          @for (entry of categoryForm.getRawValue() | keyvalue; track entry.key) {
+          <div>
+            <dt>{{ entry.key }}</dt>
+            <dd>{{ displayCategoryValue(entry.value) }}</dd>
+          </div>
+          }
+        </dl>
+      </section>
+
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header">
+          <h2><i class="fa-solid fa-clock"></i>Operations</h2>
+          <button type="button" class="edit-button" (click)="goToStep(6)">Edit</button>
+        </div>
+        <dl>
+          <div><dt>Opening / Closing</dt><dd>{{ operationsForm.controls.openingTime.value }} – {{ operationsForm.controls.closingTime.value }}</dd></div>
+          <div><dt>Weekly Holiday</dt><dd>{{ operationsForm.controls.weeklyHoliday.value }}</dd></div>
+          <div><dt>Service Areas</dt><dd>{{ operationsForm.controls.serviceAreas.value }}</dd></div>
+          <div><dt>Online Ordering</dt><dd>{{ operationsForm.controls.onlineOrdering.value ? 'Enabled' : 'Disabled' }}</dd></div>
+          <div><dt>Home Delivery</dt><dd>{{ operationsForm.controls.homeDelivery.value ? 'Enabled' : 'Disabled' }}</dd></div>
+          <div><dt>Pickup</dt><dd>{{ operationsForm.controls.pickupAvailable.value ? 'Enabled' : 'Disabled' }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header">
+          <h2><i class="fa-solid fa-images"></i>Images &amp; Documents</h2>
+          <button type="button" class="edit-button" (click)="goToStep(5)">Edit</button>
+        </div>
+        <dl>
+          <div><dt>Logo</dt><dd>{{ logoFileName() || 'Not uploaded' }}</dd></div>
+          <div><dt>Cover Image</dt><dd>{{ coverFileName() || 'Not uploaded' }}</dd></div>
+          <div><dt>Gallery Images</dt><dd>{{ galleryFileNames().length ? galleryFileNames().length + ' selected' : 'Not uploaded' }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header">
+          <h2><i class="fa-solid fa-credit-card"></i>Payment Methods</h2>
+          <button type="button" class="edit-button" (click)="goToStep(4)">Edit</button>
+        </div>
+        <dl>
+          <div>
+            <dt>Enabled Payment Methods</dt>
+            <dd>
+              @if (activePaymentMethods.length > 0) {
+                {{ enabledPaymentTitles }}
+              } @else {
+                No payment methods selected
+              }
+            </dd>
+          </div>
+          <div>
+            <dt>Default Currency</dt>
+            <dd>{{ paymentForm.controls.currency.value }}</dd>
+          </div>
+          <div>
+            <dt>Generate In-Store QR</dt>
+            <dd>{{ paymentForm.controls.generateQr.value ? 'Enabled' : 'Disabled' }}</dd>
+          </div>
+          <div>
+            <dt>Digital Receipts</dt>
+            <dd>{{ paymentForm.controls.digitalReceipts.value ? 'Enabled' : 'Disabled' }}</dd>
+          </div>
+        </dl>
+      </section>
+      -->
+
+      <!-- MESSAGE ABOUT SHOP CONFIGURATION -->
+      <section class="wizard-panel review-panel">
+        <div class="review-panel-header">
+          <h2><i class="fa-solid fa-cog"></i>Shop Configuration</h2>
+        </div>
+        <p style="margin: 0; color: #666;">
+          After registration, you can complete your shop configuration from the seller dashboard. This includes:
+        </p>
+        <ul style="margin-top: 10px; padding-left: 20px; color: #666;">
+          <li>Category-specific details</li>
+          <li>Shop images and documents</li>
+          <li>Business operations and service areas</li>
+          <li>Payment settings</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- RIGHT SUMMARY -->
+    <aside class="launch-summary">
+
+      <div class="launch-summary-icon">
+        <i class="fa-solid fa-rocket"></i>
+      </div>
+
+      <h2>Launch Summary</h2>
+
+      <h3>{{ f.storeName.value || 'My Online Store' }}</h3>
+
+      <p>
+        {{ f.tagline.value || 'Your online store is almost ready.' }}
+      </p>
+
+      <div class="launch-checklist">
+
+        <div>
+          <i class="fa-solid fa-circle-check"></i>
+          Store Category
+        </div>
+
+        <div>
+          <i class="fa-solid fa-circle-check"></i>
+          Store Information
+        </div>
+
+        <div>
+          <i class="fa-solid fa-circle-check"></i>
+          Location & Contact
+        </div>
+
+      </div>
+
+      <div class="launch-ready">
+
+        @if (
+        selectedCategory() &&
+        storeForm.valid &&
+        locationForm.valid
+        ) {
+
+        <i class="fa-solid fa-circle-check"></i>
+        Ready for submission
+
+        } @else {
+
+        <i class="fa-solid fa-circle-exclamation"></i>
+        Complete required fields
+
+        }
+
+      </div>
+
+      <p class="launch-security">
+        <i class="fa-solid fa-lock"></i>
+        Your information is ready to be submitted securely.
+      </p>
+
+    </aside>
+
+  </div>
+
+  <!-- ACTION BAR -->
+  <section class="wizard-action-bar">
+
+    <div class="bottom-left-actions">
+
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="cancelSetup()">
+
+        <i class="fa-solid fa-xmark"></i>
+        Cancel Setup
+
+      </button>
+
+      <button
+        type="button"
+        class="save-draft-button"
+        (click)="saveDraft()">
+
+        <i class="fa-solid fa-floppy-disk"></i>
+        Save Draft
+
+      </button>
+
+    </div>
+
+    <div class="bottom-right-actions">
+
+      <button
+        type="button"
+        class="back-button"
+        (click)="backToPayment()">
+
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+
+      </button>
+
+      <button
+        type="button"
+        class="launch-button"
+        [disabled]="
+          isSubmitting() ||
+          isSubmitted() ||
+          !selectedCategory() ||
+          storeForm.invalid ||
+          locationForm.invalid
+        "
+        (click)="submitRegistration()">
+
+        @if (isSubmitting()) {
+
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Submitting...
+
+        } @else if (isSubmitted()) {
+
+        <i class="fa-solid fa-check"></i>
+        Submitted
+
+        } @else {
+
+        <i class="fa-solid fa-rocket"></i>
+        Launch My Store
+
+        }
+
+      </button>
+
+    </div>
+
+  </section>
+
+</ng-template>

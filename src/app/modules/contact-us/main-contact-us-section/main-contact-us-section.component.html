@@ -1,4 +1,5 @@
-<div class="container">
+<main class="contact-page">
+<div class="container py-5">
     <app-breadcumb class="eshop-spaceT-50">
     </app-breadcumb>
 
@@ -6,28 +7,87 @@
         <div class="row form-group flex-wrap bg-transparent">
             <div class="col-lg-6 col-12">
                 <div class="map-box">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29809.743455939908!2d72.9247353121313!3d20.943761544213903!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be0f795909b2c77%3A0x1494cfa5f558f3dd!2sNavsari%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1731061413222!5m2!1sen!2sin"
+                    <iframe title="eMyshop location map"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29809.743455939908!2d72.9247353121313!3d20.943761544213903!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be0f795909b2c77%3A0x1494cfa5f558f3dd!2sNavsari%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1731061413222!5m2!1sen!2sin"
                         width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
             <div class="col-lg-6 col-12 mt-4 align-self-center">
-                <app-section-title></app-section-title>
-                <form class="mt-4">
+                <app-section-title
+                    [titleType]="'WithRadius'"
+                    [TitleName]="'Contact Us'"
+                    [Description]="'Tell us how we can help with your order, delivery, return, or account.'"
+                    [Badge]="'Customer support'">
+                </app-section-title>
+                <div class="contact-details" aria-label="Contact information">
+                    <div>
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span><strong>Email</strong>support&#64;emyshop.com</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <span><strong>Phone</strong>1-800-EMY-SHOP</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                        <span><strong>Hours</strong>Monday–Saturday, 9 AM–6 PM</span>
+                    </div>
+                </div>
+                <form class="mt-4" [formGroup]="contactForm"
+                      (ngSubmit)="submitContact()" novalidate>
                     <div class="mb-3">
-                        <label for="Name" class="form-label">Name</label>
-                        <input type="text" id="Name" class="form-control">
+                        <label for="contact-name" class="form-label">Name</label>
+                        <input type="text" id="contact-name" class="form-control"
+                               formControlName="name"
+                               [attr.aria-invalid]="contactForm.controls.name.touched &&
+                                 contactForm.controls.name.invalid"
+                               aria-describedby="contact-name-error">
+                        @if (contactForm.controls.name.touched &&
+                          contactForm.controls.name.invalid) {
+                          <small id="contact-name-error" class="text-danger">
+                            Enter your name.
+                          </small>
+                        }
                     </div>
                     <div class="mb-3">
-                        <label for="Name" class="form-label">Email </label>
-                        <input type="email" id="Name" class="form-control">
+                        <label for="contact-email" class="form-label">Email</label>
+                        <input type="email" id="contact-email" class="form-control"
+                               formControlName="email"
+                               [attr.aria-invalid]="contactForm.controls.email.touched &&
+                                 contactForm.controls.email.invalid"
+                               aria-describedby="contact-email-error">
+                        @if (contactForm.controls.email.touched &&
+                          contactForm.controls.email.invalid) {
+                          <small id="contact-email-error" class="text-danger">
+                            Enter a valid email address.
+                          </small>
+                        }
                     </div>
                     <div class="mb-5">
-                        <label for="message" class="form-label">Message</label>
-                        <textarea id="Message" class="form-control"></textarea>
+                        <label for="contact-message" class="form-label">Message</label>
+                        <textarea id="contact-message" class="form-control"
+                                  rows="5" formControlName="message"
+                                  [attr.aria-invalid]="contactForm.controls.message.touched &&
+                                    contactForm.controls.message.invalid"
+                                  aria-describedby="contact-message-error"></textarea>
+                        @if (contactForm.controls.message.touched &&
+                          contactForm.controls.message.invalid) {
+                          <small id="contact-message-error" class="text-danger">
+                            Enter a message.
+                          </small>
+                        }
                     </div>
-                    <app-button buttonName="asBtnPrimary" buttonText="Contact Us"></app-button>
+                    <app-button buttonName="asBtnPrimary"
+                                buttonText="Contact Us"
+                                buttonType="submit"></app-button>
+                    @if (submissionStatus()) {
+                      <p class="contact-status" role="status" aria-live="polite">
+                        {{ submissionStatus() }}
+                      </p>
+                    }
                 </form>
             </div>
         </div>
     </section>
 </div>
+</main>

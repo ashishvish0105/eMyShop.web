@@ -9,7 +9,7 @@
               <span>eMy</span><span>Shop</span>
             </a>
             <span class="emy-footer__platform">
-              <span class="emy-footer__live-dot"></span>
+              <span class="emy-footer__live-dot" aria-hidden="true"></span>
               Neighborhood Platform
             </span>
           </div>
@@ -22,30 +22,13 @@
           <div class="emy-footer__social">
             <span class="emy-footer__eyebrow">Connect With eMyshop</span>
             <div class="d-flex flex-wrap gap-2">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
-                 aria-label="Follow eMyshop on Facebook" class="emy-footer__social-link">
-                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-              </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-                 aria-label="Follow eMyshop on Instagram" class="emy-footer__social-link">
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-              </a>
-              <a href="https://x.com" target="_blank" rel="noopener noreferrer"
-                 aria-label="Follow eMyshop on X" class="emy-footer__social-link">
-                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
-                 aria-label="Follow eMyshop on LinkedIn" class="emy-footer__social-link">
-                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
-              </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
-                 aria-label="Follow eMyshop on YouTube" class="emy-footer__social-link">
-                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-              </a>
-              <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer"
-                 aria-label="Follow eMyshop on Pinterest" class="emy-footer__social-link">
-                <i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>
-              </a>
+              @for (social of socialLinks; track social.url) {
+                <a [href]="social.url" target="_blank" rel="noopener noreferrer"
+                   [attr.aria-label]="'Follow eMyshop on ' + social.name"
+                   class="emy-footer__social-link">
+                  <i [class]="social.icon" aria-hidden="true"></i>
+                </a>
+              }
             </div>
           </div>
         </div>
@@ -82,17 +65,17 @@
                   {{ section.title }}
                 </h2>
                 <button class="emy-footer__section-toggle" type="button"
-                        [attr.aria-expanded]="activeAccordion === section.id"
+                        [attr.aria-expanded]="activeAccordion() === section.id"
                         [attr.aria-controls]="'footer-' + section.id + '-links'"
                         [attr.aria-label]="'Toggle ' + section.title + ' navigation'"
-                        [class.is-open]="activeAccordion === section.id"
+                        [class.is-open]="activeAccordion() === section.id"
                         (click)="toggleAccordion(section.id)">
                   <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </button>
               </div>
               <ul class="emy-footer__links"
                   [class.emy-footer__links--chevron]="section.chevron"
-                  [class.is-open]="activeAccordion === section.id"
+                  [class.is-open]="activeAccordion() === section.id"
                   [id]="'footer-' + section.id + '-links'">
                 @for (link of section.links; track link.route) {
                   <li>
@@ -145,11 +128,11 @@
                 <i class="fa-solid fa-shield-halved me-1" aria-hidden="true"></i>
                 We respect your privacy. Unsubscribe anytime.
               </p>
-              @if (newsletterFeedback) {
+              @if (newsletterFeedback()) {
                 <p class="emy-footer__feedback"
-                   [class.emy-footer__feedback--success]="newsletterFeedbackType === 'success'"
-                   [class.emy-footer__feedback--error]="newsletterFeedbackType === 'error'"
-                   role="status" aria-live="polite">{{ newsletterFeedback }}</p>
+                   [class.emy-footer__feedback--success]="newsletterFeedbackType() === 'success'"
+                   [class.emy-footer__feedback--error]="newsletterFeedbackType() === 'error'"
+                   role="status" aria-live="polite">{{ newsletterFeedback() }}</p>
               }
             </form>
 
@@ -172,39 +155,19 @@
   <section class="emy-footer__trust">
     <div class="container">
       <div class="row gy-4">
-        <div class="col-md-4">
-          <div class="emy-footer__trust-item">
-            <div class="emy-footer__trust-icon" aria-hidden="true">
-              <i class="fa-solid fa-bag-shopping"></i>
-            </div>
-            <div>
-              <h3>Easy Shopping</h3>
-              <p>Simple and convenient shopping experience.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="emy-footer__trust-item">
-            <div class="emy-footer__trust-icon" aria-hidden="true">
-              <i class="fa-solid fa-headset"></i>
-            </div>
-            <div>
-              <h3>Customer Support</h3>
-              <p>We're here whenever you need assistance.</p>
+        @for (benefit of trustBenefits; track benefit.title) {
+          <div class="col-md-4">
+            <div class="emy-footer__trust-item">
+              <div class="emy-footer__trust-icon" aria-hidden="true">
+                <i [class]="benefit.icon" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3>{{ benefit.title }}</h3>
+                <p>{{ benefit.description }}</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="col-md-4">
-          <div class="emy-footer__trust-item">
-            <div class="emy-footer__trust-icon" aria-hidden="true">
-              <i class="fa-solid fa-tags"></i>
-            </div>
-            <div>
-              <h3>Exclusive Offers</h3>
-              <p>Discover exciting deals and special offers.</p>
-            </div>
-          </div>
-        </div>
+        }
       </div>
     </div>
   </section>
@@ -218,9 +181,9 @@
         </div>
         <div class="col-md-5">
           <nav class="emy-footer__legal" aria-label="Legal and policies">
-            <a routerLink="/privacy-policy">Privacy Policy</a>
-            <a routerLink="/terms">Terms &amp; Conditions</a>
-            <a routerLink="/refund-policy">Refund Policy</a>
+            @for (link of legalLinks; track link.route) {
+              <a [routerLink]="link.route">{{ link.label }}</a>
+            }
             <span class="emy-footer__secure">
               <i class="fa-solid fa-circle-check me-1" aria-hidden="true"></i>
               PCI-DSS Secured
