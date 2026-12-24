@@ -53,7 +53,7 @@ export class ShopImagesDocumentsComponent {
     const files = Array.from(input.files ?? [])
       .filter(file => file.type.startsWith('image/') && file.size <= 5 * 1024 * 1024)
       .slice(0, 8);
-    this.form().controls.galleryImages.setValue(files);
+    this.form().controls['galleryImages'].setValue(files);
     this.galleryFileNames.set(files.map(file => file.name));
     this.galleryPreview.set([]);
     files.forEach(file => this.readPreview(file, value => {

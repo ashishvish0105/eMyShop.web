@@ -1,5 +1,5 @@
 import { Injectable, signal, inject } from '@angular/core';
-import { LocalStarageService } from './Comman/local-starage.service';
+import { LocalStarageService } from '../Comman/local-starage.service';
 
 /**
  * Service to manage store ID and store data for the seller dashboard.

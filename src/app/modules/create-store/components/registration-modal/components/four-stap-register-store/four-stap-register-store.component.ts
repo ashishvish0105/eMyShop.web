@@ -3,15 +3,15 @@ import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject, OnInit, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
-import { environment } from '../../../../../../../environments/environment';
 import { Router } from '@angular/router';
-import { StoreService } from '../../../../../core/services/store.service';
 import {
   COMMON_SHOP_FIELDS,
   SHOP_CATEGORY_CONFIGS,
   ShopCategoryConfig,
   ShopRegistrationField
 } from './store-category-registration.config';
+import { StoreService } from '../../../../../../core/services/store.service';
+import { environment } from '../../../../../../../environments/environment';
 
 export interface StoreCategory {
   id: string;

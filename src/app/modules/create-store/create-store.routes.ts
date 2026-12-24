@@ -6,7 +6,7 @@ import { AddProductInStoreComponent } from './components/add-product-in-store/ad
 import { StorePaymentIntegrateComponent } from './components/store-payment-integrate/store-payment-integrate.component';
 import { ReviewStoreComponent } from './components/review-store/review-store.component';
 import { PreviewStoreComponent } from './components/preview-store/preview-store.component';
-import { RegistrationSuccessComponent } from './components/registration-success/registration-success.component';
+import { RegistrationSuccessComponent } from './components/registration-modal/components/registration-success/registration-success.component';
 
 export const createStoreRoutes: Routes = [
   {

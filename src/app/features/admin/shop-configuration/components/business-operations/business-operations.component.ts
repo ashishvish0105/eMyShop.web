@@ -20,7 +20,7 @@ export class BusinessOperationsComponent {
   readonly weeklyHolidayOptions = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'No fixed holiday'];
 
   toggleWorkingDay(day: string): void {
-    const control = this.form().controls.workingDays;
+    const control = this.form().controls['workingDays'];
     const selected = Array.isArray(control?.value) ? [...control.value] : [];
     const index = selected.indexOf(day);
     if (index >= 0) selected.splice(index, 1);
@@ -30,7 +30,7 @@ export class BusinessOperationsComponent {
   }
 
   isWorkingDaySelected(day: string): boolean {
-    const value = this.form().controls.workingDays?.value;
+    const value = this.form().controls['workingDays']?.value;
     return Array.isArray(value) && value.includes(day);
   }
 

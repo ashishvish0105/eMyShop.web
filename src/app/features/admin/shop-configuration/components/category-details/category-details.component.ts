@@ -1,12 +1,7 @@
 import { Component, input, output, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import {
-  COMMON_SHOP_FIELDS,
-  SHOP_CATEGORY_CONFIGS,
-  ShopCategoryConfig,
-  ShopRegistrationField
-} from '../../../../modules/create-store/components/registration-modal/components/four-stap-register-store/store-category-registration.config';
+import { COMMON_SHOP_FIELDS, SHOP_CATEGORY_CONFIGS, ShopCategoryConfig, ShopRegistrationField } from '../../../../../modules/create-store/components/registration-modal/components/four-stap-register-store/store-category-registration.config';
 
 export interface StoreCategory {
   id: string;
@@ -44,7 +39,7 @@ export class CategoryDetailsComponent implements OnInit {
 
   private buildCategoryForm(categoryId: string): void {
     const config = SHOP_CATEGORY_CONFIGS.find(
-      item => item.categoryId === categoryId
+      (item: ShopCategoryConfig) => item.categoryId === categoryId
     );
 
     if (!config) return;

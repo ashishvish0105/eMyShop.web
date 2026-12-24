@@ -59,7 +59,7 @@
           <strong>GST Certificate</strong>
           <span>PDF, JPG or PNG · Optional</span>
           <input type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'gstCertificate')">
-          @if (form().controls.gstCertificate.value) {
+          @if (form().controls['gstCertificate'].value) {
           <button type="button" class="clear-btn" (click)="clearFile('gstCertificate')">
             <i class="fa-solid fa-xmark"></i>
           </button>
@@ -70,7 +70,7 @@
           <strong>Business License</strong>
           <span>PDF, JPG or PNG · Optional</span>
           <input type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'businessLicense')">
-          @if (form().controls.businessLicense.value) {
+          @if (form().controls['businessLicense'].value) {
           <button type="button" class="clear-btn" (click)="clearFile('businessLicense')">
             <i class="fa-solid fa-xmark"></i>
           </button>
@@ -81,7 +81,7 @@
           <strong>Storefront Photo</strong>
           <span>JPG or PNG · Optional</span>
           <input type="file" accept=".jpg,.jpeg,.png" (change)="onDocumentSelected($event, 'shopPhoto')">
-          @if (form().controls.shopPhoto.value) {
+          @if (form().controls['shopPhoto'].value) {
           <button type="button" class="clear-btn" (click)="clearFile('shopPhoto')">
             <i class="fa-solid fa-xmark"></i>
           </button>
