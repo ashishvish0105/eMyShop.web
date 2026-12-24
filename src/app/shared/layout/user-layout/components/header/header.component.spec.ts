@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { HeaderComponent } from './header.component';
-import { LocalStarageService } from '../../../../../services/local-starage.service';
+import { LocalStorageService } from '../../../../../services/local-starage.service';
 
 describe('HeaderComponent', () => {
   let component: HeaderComponent;
@@ -23,7 +23,7 @@ describe('HeaderComponent', () => {
   });
 
   it('shows the customer menu based on the roles saved by login', () => {
-    const storageService = TestBed.inject(LocalStarageService);
+    const storageService = TestBed.inject(LocalStorageService);
     spyOn(storageService, 'getObjLocalStorage').and.callFake((key: string) =>
       key === 'userRoles' ? ['customer'] : null,
     );

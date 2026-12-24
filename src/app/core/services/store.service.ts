@@ -1,5 +1,5 @@
 import { Injectable, signal, inject } from '@angular/core';
-import { LocalStarageService } from '../Comman/local-starage.service';
+import { LocalStorageService } from '../Common/local-storage.service';
 
 /**
  * Service to manage store ID and store data for the seller dashboard.
@@ -10,7 +10,7 @@ import { LocalStarageService } from '../Comman/local-starage.service';
   providedIn: 'root'
 })
 export class StoreService {
-  private localStorageService = inject(LocalStarageService);
+  private localStorageService = inject(LocalStorageService);
   private storeIdSignal = signal<string | null>(null);
   private storeDataSignal = signal<any>(null);
   private readonly STORE_ID_KEY = 'emyshop.storeId';

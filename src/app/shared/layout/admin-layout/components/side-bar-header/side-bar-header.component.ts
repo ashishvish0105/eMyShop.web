@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
-import { LocalStarageService } from '../../../../../core/Comman/local-starage.service';
+import { LocalStorageService } from '../../../../../core/Common/local-storage.service';
 import { StoreService } from '../../../../../core/services/store.service';
 
 @Component({
@@ -16,7 +16,7 @@ export class SideBarHeaderComponent implements OnInit {
   activeShopConfigSection = '';
   isShopConfigExpanded = false;
   isSideNavBarOpen = true;
-  private localStarageService = inject(LocalStarageService)
+  private localStorageService = inject(LocalStorageService)
   private storeService = inject(StoreService)
   navItems: INavItem[] = [
     { routerLink: 'dashboard', name: 'Dashboard', icon: 'dashboard' },
@@ -81,7 +81,7 @@ export class SideBarHeaderComponent implements OnInit {
     localStorage.removeItem('UserRegister');
     this.storeService.clearStoreId();
     this.router.navigateByUrl('/');
-    this.localStarageService.clearLocalStorage();
+    this.localStorageService.clearLocalStorage();
   }
 
 }
