@@ -41,20 +41,183 @@ export class ModernLandingPageComponent {
     { id: 'jewelry', title: 'Jewelry & Watches', subtitle: 'FINE & FASHION', desc: 'Smartwatches, silver jewelry, and local watchmakers.', icon: 'fa-solid fa-gem', popular: false }
   ];
 
-  readonly products: Product[] = [
-    { id: 'p1', name: 'Sony WH-CH720N Wireless Headphones', category: 'Electronics', tab: 'Electronics', price: 7990, mrp: 14990, discount: 47, rating: 4.8, reviews: 342, sold: '1.2k+ sold nearby', store: 'Croma Indiranagar', distance: '0.8 km', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBGlVvAvbCdLdoesbziDmqVd0G77mLXbAsyrOOwThYKNcQWlSlZOSo9MCadik_s9hbdYZijn40AjEnld9H8r2gmUJkiHkNJf9yPdaNiRXqC_HFA93VJwStS0DU8LUwK9VB1VoU0rmP6e_b0VJhYoWtGpXNSwcjq_L-HXsUZGUSkW7mfgjoVTvJA3EK7a-04E2KRdc_LkSbYQfJEyj9QQKNcANtTY1PMXMgJzIChZiCHJE56vjzmASIeQg', badge: 'TRENDING', isNew: false, stores: [{ name: 'Croma Indiranagar', price: 7990, dist: '0.8 km' }, { name: 'Sangeetha Mobiles', price: 8290, dist: '1.2 km' }, { name: 'Pai Electronics', price: 8490, dist: '2.1 km' }] },
-    { id: 'p2', name: 'AeroRun Pro Mesh Sneakers', category: 'Fashion', tab: 'Fashion', price: 2499, mrp: 4299, discount: 42, rating: 4.7, reviews: 218, sold: '890+ sold nearby', store: 'Urban Sole Studio', distance: '1.1 km', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCudaXAZUadVgVOKu4xRmRFx4wCSBqc0Vf3ueuAzm-pMmbDyl4x9mcGMostRnNN4Jfhme3PRNLu1IH_N_0hs95PXbhqoHE_dKVak93yUW1vhPTRCLdsjUqkaw7mzPFI2OQPf09nUKvbG_dZB0kEp1PD0BOH7PkcsWDeYnRNTUppmBs3bQYOTPbt9bd5UQm01Wgudy1wcccZ22Iwd5WOeHvXBgg_JYVekxZAmyS61IKkJsWTkGz2mwLo', badge: 'BEST SELLER', isNew: false, stores: [{ name: 'Urban Sole Studio', price: 2499, dist: '1.1 km' }, { name: 'Metro Footwear', price: 2699, dist: '1.8 km' }] },
-    { id: 'p3', name: 'ChronoFit AMOLED Smartwatch', category: 'Electronics', tab: 'Electronics', price: 3299, mrp: 5999, discount: 45, rating: 4.9, reviews: 415, sold: '1.5k+ sold nearby', store: 'Gadget Hub 100ft Rd', distance: '0.6 km', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAH6L6KvawM4IGjZqCmA_aaNNfKeGEolBYrpjbCZhtXHutiXsGh06z3PrSHdGQkoWiNzrlRySTC4UNIVS7kvdXTabU_plIlLgTMCWFJh2PvfsPkyraJH6w9FZT2Pl1fgDcnd4K1G28lmCd3tfMKQlGWTWLCYfXCC9gAj9GC7-SfcjHz6Nn_yh-eApj1z3UDF4p4al0b0TiWxRIIZpoT394OpQsJlwteLyziv4EtqnpFxN5C1A', badge: 'TOP RATED', isNew: true, stores: [{ name: 'Gadget Hub 100ft Rd', price: 3299, dist: '0.6 km' }, { name: 'Poorvika Mobiles', price: 3499, dist: '1.4 km' }] },
-    { id: 'p4', name: 'Barista Drip Coffee Maker 800W', category: 'Home', tab: 'Food', price: 2890, mrp: 4500, discount: 36, rating: 4.6, reviews: 164, sold: '540+ sold nearby', store: 'HomeTown Kitchens', distance: '1.5 km', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB0bR8kk8IW_RoRVt_AyYwtopvDEch_-QzMLXZsZesDiuLtj33EcXD-fh4XuHQA7Bj3LGzXW0cOfNDp8mVpWDigGOYZfU60rav0LcIGr2ejSgpDMt17FMs__md5b_vfYpyqt8ytZ0zasbmB_H3w4sNplaF_bGEb7_lNRSiPZJdSLYheqxctaVoMOf-BC8UPe0Qtj4VkNDcBzshmNUGaoEisSCgYObS-tftM8uybVExJQ65eo-uhwlJVxHrXKw', badge: 'HOT DEAL', isNew: false, stores: [{ name: 'HomeTown Kitchens', price: 2890, dist: '1.5 km' }, { name: 'Prestige Smart Kitchen', price: 3050, dist: '1.9 km' }] },
-    { id: 'p5', name: 'Botanical Glow Vitamin-C Serum', category: 'Beauty', tab: 'Beauty', price: 699, mrp: 1199, discount: 42, rating: 4.8, reviews: 512, sold: '2.1k+ sold nearby', store: 'Aura Beauty Bar', distance: '0.5 km', img: 'https://lh3.googleusercontent.com/aida/ALJJyrACNeEWZJKHGJKRz9Q8mh2BNNG_yQAq7RmrnrDEcrLZHf4D2UZwJPWPtZNEZSc5xKKZO6uk0PMBRFiDfZCwPxnt2CfK2Cz9PkJ7exN7-_lTbMYiOzHBF4-wqpXYD-loqCvN85yqoGnu2VhV1jNF9bEPbaD1Alp1x51iSvSQIWbSzBD5iwaoamuoThU1oWucLTkx1fL8d_DCgxfAPnDcDkfJBI7X22De54AkYqXq5IG4KlMJfWxYOXFmh', badge: 'BEST SELLER', isNew: false, stores: [{ name: 'Aura Beauty Bar', price: 699, dist: '0.5 km' }, { name: 'Health & Glow', price: 749, dist: '0.9 km' }] },
-    { id: 'p6', name: 'Nomad 30L Water-Resistant Backpack', category: 'Fashion', tab: 'Fashion', price: 1499, mrp: 2799, discount: 46, rating: 4.7, reviews: 189, sold: '720+ sold nearby', store: 'TrailBlaze Gear', distance: '1.9 km', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCI6a-4iDBshsw7Mr04u3LRWSSJt7fcGT6WZ8JzKbxPz5KYmIs7-c24r_7ruubnXlez1HCz61-MoB2cDopOJKQUIr1JfFFKuvBQR-VR-oEAw3kEBrp5sNRHx0_c2HPbsSYpMYSCIljLWBK16HvRxcD_B8j3xVgO7YrSGpyq9E5yYjfTKV1rkQYr62cyIpuYMrqiTaFoE_3oEae8twbDMzxoW0gzMl-KiHQSuRg9axAz7ib-h1R246cA', badge: 'NEW', isNew: true, stores: [{ name: 'TrailBlaze Gear', price: 1499, dist: '1.9 km' }, { name: 'Wildcraft Indiranagar', price: 1699, dist: '2.4 km' }] },
-    { id: 'p7', name: 'Organic Cold-Pressed Grocery Combo', category: 'Grocery', tab: 'Grocery', price: 549, mrp: 799, discount: 31, rating: 4.9, reviews: 620, sold: '3.4k+ sold nearby', store: 'Nature’s Basket Fresh', distance: '0.4 km', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCPqZfprM77QwUmMG3NrNFQyo4VV8CsDcTATw2zMPv3iBV8rV3hM_WcYH_N8huuBnbujbIRDuiv1KPIXC_FTTKPAH_Fj0qHsVroWKCQo_3C_ajkOkzbaTf5cAWTl7Q_yIXVGH3DFEFXZH2g7wBI_JhpemgGazVURsuw-7Us6cKkXrFb_uKStubCL8qfJtzjhRXF3lVD8wydm73PH-vykOUyz7_c4L-tITwgNOCVM4kjn2dCLoS8HR3SXw', badge: 'EXPRESS', isNew: false, stores: [{ name: 'Nature’s Basket Fresh', price: 549, dist: '0.4 km' }, { name: 'Annapurna Kirana', price: 529, dist: '0.7 km' }] },
-    { id: 'p8', name: 'Artisanal Sourdough & Cold Brew Box', category: 'Food', tab: 'Food', price: 420, mrp: 580, discount: 28, rating: 4.8, reviews: 295, sold: '950+ sold nearby', store: 'Third Wave Roasters', distance: '0.7 km', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBzQ_GJgiZ0AYKVrBT7fJEABsNyxlhyZwMze_U3NPpAFQEbMUD4N3GlCJX03FGkCTiR3kWv5wXyMuD0Hq9kyXCv8B88T4uMKymy3SNVSVFsitL5CEwNxQ8Z6KLbuY-I5ZexESsVMnDwHzjJ-Ltuk3vNNa_FPOWUSpsg_ERJrF5w5X-jYbUjE2zFlDxm3_0y7pS0K6oH5OTSGktz0hN5EaCoyltoGgAZZa5Rt4VvRoo0Rhwmt6i5EAhdvfY', badge: 'NEW', isNew: true, stores: [{ name: 'Third Wave Roasters', price: 420, dist: '0.7 km' }, { name: 'Brik Oven Bakery', price: 440, dist: '1.0 km' }] }
-  ];
+
+readonly products: Product[] = [
+  {
+    id: 'p1',
+    name: 'Sony WH-CH720N Wireless Headphones',
+    category: 'Electronics',
+    tab: 'Electronics',
+    price: 7990,
+    mrp: 14990,
+    discount: 47,
+    rating: 4.8,
+    reviews: 342,
+    sold: '1.2k+ sold nearby',
+    store: 'Croma Indiranagar',
+    distance: '0.8 km',
+    img: '/products/images/sony-headphones.png',
+    badge: 'TRENDING',
+    isNew: false,
+    stores: [
+      { name: 'Croma Indiranagar', price: 7990, dist: '0.8 km' },
+      { name: 'Sangeetha Mobiles', price: 8290, dist: '1.2 km' },
+      { name: 'Pai Electronics', price: 8490, dist: '2.1 km' }
+    ]
+  },
+  {
+    id: 'p2',
+    name: 'AeroRun Pro Mesh Sneakers',
+    category: 'Fashion',
+    tab: 'Fashion',
+    price: 2499,
+    mrp: 4299,
+    discount: 42,
+    rating: 4.7,
+    reviews: 218,
+    sold: '890+ sold nearby',
+    store: 'Urban Sole Studio',
+    distance: '1.1 km',
+    img: '/products/images/sneakers.png',
+    badge: 'BEST SELLER',
+    isNew: false,
+    stores: [
+      { name: 'Urban Sole Studio', price: 2499, dist: '1.1 km' },
+      { name: 'Metro Footwear', price: 2699, dist: '1.8 km' }
+    ]
+  },
+  {
+    id: 'p3',
+    name: 'ChronoFit AMOLED Smartwatch',
+    category: 'Electronics',
+    tab: 'Electronics',
+    price: 3299,
+    mrp: 5999,
+    discount: 45,
+    rating: 4.9,
+    reviews: 415,
+    sold: '1.5k+ sold nearby',
+    store: 'Gadget Hub 100ft Rd',
+    distance: '0.6 km',
+    img: '/products/images/smartwatch.png',
+    badge: 'TOP RATED',
+    isNew: true,
+    stores: [
+      { name: 'Gadget Hub 100ft Rd', price: 3299, dist: '0.6 km' },
+      { name: 'Poorvika Mobiles', price: 3499, dist: '1.4 km' }
+    ]
+  },
+  {
+    id: 'p4',
+    name: 'Barista Drip Coffee Maker 800W',
+    category: 'Home',
+    tab: 'Food',
+    price: 2890,
+    mrp: 4500,
+    discount: 36,
+    rating: 4.6,
+    reviews: 164,
+    sold: '540+ sold nearby',
+    store: 'HomeTown Kitchens',
+    distance: '1.5 km',
+    img: '/products/images/coffee-maker.png',
+    badge: 'HOT DEAL',
+    isNew: false,
+    stores: [
+      { name: 'HomeTown Kitchens', price: 2890, dist: '1.5 km' },
+      { name: 'Prestige Smart Kitchen', price: 3050, dist: '1.9 km' }
+    ]
+  },
+  {
+    id: 'p5',
+    name: 'Botanical Glow Vitamin-C Serum',
+    category: 'Beauty',
+    tab: 'Beauty',
+    price: 699,
+    mrp: 1199,
+    discount: 42,
+    rating: 4.8,
+    reviews: 512,
+    sold: '2.1k+ sold nearby',
+    store: 'Aura Beauty Bar',
+    distance: '0.5 km',
+    img: '/products/images/salon-banner.png',
+    badge: 'BEST SELLER',
+    isNew: false,
+    stores: [
+      { name: 'Aura Beauty Bar', price: 699, dist: '0.5 km' },
+      { name: 'Health & Glow', price: 749, dist: '0.9 km' }
+    ]
+  },
+  {
+    id: 'p6',
+    name: 'Nomad 30L Water-Resistant Backpack',
+    category: 'Fashion',
+    tab: 'Fashion',
+    price: 1499,
+    mrp: 2799,
+    discount: 46,
+    rating: 4.7,
+    reviews: 189,
+    sold: '720+ sold nearby',
+    store: 'TrailBlaze Gear',
+    distance: '1.9 km',
+    img: '/products/images/backpack.png',
+    badge: 'NEW',
+    isNew: true,
+    stores: [
+      { name: 'TrailBlaze Gear', price: 1499, dist: '1.9 km' },
+      { name: 'Wildcraft Indiranagar', price: 1699, dist: '2.4 km' }
+    ]
+  },
+  {
+    id: 'p7',
+    name: 'Organic Cold-Pressed Grocery Combo',
+    category: 'Grocery',
+    tab: 'Grocery',
+    price: 549,
+    mrp: 799,
+    discount: 31,
+    rating: 4.9,
+    reviews: 620,
+    sold: '3.4k+ sold nearby',
+    store: 'Nature’s Basket Fresh',
+    distance: '0.4 km',
+    img: '/products/images/grocery.png',
+    badge: 'EXPRESS',
+    isNew: false,
+    stores: [
+      { name: 'Nature’s Basket Fresh', price: 549, dist: '0.4 km' },
+      { name: 'Annapurna Kirana', price: 529, dist: '0.7 km' }
+    ]
+  },
+  {
+    id: 'p8',
+    name: 'Artisanal Sourdough & Cold Brew Box',
+    category: 'Food',
+    tab: 'Food',
+    price: 420,
+    mrp: 580,
+    discount: 28,
+    rating: 4.8,
+    reviews: 295,
+    sold: '950+ sold nearby',
+    store: 'Third Wave Roasters',
+    distance: '0.7 km',
+    img: '/products/images/sourdough.png',
+    badge: 'NEW',
+    isNew: true,
+    stores: [
+      { name: 'Third Wave Roasters', price: 420, dist: '0.7 km' },
+      { name: 'Brik Oven Bakery', price: 440, dist: '1.0 km' }
+    ]
+  }
+];
+
 
   readonly bestOffers = [
     { title: 'Flash Tech Sale: Up to 47% Off', subtitle: 'Audio, smartwatches & mobile accessories from Croma & Gadget Hub.', tag: 'FLASH DEAL', badge: 'Save ₹7,000', img: this.products[0].img, cta: 'Shop Tech Deals', target: '#trending-products' },
-    { title: 'Salon & Spa Combo at Home', subtitle: 'Haircut, facial & relaxing head massage by verified stylists.', tag: 'SERVICE OFFER', badge: 'Flat 35% Off', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBTW5mwl2cmHmBq3D5BVw-oBsLGNX12wNdcLZCUCp7uwoArQ7Cq1KrJ7fjGuwtqAl5B_8a0_NXJ5bcqkv9AaiZOPWt3TqgX_7qlwrRVtMUIDNmLcDUN14Vab5u7s_kZymova2roXx9kleg6I1ttzXiJMIbjD01CsESDf74ZRH2tDtQ3quJ2mhmenWQLNa13Mxq2ruffZBLVGJ89ro5AOKa5lCWCqmIsqEG7BmfbbwOfLl_vQUE', cta: 'Book Combo', target: '#best-service-offers' },
+    { title: 'Salon & Spa Combo at Home', subtitle: 'Haircut, facial & relaxing head massage by verified stylists.', tag: 'SERVICE OFFER', badge: 'Flat 35% Off', img: '/products/images/sony-headphones.png', cta: 'Book Combo', target: '#best-service-offers' },
     { title: 'Weekend Kirana & Fresh Basket', subtitle: 'Free 30-min delivery on fruits, dairy & organic staples above ₹499.', tag: 'COMBO OFFER', badge: 'Extra ₹150 Off', img: this.products[6].img, cta: 'Order Groceries', target: '#category-collections' }
   ];
 
