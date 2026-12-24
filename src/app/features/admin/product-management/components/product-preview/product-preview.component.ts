@@ -77,11 +77,7 @@ export class ProductPreviewComponent implements OnInit, OnDestroy {
 
     const { productId, categoryName, images, ...writeModel } = product;
     this.isSaving.set(true);
-    const request = productId
-      ? this.productService.update(productId, writeModel)
-      : this.productService.create(writeModel);
-
-    request.subscribe({
+    this.productService.save(productId, writeModel).subscribe({
       next: (response) => {
         this.isSaving.set(false);
         this.releaseImagePreviews();

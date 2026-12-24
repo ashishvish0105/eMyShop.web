@@ -1,7 +1,11 @@
 import { Component, input, output, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { COMMON_SHOP_FIELDS, SHOP_CATEGORY_CONFIGS, ShopCategoryConfig, ShopRegistrationField } from '../../../../../modules/create-store/components/registration-modal/components/four-stap-register-store/store-category-registration.config';
+import {
+  ShopCategoryConfig,
+  ShopRegistrationField
+} from '../../../../../shared/config/shop-category-registration.config';
+import { ShopCategoryFormService } from '../../../../../shared/services/shop-category-form.service';
 
 export interface StoreCategory {
   id: string;
@@ -23,6 +27,7 @@ export interface StoreCategory {
 })
 export class CategoryDetailsComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
+  private readonly categoryFormService = inject(ShopCategoryFormService);
 
   readonly selectedCategory = input<StoreCategory | null>(null);
   readonly form = input<FormGroup>(this.fb.group({}));
@@ -38,38 +43,16 @@ export class CategoryDetailsComponent implements OnInit {
   }
 
   private buildCategoryForm(categoryId: string): void {
-    const config = SHOP_CATEGORY_CONFIGS.find(
-      (item: ShopCategoryConfig) => item.categoryId === categoryId
-    );
-
+    const config = this.categoryFormService.getCategoryConfig(categoryId);
     if (!config) return;
 
-    // Combine common and category-specific fields
-    const allFields = [
-      ...COMMON_SHOP_FIELDS,
-      ...config.fields
-    ];
-
-    const controls: Record<string, any> = {};
-
-    for (const field of allFields) {
-      const validators = field.required ? [] : [];
-
-      if (field.type === 'number') {
-        controls[field.key] = this.fb.control<number | null>(null, validators);
-      } else if (field.type === 'multiselect') {
-        controls[field.key] = this.fb.control<string[]>([], validators);
-      } else if (field.type === 'toggle' || field.type === 'checkbox') {
-        controls[field.key] = this.fb.control(false);
-      } else {
-        controls[field.key] = this.fb.control('', validators);
-      }
-    }
+    const categoryForm = this.categoryFormService.createCategoryForm(categoryId, false);
+    if (!categoryForm) return;
 
     const parentForm = this.form();
-    Object.keys(controls).forEach(key => {
+    Object.keys(categoryForm.controls).forEach(key => {
       if (!parentForm.contains(key)) {
-        parentForm.addControl(key, controls[key]);
+        parentForm.addControl(key, categoryForm.controls[key]);
       }
     });
 
@@ -77,31 +60,15 @@ export class CategoryDetailsComponent implements OnInit {
   }
 
   isCategoryFieldVisible(field: ShopRegistrationField): boolean {
-    if (!field.conditionalOn) return true;
-
-    const [key, expectedValue] = field.conditionalOn.split(':');
-    const actualValue = this.form().controls[key as string]?.value;
-
-    if (expectedValue === undefined) {
-      return !!actualValue;
-    }
-
-    return String(actualValue) === expectedValue;
+    return this.categoryFormService.isCategoryFieldVisible(this.form(), field);
   }
 
   toggleCategoryOption(field: ShopRegistrationField, option: string): void {
-    const control = this.form().controls[field.key as string];
-    const selected = Array.isArray(control?.value) ? [...control.value] : [];
-    const index = selected.indexOf(option);
-    if (index >= 0) selected.splice(index, 1);
-    else selected.push(option);
-    control.setValue(selected);
-    control.markAsDirty();
+    this.categoryFormService.toggleCategoryOption(this.form(), field, option);
   }
 
   isCategoryOptionSelected(field: ShopRegistrationField, option: string): boolean {
-    const value = this.form().controls[field.key as string]?.value;
-    return Array.isArray(value) && value.includes(option);
+    return this.categoryFormService.isCategoryOptionSelected(this.form(), field, option);
   }
 
   displayCategoryValue(value: unknown): string {

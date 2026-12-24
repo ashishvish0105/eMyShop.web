@@ -5,11 +5,10 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { Router } from '@angular/router';
 import {
-  COMMON_SHOP_FIELDS,
-  SHOP_CATEGORY_CONFIGS,
   ShopCategoryConfig,
   ShopRegistrationField
-} from './store-category-registration.config';
+} from '../../../../../../shared/config/shop-category-registration.config';
+import { ShopCategoryFormService } from '../../../../../../shared/services/shop-category-form.service';
 import { StoreService } from '../../../../../../core/services/store.service';
 import { environment } from '../../../../../../../environments/environment';
 
@@ -44,6 +43,7 @@ export class FourStapRegisterStoreComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly storeService = inject(StoreService);
+  private readonly categoryFormService = inject(ShopCategoryFormService);
 
   readonly categorySelected = output<StoreCategory>();
   readonly registrationSubmitted = output<any>();
@@ -334,7 +334,7 @@ export class FourStapRegisterStoreComponent implements OnInit {
   readonly activeCategoryConfig = computed<ShopCategoryConfig | null>(() => {
     const category = this.selectedCategory();
     if (!category) return null;
-    return SHOP_CATEGORY_CONFIGS.find(config => config.categoryId === category.id) ?? null;
+    return this.categoryFormService.getCategoryConfig(category.id);
   });
 
   readonly paymentMethods: PaymentMethodOption[] = [
@@ -468,77 +468,20 @@ export class FourStapRegisterStoreComponent implements OnInit {
   }
 
   private buildCategoryForm(categoryId: string): void {
-    const config = SHOP_CATEGORY_CONFIGS.find(
-      item => item.categoryId === categoryId
-    );
-
-    this.categoryForm.reset({});
-
-    if (!config) return;
-
-    // Combine common and category-specific fields
-    const allFields = [
-      ...COMMON_SHOP_FIELDS,
-      ...config.fields
-    ];
-
-    const controls: Record<string, any> = {};
-
-    for (const field of allFields) {
-      const validators = field.required
-        ? [Validators.required]
-        : [];
-
-      if (field.type === 'number') {
-        controls[field.key] = this.fb.control<number | null>(
-          null,
-          validators
-        );
-      } else if (field.type === 'multiselect') {
-        controls[field.key] = this.fb.control<string[]>(
-          [],
-          validators
-        );
-      } else if (
-        field.type === 'toggle' ||
-        field.type === 'checkbox'
-      ) {
-        controls[field.key] = this.fb.control(false);
-      } else {
-        controls[field.key] = this.fb.control('', validators);
-      }
-    }
-
-    this.categoryForm = this.fb.group(controls);
+    this.categoryForm = this.categoryFormService.createCategoryForm(categoryId)
+      ?? this.fb.group<Record<string, any>>({});
   }
 
   isCategoryFieldVisible(field: ShopRegistrationField): boolean {
-    if (!field.conditionalOn) return true;
-
-    const [key, expectedValue] = field.conditionalOn.split(':');
-
-    const actualValue = this.categoryForm.controls[key]?.value;
-
-    if (expectedValue === undefined) {
-      return !!actualValue;
-    }
-
-    return String(actualValue) === expectedValue;
+    return this.categoryFormService.isCategoryFieldVisible(this.categoryForm, field);
   }
 
   toggleCategoryOption(field: ShopRegistrationField, option: string): void {
-    const control = this.categoryForm.controls[field.key];
-    const selected = Array.isArray(control?.value) ? [...control.value] : [];
-    const index = selected.indexOf(option);
-    if (index >= 0) selected.splice(index, 1);
-    else selected.push(option);
-    control.setValue(selected);
-    control.markAsDirty();
+    this.categoryFormService.toggleCategoryOption(this.categoryForm, field, option);
   }
 
   isCategoryOptionSelected(field: ShopRegistrationField, option: string): boolean {
-    const value = this.categoryForm.controls[field.key]?.value;
-    return Array.isArray(value) && value.includes(option);
+    return this.categoryFormService.isCategoryOptionSelected(this.categoryForm, field, option);
   }
 
   displayCategoryValue(value: unknown): string {

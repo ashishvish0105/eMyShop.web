@@ -24,6 +24,12 @@ export class ProductManagmentService{
     return this.http.put<IApiResponseProduct>(`${this.environment.BaseUrl}Products/${productId}`, product);
   }
 
+  save(productId: number | null, product: IProductWrite): Observable<IApiResponseProduct> {
+    return productId === null
+      ? this.create(product)
+      : this.update(productId, product);
+  }
+
   delete(productId: number): Observable<IApiResponseModel<unknown>> {
     return this.http.delete<IApiResponseModel<unknown>>(`${this.environment.BaseUrl}Products/${productId}`);
   }
