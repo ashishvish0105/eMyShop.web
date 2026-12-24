@@ -1,0 +1,600 @@
+<main class="bazaar-page">
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="container-xl py-5 py-lg-6">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="eyebrow"><i
+              class="fa-solid fa-compass me-2"></i>Hyperlocal Shopping &amp;
+            Services</span>
+          <h1 class="hero-title mt-3">Your Neighborhood,<br>Your
+            Marketplace.</h1>
+          <p class="hero-copy">Discover trending products, compare prices across
+            verified nearby stores, and book trusted local services with
+            same-day neighborhood delivery.</p>
+          <div class="hero-search">
+            <button class="location-button" type="button"
+              (click)="openModal('location')">
+              <i class="fa-solid fa-location-crosshairs"></i><span>{{
+                selectedLocation().split('•')[0].trim() }}</span>
+            </button>
+            <input class="form-control" type="search"
+              placeholder="Search products, shops, or services near you..."
+              [value]="searchTerm()"
+              (input)="onSearch($any($event.target).value)"
+              (focus)="autocompleteOpen.set(!!searchTerm())"
+              aria-label="Search neighborhood marketplace">
+            <button class="btn btn-brand" type="button"
+              (click)="openQuickView(searchResults()[0])"
+              [disabled]="!searchResults().length">Find Nearby</button>
+            @if (autocompleteOpen()) {
+            <div class="search-results">
+              @for (product of searchResults(); track product.id) {
+              <button type="button" class="search-result"
+                (click)="openQuickView(product)">
+                <span>{{ product.name }}</span><strong>{{
+                  formatINR(product.price) }}</strong>
+              </button>
+              } @empty {
+              <p class="p-3 mb-0 small text-secondary">No matching products
+                found.</p>
+              }
+            </div>
+            }
+          </div>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-brand btn-lg" href="#trending-products">Shop Now
+              <i class="fa-solid fa-arrow-right ms-2"></i></a>
+            <a class="btn btn-outline-light btn-lg" href="#local-stores"><i
+                class="fa-solid fa-store me-2"></i>Explore Stores</a>
+          </div>
+          <div class="trust-grid mt-4 pt-4">
+            <div><i class="fa-solid fa-shield-halved"></i><span><strong>1,240+
+                  Stores</strong><small>Verified local
+                  shops</small></span></div>
+            <div><i
+                class="fa-solid fa-truck-fast"></i><span><strong>Same-Day</strong><small>45-min
+                  hyperlocal</small></span></div>
+            <div><i class="fa-solid fa-star"></i><span><strong>4.8★
+                  Rating</strong><small>92k+ local reviews</small></span></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-promo">
+            <img
+              src="https://lh3.googleusercontent.com/aida/ALJJyrDzsKZzcO4TE9Lb3oLU1JwctEuijCJLXuvHfjmwXrS4TRYppvfpE4rZXiLmW4QieEB0Jg3G_PzkpIEP8RyznIPvRQU0cyK3xE58xt17z02n1rDTSCdudAn3AXqAjoVd9KGyVnDckN8Ryl6MmHtSDvXHGIMK2NYplnV1VcBVbbZBqkd7zk2mXSoV5VHL_8wuCw5m9Nl81G9oBrj1R2JrV1LGJeyNDEyvMwh7_8RVosKkH5JvbpPex9aey2tD"
+              alt="Featured neighborhood shopping" loading="lazy">
+            <div class="p-4">
+              <span class="deal-pill">Neighborhood Flash Deal</span>
+              <h2 class="h5 mt-2 mb-1">Up to 45% Off Local Tech &amp; Home</h2>
+              <p class="small mb-3">Extra ₹300 off on orders above ₹1,499 from
+                nearby stores</p>
+              <a href="#best-offers" class="btn btn-brand btn-sm">Claim Deal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="popular-categories" class="section-space container-xl">
+    <div class="section-heading">
+      <div><span class="section-kicker">Browse 24 Categories</span><h2>Popular
+          Store Categories</h2><p>Tap any category to shop products and discover
+          verified shops around you.</p></div>
+      <a class="btn btn-outline-secondary" href="#category-collections">View All
+        24 Categories <i class="fa-solid fa-arrow-right ms-2"></i></a>
+    </div>
+    <div class="row g-4">
+      @for (category of categories; track category.id) {
+      <div class="col-sm-6 col-lg-4 col-xl-3">
+        <a class="category-card"
+          [href]="'#' + (category.id === 'services' ? 'local-services' : 'trending-products')">
+          <div class="d-flex justify-content-between align-items-start"><span
+              class="category-icon"><i [class]="category.icon"></i></span>@if
+            (category.popular) { <span class="popular-pill">Popular</span>
+            }</div>
+          <div><small>{{ category.subtitle }}</small><h3>{{ category.title
+              }}</h3><p>{{ category.desc }}</p></div>
+          <div class="category-link">Explore Stores <i
+              class="fa-solid fa-arrow-right"></i></div>
+        </a>
+      </div>
+      }
+    </div>
+  </section>
+
+  <!-- Best offers -->
+  <section id="best-offers" class="section-band">
+    <div class="container-xl section-space">
+      <div class="section-heading">
+        <div><span class="section-kicker"><i
+              class="fa-solid fa-fire me-2"></i>Limited Time · Ends in
+            04:38:19</span><h2>Today’s Best Offers</h2><p>Flash deals,
+            neighborhood combos, and discounted local services.</p></div>
+        <a href="#best-service-offers" class="text-link">See Service Offers <i
+            class="fa-solid fa-chevron-right ms-1"></i></a>
+      </div>
+      <div class="row g-4">
+        @for (offer of bestOffers; track offer.title) {
+        <div class="col-md-4"><article class="offer-card"><div
+              class="offer-image"><img [src]="offer.img" [alt]="offer.title"
+                loading="lazy"><span>{{ offer.tag }}</span><b>{{ offer.badge
+                }}</b></div><div class="p-4"><h3>{{ offer.title }}</h3><p>{{
+                offer.subtitle }}</p><a class="btn btn-dark w-100"
+                [href]="offer.target">{{ offer.cta }} <i
+                  class="fa-solid fa-arrow-right ms-2"></i></a></div></article></div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Spotlight / BazaarLocal Special -->
+  <section id="featured-showcase"
+    class="featured-showcase container-xl section-space">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-4">
+        <div class="spotlight-panel h-100">
+          <div class="text-center"><span class="deal-pill">New Trend
+              Edition</span><h2 class="h3 mt-3 mb-0">Local Spotlight</h2></div>
+          <img class="spotlight-image" [src]="products[1].img"
+            alt="Featured neighborhood sneakers" loading="lazy">
+          <div class="text-center"><a
+              class="btn btn-outline-light btn-sm rounded-pill"
+              href="#trending-products">Explore All <i
+                class="fa-solid fa-arrow-right ms-2"></i></a></div>
+        </div>
+      </div>
+      <div class="col-lg-8 d-flex flex-column justify-content-between">
+        <div class="d-flex align-items-center gap-3 mb-3"><h2
+            class="h3 mb-0">BazaarLocal Special</h2><div
+            class="flex-grow-1 border-top"></div><div
+            class="d-flex gap-2"><button class="round-control" type="button"
+              aria-label="Previous featured" (click)="changeFeaturedPage(-1)"><i
+                class="fa-solid fa-chevron-left"></i></button><button
+              class="round-control" type="button" aria-label="Next featured"
+              (click)="changeFeaturedPage(1)"><i
+                class="fa-solid fa-chevron-right"></i></button></div></div>
+        <div class="row g-3">
+          @for (product of featuredProducts(); track product.id) { <div
+            class="col-sm-4"><ng-container
+              *ngTemplateOutlet="productCard; context: {$implicit: product, sold: false}"></ng-container></div>
+          }
+        </div>
+        <div class="featured-progress mt-4"><span
+            [style.width.%]="(featuredPage() === 0 ? 50 : 100)"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending -->
+  <section id="trending-products" class="section-space container-xl">
+    <div class="section-heading align-items-center">
+      <div><h2>Trending Near You</h2><p>Most-ordered items across Indiranagar in
+          the last 24 hours.</p></div>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        @for (tab of trendingTabs; track tab) { <button type="button"
+          class="filter-chip" [class.active]="activeTrendingTab() === tab"
+          (click)="activeTrendingTab.set(tab)">{{ tab }}</button> }
+      </div>
+    </div>
+    <div class="d-flex justify-content-end gap-2 mb-3"><button
+        class="round-control" type="button" aria-label="Scroll trending left"
+        (click)="scrollCarousel(-1, trendingTrack)"><i
+          class="fa-solid fa-chevron-left"></i></button><button
+        class="round-control" type="button" aria-label="Scroll trending right"
+        (click)="scrollCarousel(1, trendingTrack)"><i
+          class="fa-solid fa-chevron-right"></i></button></div>
+    <div #trendingTrack class="product-track">
+      @for (product of trendingProducts(); track product.id) { <div
+        class="product-track-item"><ng-container
+          *ngTemplateOutlet="productCard; context: {$implicit: product, sold: false}"></ng-container></div>
+      }
+    </div>
+  </section>
+
+  <!-- Best sellers -->
+  <section id="best-sellers" class="section-band">
+    <div class="container-xl section-space">
+      <div class="section-heading"><div><span class="success-pill">Top
+            Neighborhood Picks</span><h2>Best-Selling Products</h2><p>Proven
+            favorites with the highest repeat orders from local
+            shoppers.</p></div>
+        <div class="d-flex flex-wrap gap-2">@for (filter of
+          ['All','Electronics','Fashion','Beauty','Grocery']; track filter) {
+          <button type="button" class="filter-chip"
+            [class.active]="activeBestSellerFilter() === filter"
+            (click)="activeBestSellerFilter.set(filter)">{{ filter }}</button>
+          }</div>
+      </div>
+      <div class="row g-4">@for (product of bestSellerProducts(); track
+        product.id) { <div class="col-sm-6 col-lg-3"><ng-container
+            *ngTemplateOutlet="productCard; context: {$implicit: product, sold: true}"></ng-container></div>
+        }</div>
+    </div>
+  </section>
+
+  <!-- Curated Neighborhood Collections -->
+  <section id="collection-banners" class="collection-banner-section">
+    <div class="container-xl section-space">
+      <div class="section-heading">
+        <div><h2>Curated Neighborhood Collections</h2><p>Explore handpicked
+            local collections across fashion, grocery, electronics, and
+            lifestyle.</p></div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="filter-chip"
+            [class.active]="selectedCollectionGroup() === 'primary'"
+            (click)="selectedCollectionGroup.set('primary')">Lifestyle &amp;
+            Tech</button>
+          <button type="button" class="filter-chip"
+            [class.active]="selectedCollectionGroup() === 'secondary'"
+            (click)="selectedCollectionGroup.set('secondary')">Daily &amp;
+            Care</button>
+        </div>
+      </div>
+      <div class="row g-4">
+        @for (collection of activeCollectionBanners(); track collection.title) {
+        <div class="col-md-6 col-lg-4"><a class="curated-banner"
+            [class.theme-pink]="collection.theme === 'pink'"
+            [class.theme-green]="collection.theme === 'green'"
+            [class.theme-muted]="collection.theme === 'muted'"
+            [href]="collection.target"><img [src]="collection.img"
+              [alt]="collection.title" loading="lazy"><div><span>{{
+                collection.title }}</span><p>{{ collection.desc
+                }}</p><strong>Explore Collection <i
+                  class="fa-solid fa-arrow-right ms-1"></i></strong></div></a></div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Stores -->
+  <section id="local-stores" class="section-space container-xl">
+    <div class="section-heading"><div><span class="section-kicker">Verified
+          Neighborhood Shops</span><h2>Popular Local Stores</h2><p>Kirana
+          stores, electronics hubs, boutiques, and beauty salons within 3
+          km.</p></div><a href="#local-stores"
+        class="btn btn-outline-secondary">View Store Map <i
+          class="fa-solid fa-map-location-dot ms-2"></i></a></div>
+    <div class="row g-4">
+      @for (store of stores; track store.id) {
+      <div class="col-md-6 col-lg-4"><article class="store-card"><div
+            class="store-image"><img [src]="store.img" [alt]="store.name"
+              loading="lazy"><span [class.closed]="!store.open">{{ store.open ?
+              'Open Now' : 'Closed · Opens 8 AM' }}</span><b>{{ store.dist
+              }}</b></div><div class="p-4"><div
+              class="d-flex justify-content-between gap-2"><span
+                class="section-kicker">{{ store.category }}</span><strong
+                class="rating"><i class="fa-solid fa-star"></i> {{ store.rating
+                }} ({{ store.reviews }})</strong></div><h3 class="mt-2">{{
+              store.name }}</h3><p>{{ store.desc }}</p><div
+              class="d-flex justify-content-between align-items-center gap-2"><small
+                class="text-success"><i class="fa-solid fa-truck me-1"></i>{{
+                store.delivery }}</small><button class="btn btn-brand btn-sm"
+                type="button" (click)="openStore(store)">Explore
+                Store</button></div></div></article></div>
+      }
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section id="category-collections" class="section-band">
+    <div class="container-xl section-space"><div
+        class="section-heading"><div><h2>Shop by Curated
+            Collection</h2><p>Handpicked neighborhood essentials grouped by
+            category.</p></div></div>
+      @for (group of collections(); track group.title) {
+      <div class="collection-block"><div class="collection-heading"><div><h3>{{
+              group.title }}</h3><p>{{ group.subtitle }}</p></div><a
+            href="#popular-categories" class="text-link">View All <i
+              class="fa-solid fa-arrow-right ms-1"></i></a></div><div
+          class="row g-4">
+          @for (product of group.items; track product.id) { <div
+            class="col-sm-6 col-lg-3"><ng-container
+              *ngTemplateOutlet="productCard; context: {$implicit: product, sold: false}"></ng-container></div>
+          }
+        </div></div>
+      }
+    </div>
+  </section>
+
+  <!-- Top rated -->
+  <section id="top-rated" class="section-space container-xl"><div
+      class="section-heading"><div><h2>Top-Rated Products</h2><p>4.7★+ rated
+          items with verified local buyer reviews and store price
+          comparison.</p></div><span class="small text-secondary">Click Quick
+        View to compare prices across nearby shops</span></div><div
+      class="row g-4">@for (product of topRatedProducts(); track product.id) {
+      <div class="col-sm-6 col-lg-3"><ng-container
+          *ngTemplateOutlet="productCard; context: {$implicit: product, sold: false}"></ng-container></div>
+      }</div></section>
+
+  <!-- Services -->
+  <section id="local-services" class="section-band"><div
+      class="container-xl section-space"><div class="section-heading"><div><span
+            class="section-kicker">At-Home &amp; In-Store</span><h2>Popular
+            Local Services</h2><p>Book trusted professionals for salon,
+            appliance repair, cleaning, and home care.</p></div></div><div
+        class="row g-4">
+        @for (service of services; track service.id) { <div
+          class="col-sm-6 col-lg-3"><article class="service-card"><div
+              class="service-image"><img [src]="service.img"
+                [alt]="service.name" loading="lazy"><span><i
+                  class="fa-regular fa-clock me-1"></i>{{ service.duration
+                }}</span></div><div class="p-4"><div
+                class="d-flex justify-content-between gap-2"><small
+                  class="provider">{{ service.provider }}</small><strong
+                  class="rating"><i class="fa-solid fa-star"></i> {{
+                  service.rating }}</strong></div><h3 class="mt-2">{{
+                service.name }}</h3><div
+                class="d-flex justify-content-between align-items-center mt-3"><div><strong
+                    class="price">{{ formatINR(service.price) }}</strong><del
+                    class="ms-2">{{ formatINR(service.mrp) }}</del></div><button
+                  class="btn btn-brand btn-sm" type="button"
+                  (click)="openService(service)">Book
+                  Now</button></div></div></article></div> }
+      </div></div></section>
+
+  <!-- Service offers -->
+  <section id="best-service-offers" class="section-space container-xl"><div
+      class="section-heading"><div><h2>Best Service Offers</h2><p>Save up to 35%
+          on bundled neighborhood home &amp; grooming
+          packages.</p></div></div><div class="row g-4">
+      @for (offer of serviceOffers; track offer.title; let i = $index) { <div
+        class="col-md-4"><article class="service-offer"><div
+            class="d-flex justify-content-between"><span
+              class="section-kicker">{{ offer.save }}</span><small>{{
+              offer.provider }}</small></div><h3>{{ offer.title }}</h3><p>{{
+            offer.desc }}</p><div
+            class="d-flex justify-content-between align-items-center mt-3"><div><strong
+                class="price">{{ formatINR(offer.price) }}</strong><del
+                class="ms-2">{{ formatINR(offer.mrp) }}</del></div><button
+              class="btn btn-dark btn-sm" type="button"
+              (click)="openService(services[i % services.length])">Book
+              Package</button></div></article></div> }
+    </div></section>
+
+  <!-- New arrivals -->
+  <section id="new-arrivals" class="section-band"><div
+      class="container-xl section-space"><div
+        class="section-heading"><div><h2>New Arrivals</h2><p>Just stocked by
+            neighborhood stores this week.</p></div></div><div
+        class="row g-4">@for (product of newArrivals(); track product.id) { <div
+          class="col-sm-6 col-lg-3"><ng-container
+            *ngTemplateOutlet="productCard; context: {$implicit: product, sold: false}"></ng-container></div>
+        }</div></div></section>
+
+  <!-- Recommended -->
+  <section id="recommended" class="section-space container-xl"><div
+      class="section-heading"><div><h2>Recommended for You</h2><p>Curated from
+          stores near Indiranagar based on popular local
+          baskets.</p></div></div><div class="row g-4">@for (product of
+      recommendedProducts(); track product.id) { <div
+        class="col-sm-6 col-lg-3"><ng-container
+          *ngTemplateOutlet="productCard; context: {$implicit: product, sold: false}"></ng-container></div>
+      }</div></section>
+
+  <!-- Recently viewed -->
+  <section id="recently-viewed" class="section-band"><div
+      class="container-xl section-space"><div
+        class="section-heading"><div><h2>Recently Viewed Products</h2><p>Pick up
+            right where you left off.</p></div><button
+          class="btn btn-outline-secondary btn-sm" type="button"
+          (click)="clearRecentlyViewed()">Clear History</button></div>
+      <div class="row g-4">@for (product of recentProducts(); track product.id)
+        { <div class="col-sm-6 col-lg-3"><ng-container
+            *ngTemplateOutlet="productCard; context: {$implicit: product, sold: false}"></ng-container></div>
+        } @empty { <div class="col-12"><div class="empty-state">No recently
+            viewed products yet. Click Quick View on any item to track it
+            here.</div></div> }</div>
+    </div></section>
+
+  <!-- Seller and savings banners -->
+  <section id="become-seller" class="section-space container-xl"><div
+      class="row g-4"><div class="col-lg-6"><div class="business-banner"><span
+            class="section-kicker">For Local Businesses</span><h2>Grow Your
+            Local Business with BazaarLocal</h2><p>Reach thousands of nearby
+            shoppers every day. Zero setup fee, instant inventory sync, and
+            45-minute local delivery partners ready to fulfill your
+            orders.</p><button class="btn btn-brand" type="button"
+            (click)="openModal('seller')">Register Your Store</button><small>Go
+            live in under 15 minutes</small></div></div><div
+        class="col-lg-6"><div class="savings-banner"><span
+            class="section-kicker">Daily Savings</span><h2>Discover Amazing
+            Deals Around You</h2><p>Compare prices across neighborhood shops,
+            unlock bundle discounts on home services, and save on every
+            hyperlocal delivery.</p><a class="btn btn-light"
+            href="#best-offers">Explore Best Offers</a><small>Updated every
+            morning at 8 AM</small></div></div></div></section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section"><div
+      class="container-xl text-center"><span class="section-kicker"><i
+          class="fa-regular fa-envelope me-2"></i>Neighborhood
+        Insider</span><h2>Get Weekly Local Deals &amp; New Store
+        Alerts</h2><p>No spam—just curated weekend offers, flash sales, and
+        newly opened shops in your pin code.</p>
+      <form class="newsletter-form" [formGroup]="newsletterForm"
+        (ngSubmit)="submitNewsletter()" novalidate><div
+          class="flex-grow-1"><input class="form-control" type="email"
+            placeholder="Enter your email address" formControlName="email"
+            [class.is-invalid]="newsletterForm.controls.email.touched && newsletterForm.controls.email.invalid"><div
+            class="invalid-feedback text-start">Enter a valid email
+            address.</div></div><button class="btn btn-brand"
+          type="submit">Subscribe</button></form>
+    </div></section>
+
+  <!-- Reusable product card -->
+  <ng-template #productCard let-product let-sold="sold">
+    <article class="product-card h-100">
+      <div class="product-image"><img [src]="product.img" [alt]="product.name"
+          loading="lazy"><span class="discount-badge">-{{ product.discount
+          }}%</span><button class="wishlist-button" type="button"
+          aria-label="Toggle wishlist" (click)="toggleWishlist(product.id)"><i
+            [class]="wishlist().includes(product.id) ? 'fa-solid fa-heart wished' : 'fa-regular fa-heart'"></i></button></div>
+      <div class="product-content"><div
+          class="d-flex justify-content-between align-items-center gap-2"><span
+            class="product-tag" [class.success]="sold">{{ sold ? product.sold :
+            product.badge }}</span><span class="rating"><i
+              class="fa-solid fa-star"></i> {{ product.rating }} ({{
+            product.reviews }})</span></div><h3>{{ product.name }}</h3><p
+          class="product-store"><i class="fa-solid fa-store me-1"></i>{{
+          product.store }} · {{ product.distance }}</p></div>
+      <div class="product-actions"><div><strong class="price">{{
+            formatINR(product.price) }}</strong><del class="ms-2">{{
+            formatINR(product.mrp) }}</del></div><div
+          class="d-flex gap-2 mt-3"><button class="btn btn-brand flex-grow-1"
+            type="button" (click)="addToCart(product.id)">Add to
+            Cart</button><button class="btn btn-outline-secondary" type="button"
+            (click)="openQuickView(product)">Quick View</button></div></div>
+    </article>
+  </ng-template>
+
+  <!-- Modal / drawer backdrop -->
+  @if (activeModal()) {
+  <div class="modal-backdrop-custom" (click)="closeModal()">
+    @if (activeModal() === 'cart' || activeModal() === 'wishlist') {
+    <aside class="side-drawer" (click)="$event.stopPropagation()">
+      <div class="drawer-heading"><h2>{{ activeModal() === 'cart' ?
+          'Your Local Cart' : 'Saved Wishlist' }}</h2><button
+          class="icon-button" type="button" (click)="closeModal()"><i
+            class="fa-solid fa-xmark"></i></button></div>
+      @if (activeModal() === 'cart') {
+      <div class="drawer-body">@for (item of cart(); track item.id) { @if
+        (productById(item.id); as product) { <div class="drawer-item"><img
+            [src]="product.img" [alt]="product.name"><div
+            class="flex-grow-1"><strong>{{ product.name }}</strong><small>{{
+              product.store }}</small><b>{{ formatINR(product.price * item.qty)
+              }}</b></div><div class="quantity-control"><button type="button"
+              (click)="changeQuantity(item.id,-1)">−</button><span>{{ item.qty
+              }}</span><button type="button"
+              (click)="changeQuantity(item.id,1)">+</button></div></div> } }
+        @empty { <p class="empty-state">Your cart is empty.</p> }</div>
+      <div class="drawer-footer"><div
+          class="d-flex justify-content-between small"><span>Local Delivery (45
+            min)</span><strong class="text-success">FREE</strong></div><div
+          class="d-flex justify-content-between fw-bold"><span>Subtotal</span><span>{{
+            formatINR(cartSubtotal()) }}</span></div><button
+          class="btn btn-brand w-100" type="button" [disabled]="!cart().length"
+          (click)="checkout()">Proceed to Checkout</button></div>
+      } @else {
+      <div class="drawer-body">@for (id of wishlist(); track id) { @if
+        (productById(id); as product) { <div class="drawer-item"><img
+            [src]="product.img" [alt]="product.name"><div
+            class="flex-grow-1"><strong>{{ product.name }}</strong><b>{{
+              formatINR(product.price) }}</b></div><button
+            class="btn btn-brand btn-sm" type="button"
+            (click)="addToCart(product.id)">Add</button></div> } } @empty { <p
+          class="empty-state">No saved items yet.</p> }</div>
+      }
+    </aside>
+    } @else {
+    <section class="dialog-card" (click)="$event.stopPropagation()">
+      <div class="dialog-heading"><h2>
+          @switch (activeModal()) {
+          @case ('quickView') { Product &amp; Local Store Comparison }
+          @case ('store') { Neighborhood Store }
+          @case ('service') { Book Local Service }
+          @case ('location') { Select Neighborhood }
+          @case ('seller') { Register Your Local Store }
+          @case ('mobileMenu') { Marketplace Menu }
+          }
+        </h2><button class="icon-button" type="button" (click)="closeModal()"><i
+            class="fa-solid fa-xmark"></i></button></div>
+      <div class="dialog-body">
+        @if (activeModal() === 'quickView' && selectedProduct(); as product) {
+        <div class="row g-4"><div class="col-md-5"><img class="quick-image"
+              [src]="product.img" [alt]="product.name"></div><div
+            class="col-md-7"><span class="section-kicker">{{ product.category
+              }}</span><h3>{{ product.name }}</h3><p class="rating"><i
+                class="fa-solid fa-star"></i> {{ product.rating }} ({{
+              product.reviews }} local reviews)</p><h3 class="price">{{
+              formatINR(product.price) }} <del>{{ formatINR(product.mrp)
+                }}</del></h3><h4 class="h6 mt-4">Compare Nearby Store
+              Prices</h4>@for (store of product.stores; track store.name) { <div
+              class="compare-row"><span>{{ store.name }} <small>({{ store.dist
+                  }})</small></span><strong>{{ formatINR(store.price)
+                }}</strong></div> }<button class="btn btn-brand w-100 mt-3"
+              type="button" (click)="addToCart(product.id)">Add to Cart — {{
+              formatINR(product.price) }}</button></div></div>
+        }
+        @if (activeModal() === 'store' && selectedStore(); as store) { <img
+          class="quick-image mb-3" [src]="store.img" [alt]="store.name"><h3>{{
+          store.name }}</h3><p>{{ store.category }} · {{ store.dist }} · {{
+          store.delivery }}</p><p>{{ store.desc }}</p><button
+          class="btn btn-brand w-100" type="button"
+          (click)="closeModal()">Browse Store Products</button> }
+        @if (activeModal() === 'service' && selectedService(); as service) {
+        <div class="selected-service mb-3"><strong>{{ service.name
+            }}</strong><p>{{ service.provider }} · {{ service.duration }} ·
+            <b>{{ formatINR(service.price) }}</b></p></div>
+        <form [formGroup]="serviceBookingForm"
+          (ngSubmit)="submitServiceBooking()" novalidate><label
+            class="form-label">Preferred Time Slot</label><select
+            class="form-select mb-3" formControlName="slot"><option>Today, 4:00
+              PM – 5:00 PM</option><option>Today, 6:00 PM – 7:00
+              PM</option><option>Tomorrow, 10:00 AM – 11:00
+              AM</option></select><label class="form-label">Neighborhood
+            Address</label><input class="form-control mb-1"
+            formControlName="address">@if
+          (serviceBookingForm.controls.address.touched &&
+          serviceBookingForm.controls.address.invalid) { <div
+            class="invalid-feedback d-block">Please enter a valid address.</div>
+          }<button class="btn btn-brand w-100 mt-3" type="submit">Confirm
+            Service Booking</button></form>
+        }
+        @if (activeModal() === 'location') { <div class="d-grid gap-2">@for
+          (location of locations; track location) { <button
+            class="location-option" type="button"
+            (click)="selectLocation(location)"><i
+              class="fa-solid fa-location-dot me-2"></i>{{ location }}</button>
+          }</div> }
+        @if (activeModal() === 'seller') {
+        <form [formGroup]="sellerForm" (ngSubmit)="submitSellerApplication()"
+          novalidate><label class="form-label">Store / Business
+            Name</label><input class="form-control mb-1"
+            formControlName="storeName"
+            placeholder="e.g. Sharma Electronics">@if
+          (sellerForm.controls.storeName.touched &&
+          sellerForm.controls.storeName.invalid) { <div
+            class="invalid-feedback d-block">Enter a store name (at least 2
+            characters).</div> }<label class="form-label mt-3">Primary
+            Category</label><select class="form-select"
+            formControlName="category">@for (category of sellerCategories; track
+            category) { <option [value]="category">{{ category }}</option>
+            }</select><label class="form-label mt-3">Contact Phone</label><input
+            class="form-control" type="tel" formControlName="phone"
+            placeholder="+91 98765 43210">@if (sellerForm.controls.phone.touched
+          && sellerForm.controls.phone.invalid) { <div
+            class="invalid-feedback d-block">Enter a valid contact number.</div>
+          }<button class="btn btn-brand w-100 mt-4" type="submit">Submit Store
+            Application</button></form>
+        }
+        @if (activeModal() === 'mobileMenu') { <nav class="d-grid gap-2">@for
+          (item of
+          [{label:'All Categories',href:'#popular-categories'},{label:'Best Deals',href:'#best-offers'},{label:'Trending Products',href:'#trending-products'},{label:'Best Sellers',href:'#best-sellers'},{label:'Local Stores',href:'#local-stores'},{label:'Local Services',href:'#local-services'},{label:'Become a Seller',href:'#become-seller'}];
+          track item.label) { <a class="location-option" [href]="item.href"
+            (click)="closeModal()">{{ item.label }}</a> }</nav> }
+      </div>
+    </section>
+    }
+  </div>
+  }
+
+  <!-- Floating actions: header/footer intentionally omitted as requested -->
+  <div class="floating-actions"><button type="button" class="floating-button"
+      aria-label="Open wishlist" (click)="openModal('wishlist')"><i
+        class="fa-regular fa-heart"></i><span>{{ wishlistCount()
+        }}</span></button><button type="button"
+      class="floating-button cart-floating" aria-label="Open cart"
+      (click)="openModal('cart')"><i
+        class="fa-solid fa-bag-shopping"></i><span>{{ cartCount()
+        }}</span></button><button type="button"
+      class="floating-button menu-floating d-lg-none" aria-label="Open menu"
+      (click)="openModal('mobileMenu')"><i
+        class="fa-solid fa-bars"></i></button></div>
+
+  @if (toastVisible()) { <div class="toast-message" role="status"><i
+      class="fa-solid fa-circle-check me-2"></i>{{ toastMessage() }}</div> }
+</main>

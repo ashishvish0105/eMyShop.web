@@ -4,11 +4,12 @@ import { AdvertisementSliderComponent } from './components/advertisement-slider/
 import { AdvertisementSectionComponent } from './components/advertisement-section/advertisement-section.component';
 import { AppHeroComponent } from './components/app-hero/app-hero.component';
 import { CollectionComponent } from './components/collection/collection.component';
+import { ModernLandingPageComponent } from './components/modern-landing-page/modern-landing-page.component';
 
 @Component({
   selector: 'app-product-page',
   standalone: true,
-  imports: [BestSellingProductsComponent, AdvertisementSliderComponent, AdvertisementSectionComponent, AppHeroComponent, CollectionComponent],
+  imports: [ AppHeroComponent, CollectionComponent, ModernLandingPageComponent],
   templateUrl: './product-page.component.html',
   styleUrl: './product-page.component.scss'
 })
