@@ -32,12 +32,18 @@ export class HeaderComponent implements OnInit {
     menuNameList: any = [
       {
         menuId: 1,
+        menuName: 'Discover More',
+        routerLink: 'discover-more',
+         access: logintype.customer,
+      },
+      {
+        menuId: 2,
         menuName: 'Product',
         routerLink: 'product',
          access: logintype.customer,
       },
       {
-        menuId: 2,
+        menuId: 3,
         menuName: 'News Feed',
         routerLink: 'newsFeed',
          access: logintype.customer,

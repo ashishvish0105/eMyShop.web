@@ -1,0 +1,333 @@
+
+<main id="top">
+  <article>
+
+    <!-- PRODUCTS -->
+
+    <section class="section product" id="products">
+      <div class="container">
+
+        <h2 class="section-title">Bestsellers Products</h2>
+
+        <ul class="filter-list">
+          <li *ngFor="let filter of filters">
+            <button
+              class="filter-btn"
+              [class.active]="selectedFilter === filter"
+              (click)="filterProducts(filter)">
+              {{ filter }}
+            </button>
+          </li>
+        </ul>
+
+        <ul class="product-list">
+
+          <li class="product-item"
+            *ngFor="let product of filteredProducts; let i = index">
+
+            <div class="product-card">
+
+              <figure class="card-banner">
+
+                <img
+                  [src]="product.image"
+                  [alt]="product.name"
+                  class="image-contain"
+                  loading="lazy">
+
+                <div class="card-badge" *ngIf="product.badge">
+                  {{ product.badge }}
+                </div>
+
+                <ul class="card-action-list">
+
+                  <li class="card-action-item">
+                    <button class="card-action-btn"
+                      aria-label="Add to cart"
+                      (click)="addToCart(product)">
+                      <i class="fa-solid fa-cart-shopping"></i>
+                    </button>
+                    <div class="card-action-tooltip">Add to Cart</div>
+                  </li>
+
+                  <li class="card-action-item">
+                    <button class="card-action-btn"
+                      aria-label="Add to wishlist"
+                      (click)="addToWishlist(product)">
+                      <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <div class="card-action-tooltip">Add to Wishlist</div>
+                  </li>
+
+                  <li class="card-action-item">
+                    <button class="card-action-btn"
+                      aria-label="Quick view"
+                      (click)="quickView(product)">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                    <div class="card-action-tooltip">Quick View</div>
+                  </li>
+
+                  <li class="card-action-item">
+                    <button class="card-action-btn"
+                      aria-label="Compare"
+                      (click)="compareProduct(product)">
+                      <i class="fa-solid fa-repeat"></i>
+                    </button>
+                    <div class="card-action-tooltip">Compare</div>
+                  </li>
+
+                </ul>
+              </figure>
+
+              <div class="card-content">
+
+                <div class="card-cat">
+                  <ng-container *ngFor="let gender of product.gender; let last = last">
+                    <a href="#" class="card-cat-link">{{ gender }}</a>
+                    <span *ngIf="!last"> / </span>
+                  </ng-container>
+                </div>
+
+                <h3 class="card-title">
+                  <a href="#">{{ product.name }}</a>
+                </h3>
+
+                <data [value]="product.price" class="card-price">
+                  ${{ product.price.toFixed(2) }}
+
+                  <del *ngIf="product.oldPrice">
+                    ${{ product.oldPrice.toFixed(2) }}
+                  </del>
+                </data>
+
+              </div>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="section cta" aria-labelledby="cta-section-title">
+      <div class="container">
+        <header class="cta-heading">
+          <p class="cta-eyebrow">Featured offers</p>
+          <h2 class="cta-section-title" id="cta-section-title">
+            Find your next favorite pair
+          </h2>
+          <p class="cta-section-description">
+            Explore seasonal styles and performance picks, selected for wherever the day takes you.
+          </p>
+        </header>
+
+        <ul class="cta-list">
+
+          <li *ngFor="let card of ctaCards">
+            <article class="cta-card">
+              <img
+                class="cta-card-image"
+                [src]="card.image"
+                alt=""
+                loading="lazy">
+
+              <div class="cta-card-content">
+                <p class="card-subtitle">{{ card.subtitle }}</p>
+
+                <h3 class="card-title">{{ card.title }}</h3>
+
+                <p class="cta-card-description">{{ card.description }}</p>
+
+                <a href="#" class="btn btn-link">
+                  <span>Shop Now</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- SPECIAL PRODUCTS -->
+
+    <section class="section special">
+      <div class="container">
+
+        <div class="special-banner">
+          <h2 class="banner-title">New Trend Edition</h2>
+
+          <a href="#" class="btn btn-link">
+            <span>Explore All</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="special-product">
+
+          <h2 class="section-title">
+            <span class="text">Nike Special</span>
+            <span class="line"></span>
+          </h2>
+
+          <ul class="special-product-list">
+
+            <li class="product-item"
+              *ngFor="let product of specialProducts">
+
+              <div class="product-card">
+
+                <figure class="card-banner">
+
+                  <img [src]="product.image"
+                    [alt]="product.name"
+                    class="image-contain"
+                    loading="lazy">
+
+                  <div class="card-badge" *ngIf="product.badge">
+                    {{ product.badge }}
+                  </div>
+
+                  <ul class="card-action-list">
+
+                    <li class="card-action-item">
+                      <button class="card-action-btn"
+                        aria-label="Add to cart"
+                        (click)="addToCart(product)">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                      </button>
+                      <div class="card-action-tooltip">Add to Cart</div>
+                    </li>
+
+                    <li class="card-action-item">
+                      <button class="card-action-btn"
+                        aria-label="Add to wishlist"
+                        (click)="addToWishlist(product)">
+                        <i class="fa-regular fa-heart"></i>
+                      </button>
+                      <div class="card-action-tooltip">Add to Wishlist</div>
+                    </li>
+
+                    <li class="card-action-item">
+                      <button class="card-action-btn"
+                        aria-label="Quick view"
+                        (click)="quickView(product)">
+                        <i class="fa-regular fa-eye"></i>
+                      </button>
+                      <div class="card-action-tooltip">Quick View</div>
+                    </li>
+
+                    <li class="card-action-item">
+                      <button class="card-action-btn"
+                        aria-label="Compare"
+                        (click)="compareProduct(product)">
+                        <i class="fa-solid fa-repeat"></i>
+                      </button>
+                      <div class="card-action-tooltip">Compare</div>
+                    </li>
+
+                  </ul>
+                </figure>
+
+                <div class="card-content">
+                  <div class="card-cat">
+                    <a href="#" class="card-cat-link">
+                      {{ product.gender.join(' / ') }}
+                    </a>
+                  </div>
+
+                  <h3 class="card-title">
+                    <a href="#">{{ product.name }}</a>
+                  </h3>
+
+                  <data class="card-price" [value]="product.price">
+                    ${{ product.price.toFixed(2) }}
+                  </data>
+                </div>
+
+              </div>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SERVICES -->
+
+    <section class="section service">
+      <div class="container">
+        <ul class="service-list">
+
+          <li class="service-item" *ngFor="let service of services">
+
+            <div class="service-card">
+
+              <div class="card-icon">
+                <i [class]="service.icon" aria-hidden="true"></i>
+              </div>
+
+              <div>
+                <h3 class="card-title">{{ service.title }}</h3>
+
+                <p class="card-text">
+                  {{ service.text }}
+                  <span *ngIf="service.highlight">
+                    {{ service.highlight }}
+                  </span>
+                </p>
+              </div>
+
+            </div>
+
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- INSTAGRAM -->
+
+    <section class="section insta-post">
+      <ul class="insta-post-list">
+
+        <li class="insta-post-item"
+          *ngFor="let image of instagramImages">
+
+          <img [src]="image"
+            alt="Instagram post"
+            class="insta-post-banner"
+            loading="lazy">
+
+          <a href="#" class="insta-post-link"
+            aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+        </li>
+
+      </ul>
+    </section>
+
+  </article>
+</main>
+
+
+<!-- GO TO TOP -->
+
+<button
+  class="go-top-btn"
+  [class.active]="headerActive"
+  (click)="scrollToTop()"
+  aria-label="Go to top">
+
+  <i class="fa-solid fa-arrow-up"></i>
+
+</button>
