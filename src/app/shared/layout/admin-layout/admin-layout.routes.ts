@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-
 import { DashboardComponent } from '../../../features/admin/dashboard/dashboard.component';
 import { ProductOutletComponent } from '../../../features/admin/product-management/product-outlet/product-outlet.component';
 import { AdminLayoutComponent } from '.././admin-layout/admin-layout.component';

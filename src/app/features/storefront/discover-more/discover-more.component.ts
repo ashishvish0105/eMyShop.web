@@ -1,5 +1,15 @@
+
 import { CommonModule } from '@angular/common';
-import { Component, HostListener } from '@angular/core';
+import { Component, signal } from '@angular/core';
+
+interface Product {
+  id: string;
+  name: string;
+  price: number;
+  category: string;
+}
+
+type ActiveModal = 'location' | 'quickView' | null;
 
 @Component({
   selector: 'app-discover-more',
@@ -10,205 +20,203 @@ import { Component, HostListener } from '@angular/core';
 })
 export class DiscoverMoreComponent {
 
-  menuOpen = false;
-  headerActive = false;
-  selectedFilter = 'All';
-
-  collections = [
+  // POPULAR CATEGORIES
+  readonly categories = [
     {
-      title: 'Men Collections',
-      image: 'https://i.postimg.cc/m2KxLGxm/collection-1.jpg'
+      id: 'electronics',
+      title: 'Electronics & Mobiles',
+      subtitle: 'TECH & DEVICES',
+      desc: 'Smartphones, laptops, audio gear, and express local repair shops.',
+      icon: 'fa-solid fa-laptop',
+      popular: true
     },
     {
-      title: 'Women Collections',
-      image: 'https://i.postimg.cc/44t26Hjr/collection-2.jpg'
+      id: 'fashion',
+      title: 'Fashion & Clothing',
+      subtitle: 'STYLE & APPAREL',
+      desc: 'Boutiques, ethnic wear, footwear, bags, and everyday essentials.',
+      icon: 'fa-solid fa-shirt',
+      popular: true
     },
     {
-      title: 'Sports Collections',
-      image: 'https://i.postimg.cc/15rWThm9/collection-3.jpg'
+      id: 'groceries',
+      title: 'Groceries & Kirana',
+      subtitle: 'DAILY ESSENTIALS',
+      desc: 'Fresh produce, staples, dairy, and 30-minute neighborhood delivery.',
+      icon: 'fa-solid fa-basket-shopping',
+      popular: true
+    },
+    {
+      id: 'beauty',
+      title: 'Beauty & Cosmetics',
+      subtitle: 'SKINCARE & SALON',
+      desc: 'Skincare, grooming kits, organic cosmetics, and salon studios.',
+      icon: 'fa-solid fa-wand-magic-sparkles',
+      popular: true
+    },
+    {
+      id: 'restaurants',
+      title: 'Food & Restaurants',
+      subtitle: 'FRESH & HOT',
+      desc: 'Local cafes, bakeries, tiffin kitchens, and street-food favorites.',
+      icon: 'fa-solid fa-utensils',
+      popular: true
+    },
+    {
+      id: 'home',
+      title: 'Furniture & Home Decor',
+      subtitle: 'HOME & LIVING',
+      desc: 'Cookware, lighting, furnishings, and handcrafted decor.',
+      icon: 'fa-solid fa-couch',
+      popular: false
+    },
+    {
+      id: 'sports',
+      title: 'Sports & Outdoors',
+      subtitle: 'FITNESS & GEAR',
+      desc: 'Running shoes, cycles, yoga mats, and activewear.',
+      icon: 'fa-solid fa-dumbbell',
+      popular: false
+    },
+    {
+      id: 'services',
+      title: 'Home & Repair Services',
+      subtitle: 'ON-DEMAND PROS',
+      desc: 'AC servicing, plumbing, deep cleaning, and appliance repair.',
+      icon: 'fa-solid fa-screwdriver-wrench',
+      popular: true
+    },
+    {
+      id: 'pharmacy',
+      title: 'Pharmacy & Wellness',
+      subtitle: 'HEALTHCARE',
+      desc: '24/7 neighborhood chemists, supplements, and wellness care.',
+      icon: 'fa-solid fa-kit-medical',
+      popular: false
+    },
+    {
+      id: 'books',
+      title: 'Books & Stationery',
+      subtitle: 'STUDY & OFFICE',
+      desc: 'Textbooks, art supplies, planners, and print-on-demand.',
+      icon: 'fa-solid fa-book-open',
+      popular: false
+    },
+    {
+      id: 'pets',
+      title: 'Pet Care & Supplies',
+      subtitle: 'PAWS & TREATS',
+      desc: 'Pet food, grooming studios, toys, and vet clinics nearby.',
+      icon: 'fa-solid fa-paw',
+      popular: false
+    },
+    {
+      id: 'jewelry',
+      title: 'Jewelry & Watches',
+      subtitle: 'FINE & FASHION',
+      desc: 'Smartwatches, silver jewelry, and local watchmakers.',
+      icon: 'fa-solid fa-gem',
+      popular: false
     }
   ];
 
-  filters = ['All', 'Nike', 'Adidas', 'Puma', 'Bata', 'Apex'];
+  // PRODUCT DATA
+  // Replace with your existing product API/data.
+  products: Product[] = [];
 
-  products: Product[] = [
-    {
-      name: 'Nike Air Zoom Pegasus 39',
-      image: 'https://i.postimg.cc/NfxyZYKf/product-1.jpg',
-      price: 130,
-      badge: 'New',
-      categories: ['Nike'],
-      gender: ['Men', 'Women']
-    },
-    {
-      name: 'Nike Air Zoom Pegasus Turbo Next Nature',
-      image: 'https://i.postimg.cc/kGGPvF37/product-2.jpg',
-      price: 150,
-      categories: ['Nike'],
-      gender: ['Men', 'Sports']
-    },
-    {
-      name: 'Nike Air Max 90 Essential',
-      image: 'https://i.postimg.cc/wMrMXjrw/product-3.jpg',
-      price: 135,
-      badge: 'New',
-      categories: ['Nike'],
-      gender: ['Men', 'Women']
-    },
-    {
-      name: 'Nike Free Run Trail',
-      image: 'https://i.postimg.cc/8Cs1HSRN/product-4.png',
-      price: 75,
-      oldPrice: 100,
-      badge: '-25%',
-      categories: ['Nike'],
-      gender: ['Men', 'Sports']
-    },
-    {
-      name: 'Nike Zoom Winflo 9',
-      image: 'https://i.postimg.cc/Lsfm7VWm/product-5.jpg',
-      price: 100,
-      badge: 'New',
-      categories: ['Nike'],
-      gender: ['Men', 'Women']
-    },
-    {
-      name: 'Nike Air Max Alpha Trainer 5',
-      image: 'https://i.postimg.cc/XvvzBNwD/product-6.jpg',
-      price: 90,
-      categories: ['Nike'],
-      gender: ['Men', 'Women']
-    },
-    {
-      name: 'Nike Air Max 270',
-      image: 'https://i.postimg.cc/vBsxST3B/product-7.jpg',
-      price: 150,
-      categories: ['Nike'],
-      gender: ['Women', 'Sports']
-    },
-    {
-      name: 'Nike Revolution 6',
-      image: 'https://i.postimg.cc/HxNDkcRk/product-8.jpg',
-      price: 70,
-      categories: ['Nike'],
-      gender: ['Men', 'Women']
-    }
+  // LOCATION
+  readonly locations = [
+    'Indiranagar • 3 km',
+    'Koramangala • 4 km',
+    'HSR Layout • 3 km',
+    'Jayanagar • 5 km'
   ];
 
-  ctaCards = [
-    {
-      subtitle: 'Adidas Shoes',
-      title: 'Summer Sale: Up to 50% Off',
-      description: 'Discover lightweight favorites made for sunny days, easy miles and everyday comfort.',
-      image: 'https://i.postimg.cc/28MQ7kR4/cta-1.jpg'
-    },
-    {
-      subtitle: 'Nike Shoes',
-      title: 'Stay Sporty, Every Day',
-      description: 'Performance-inspired footwear that keeps you moving from workouts to weekends.',
-      image: 'https://i.postimg.cc/DwfSGRmJ/cta-2.jpg'
-    }
-  ];
+  readonly selectedLocation = signal('Indiranagar • 3 km');
 
-  specialProducts = [
-    this.products[0],
-    this.products[1],
-    this.products[2],
-    this.products[6]
-  ];
+  // SEARCH
+  readonly searchTerm = signal('');
 
-  services = [
-    {
-      title: 'Free Shipping',
-      text: 'All orders over',
-      highlight: '$150.00',
-      icon: 'fa-solid fa-truck-fast'
-    },
-    {
-      title: 'Quick Payment',
-      text: '100% Secure Payment',
-      icon: 'fa-solid fa-credit-card'
-    },
-    {
-      title: 'Free Returns',
-      text: 'Money back in 30 days',
-      icon: 'fa-solid fa-rotate-left'
-    },
-    {
-      title: '24/7 Support',
-      text: 'Get Quick Support',
-      icon: 'fa-solid fa-headset'
-    }
-  ];
+  readonly autocompleteOpen = signal(false);
 
-  instagramImages = [
-    'https://i.postimg.cc/W3Gfq59H/insta-1.jpg',
-    'https://i.postimg.cc/26drjFnf/insta-2.jpg',
-    'https://i.postimg.cc/j5cmk8zn/insta-3.jpg',
-    'https://i.postimg.cc/HxYP5QF0/insta-4.jpg',
-    'https://i.postimg.cc/K8t9HqbS/insta-5.jpg',
-    'https://i.postimg.cc/zXgpytVq/insta-6.jpg',
-    'https://i.postimg.cc/Bt9T53XQ/insta-7.jpg',
-    'https://i.postimg.cc/7LYWJ3FR/insta-8.jpg'
-  ];
+  // MODAL
+  readonly activeModal = signal<ActiveModal>(null);
 
-  get filteredProducts(): Product[] {
-    if (this.selectedFilter === 'All') {
-      return this.products;
+  readonly selectedProduct = signal<Product | null>(null);
+
+  // SEARCH RESULTS
+  readonly searchResults = () => {
+
+    const query = this.searchTerm().trim().toLowerCase();
+
+    if (!query) {
+      return [];
     }
 
-    return this.products.filter(product =>
-      product.categories.includes(this.selectedFilter)
-    );
+    return this.products
+      .filter(product =>
+        product.name.toLowerCase().includes(query) ||
+        product.category.toLowerCase().includes(query)
+      )
+      .slice(0, 4);
+  };
+
+  // SEARCH INPUT
+  onSearch(value: string): void {
+
+    this.searchTerm.set(value);
+
+    this.autocompleteOpen.set(!!value.trim());
+
   }
 
-  filterProducts(filter: string): void {
-    this.selectedFilter = filter;
+  // PRICE FORMAT
+  formatINR(value: number): string {
+
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    }).format(value);
+
   }
 
-  toggleMenu(): void {
-    this.menuOpen = !this.menuOpen;
+  // OPEN MODAL
+  openModal(modal: ActiveModal): void {
+
+    this.activeModal.set(modal);
+
   }
 
-  closeMenu(): void {
-    this.menuOpen = false;
+  // CLOSE MODAL
+  closeModal(): void {
+
+    this.activeModal.set(null);
+
   }
 
-  @HostListener('window:scroll')
-  onWindowScroll(): void {
-    this.headerActive = window.scrollY >= 80;
+  // SELECT LOCATION
+  selectLocation(location: string): void {
+
+    this.selectedLocation.set(location);
+
+    this.closeModal();
+
   }
 
-  scrollToTop(): void {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+  // QUICK VIEW
+  openQuickView(product?: Product): void {
+
+    if (!product) {
+      return;
+    }
+
+    this.selectedProduct.set(product);
+
+    this.activeModal.set('quickView');
+
+    this.autocompleteOpen.set(false);
+
   }
 
-  addToCart(product: Product): void {
-    console.log('Added to cart:', product.name);
-  }
-
-  addToWishlist(product: Product): void {
-    console.log('Added to wishlist:', product.name);
-  }
-
-  quickView(product: Product): void {
-    console.log('Quick view:', product.name);
-  }
-
-  compareProduct(product: Product): void {
-    console.log('Compare:', product.name);
-  }
-}
-
-interface Product {
-  name: string;
-  image: string;
-  price: number;
-  oldPrice?: number;
-  badge?: string;
-  categories: string[];
-  gender: string[];
 }

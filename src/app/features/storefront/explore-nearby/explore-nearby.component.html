@@ -1,0 +1,245 @@
+<main class="explore-nearby-page">
+  <!-- Location search and radius controls -->
+  <section class="location-hero">
+    <div class="container py-4 py-lg-5">
+      <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-4 mb-4">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-location-crosshairs"></i> Hyperlocal Store &amp; Service Finder • Demo Data</span>
+          <h1 class="display-title mt-3">Explore Nearby Stores &amp; Local Services</h1>
+          <p class="hero-copy mb-0">Compare prices across verified neighborhood shops, check live opening hours, and book trusted local technicians.</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="hero-icon-button" (click)="openOverlay('cart')" aria-label="Open cart"><i class="fa-solid fa-bag-shopping"></i><span>{{ cartCount() }}</span></button>
+          <button type="button" class="hero-icon-button" (click)="openOverlay('wishlist')" aria-label="Open wishlist"><i class="fa-regular fa-heart"></i><span>{{ wishlistCount() }}</span></button>
+          <button type="button" class="hero-icon-button menu-trigger" (click)="openOverlay('mobile')" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+          <div class="view-switch" role="group" aria-label="Choose directory view">
+            <button type="button" class="btn" [class.active]="viewMode() === 'split'" (click)="setViewMode('split')">Split View</button>
+            <button type="button" class="btn" [class.active]="viewMode() === 'list'" (click)="setViewMode('list')">List</button>
+            <button type="button" class="btn" [class.active]="viewMode() === 'map'" (click)="setViewMode('map')">Map</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-toolbar row g-2 align-items-center">
+        <div class="col-12 col-md-3">
+          <div class="input-with-icon">
+            <i class="fa-solid fa-location-dot"></i>
+            <label class="visually-hidden" for="neighborhood-select">Select neighborhood</label>
+            <select id="neighborhood-select" class="form-select" [value]="area()" (change)="setArea($any($event.target).value)">
+              <option value="Indiranagar">Indiranagar (100ft Rd)</option>
+              <option value="Koramangala">Koramangala 4th Block</option>
+              <option value="HSR Layout">HSR Layout Sector 2</option>
+              <option value="Whitefield">Whitefield Main Rd</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="input-with-icon search-input">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <label class="visually-hidden" for="nearby-search-input">Search nearby stores or services</label>
+            <input id="nearby-search-input" class="form-control" type="search" placeholder="Search store name, electronics, groceries, or AC repair..." [value]="query()" (input)="setQuery($any($event.target).value)" />
+          </div>
+        </div>
+        <div class="col-12 col-md-3">
+          <div class="d-flex gap-2">
+            <label class="visually-hidden" for="radius-select">Distance radius</label>
+            <select id="radius-select" class="form-select radius-select" [value]="radius()" (change)="setRadius($any($event.target).value)">
+              <option value="5">Within 5 km</option><option value="1">Within 1 km</option><option value="2">Within 2 km</option>
+            </select>
+            <button type="button" class="btn btn-brand" (click)="resetFilters()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-pills mt-3" aria-label="Filter stores by category">
+        @for (category of storeCategories; track category) {
+          <button type="button" class="filter-pill" [class.active]="storeCategory() === category" (click)="setStoreCategory(category)">
+            {{ category === 'All' ? 'All Nearby' : category === 'Beauty' ? 'Beauty & Salon' : category === 'Home' ? 'Home & Kitchen' : category }}
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive map and nearby store directory -->
+  <section class="container section-space">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-4">
+      <div>
+        <h2 class="section-title">Verified Neighborhood Stores</h2>
+        <p class="section-subtitle mb-0">Showing {{ filteredStores().length }} stores near {{ area() }}</p>
+      </div>
+      <span class="express-note"><i class="fa-solid fa-bolt"></i> Express 25–45 min delivery available</span>
+    </div>
+
+    <div class="row g-4 align-items-start">
+      @if (viewMode() !== 'list') {
+        <div class="col-12" [class.col-lg-5]="viewMode() === 'split'">
+          <div class="map-card">
+            <div class="map-card-header">
+              <div><i class="fa-solid fa-map-location-dot me-2"></i><strong>Neighborhood Map</strong></div>
+              <span class="area-badge">{{ area() }}</span>
+            </div>
+            <div class="neighborhood-map">
+              <div class="map-grid"></div>
+              <div class="map-road map-road-horizontal"></div>
+              <div class="map-road map-road-vertical"></div>
+              <div class="radius-ring"></div>
+              <div class="you-pin"><span></span><b>You</b></div>
+              @for (store of filteredStores(); track store.id) {
+                <button type="button" class="map-pin" [class.selected]="activeStore()?.id === store.id" [style.left]="store.x" [style.top]="store.y" (click)="selectStore(store.id)" [attr.aria-label]="'Select ' + store.name">
+                  <i class="fa-solid fa-store"></i><span>{{ store.dist }} km</span>
+                </button>
+              }
+            </div>
+            <div class="map-active-preview">
+              @if (activeStore(); as store) {
+                <img [src]="store.img" [alt]="store.name" />
+                <div class="flex-grow-1 min-w-0">
+                  <div class="d-flex align-items-center gap-2 mb-1"><span class="category-tag">{{ store.cat }}</span><span class="rating"><i class="fa-solid fa-star"></i> {{ store.rating }}</span></div>
+                  <h3>{{ store.name }}</h3><p>{{ store.address }} • {{ store.delivery }}</p>
+                </div>
+                <button type="button" class="btn btn-dark btn-sm" (click)="openStore(store)">Profile</button>
+              } @else {
+                <p class="empty-note mb-0">No stores match your current filter.</p>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (viewMode() !== 'map') {
+        <div class="col-12" [class.col-lg-7]="viewMode() === 'split'">
+          <div class="row g-3" [class.row-cols-sm-2]="viewMode() === 'split'" [class.row-cols-lg-3]="viewMode() === 'list'">
+            @for (store of filteredStores(); track store.id) {
+              <div class="col">
+                <article class="store-card h-100" [class.store-card-active]="activeStore()?.id === store.id">
+                  <div class="store-image-wrap">
+                    <img [src]="store.img" [alt]="store.name" loading="lazy" />
+                    <span class="distance-tag">{{ store.dist }} km away</span>
+                    <span class="image-rating"><i class="fa-solid fa-star"></i> {{ store.rating }}</span>
+                  </div>
+                  <div class="store-card-body">
+                    <div class="d-flex align-items-center justify-content-between gap-2"><span class="category-tag">{{ store.cat }}</span><span class="delivery-text">{{ store.delivery }}</span></div>
+                    <h3>{{ store.name }}</h3><p class="store-hours">{{ store.hours }}</p><p class="store-address">{{ store.address }}</p>
+                  </div>
+                  <div class="store-card-actions">
+                    <button type="button" class="btn btn-brand flex-grow-1" (click)="openStore(store)">View Store</button>
+                    <button type="button" class="btn btn-outline-secondary" (click)="selectStore(store.id)" aria-label="Locate store"><i class="fa-solid fa-location-crosshairs"></i></button>
+                  </div>
+                </article>
+              </div>
+            } @empty {
+              <div class="col-12"><div class="empty-state">No stores found within {{ radius() }} km. Try expanding the radius.</div></div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Local store price comparison -->
+  <section class="compare-section section-space">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
+        <div><span class="section-kicker">Smart Local Compare</span><h2 class="section-title mt-2">Compare Prices Across Nearby Stores</h2><p class="section-subtitle mb-0">Pick a popular item to see live stock, distance, and lowest neighborhood price.</p></div>
+        <div class="compare-select"><label for="compare-product-select" class="form-label">Product:</label><select id="compare-product-select" class="form-select" [value]="compareKey()" (change)="setCompareKey($any($event.target).value)"><option value="headphones">Sony WH-CH720N Wireless Headphones</option><option value="watch">ChronoFit AMOLED Smartwatch</option><option value="serum">Botanical Glow Vitamin-C Serum</option><option value="grocery">Organic Cold-Pressed Grocery Combo</option></select></div>
+      </div>
+      @if (compareItem(); as item) {
+        <div class="row g-3">
+          @for (offer of item.offers; track offer.store) {
+            <div class="col-12 col-md-4">
+              <article class="offer-card h-100" [class.best-offer]="offer.best">
+                <div class="d-flex align-items-start justify-content-between gap-2">
+                  <div class="d-flex align-items-center gap-3"><img [src]="item.img" [alt]="item.title" /><div><h3>{{ offer.store }}</h3><p>{{ offer.dist }} • {{ offer.delivery }} delivery</p></div></div>
+                  @if (offer.best) { <span class="best-price-tag">Best Price</span> }
+                </div>
+                <div class="offer-price">{{ formatPrice(offer.price) }}</div>
+                <div class="d-flex justify-content-between align-items-center"><span class="stock-text"><i class="fa-solid fa-circle-check"></i> {{ offer.stock }}</span><button type="button" class="btn btn-outline-brand btn-sm" (click)="addToCart(offer.prodId)">Add to cart</button></div>
+              </article>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Nearby service providers and booking -->
+  <section id="services" class="container section-space">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
+      <div><span class="section-kicker">Verified Local Pros</span><h2 class="section-title mt-2">Book Nearby Home &amp; Personal Services</h2><p class="section-subtitle mb-0">Background-checked neighborhood specialists with transparent upfront pricing.</p></div>
+      <div class="filter-pills service-filters">
+        @for (category of serviceCategories; track category) {
+          <button type="button" class="filter-pill" [class.active]="serviceCategory() === category" (click)="setServiceCategory(category)">{{ category === 'All' ? 'All Services' : category === 'Beauty' ? 'Beauty & Salon' : category }}</button>
+        }
+      </div>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+      @for (service of filteredServices(); track service.id) {
+        <div class="col"><article class="service-card h-100">
+          <div class="service-image"><img [src]="service.img" [alt]="service.name" loading="lazy" /><span class="service-image-tag">{{ service.cat }}</span></div>
+          <div class="service-card-body"><div class="d-flex justify-content-between gap-2 service-meta"><span>{{ service.provider }}</span><strong><i class="fa-solid fa-star"></i> {{ service.rating }}</strong></div><h3>{{ service.name }}</h3><p>{{ service.duration }} • Next: {{ service.nextSlot }}</p></div>
+          <div class="service-card-footer"><strong>{{ formatPrice(service.price) }}</strong><button type="button" class="btn btn-brand" (click)="openBooking(service)">Book Now</button></div>
+        </article></div>
+      } @empty { <div class="col-12"><div class="empty-state">No services match this category.</div></div> }
+    </div>
+  </section>
+</main>
+
+<!-- Store profile modal -->
+@if (activeOverlay() === 'store' && selectedStore(); as store) {
+  <div class="overlay-backdrop" role="presentation" (click)="closeOverlay()">
+    <section class="dialog-card store-dialog" role="dialog" aria-modal="true" aria-labelledby="store-dialog-title" (click)="$event.stopPropagation()">
+      <div class="dialog-header"><span class="section-kicker">Store Profile</span><button type="button" class="icon-button" (click)="closeOverlay()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="dialog-body">
+        <img class="dialog-store-image" [src]="store.img" [alt]="store.name" />
+        <div class="d-flex justify-content-between align-items-start gap-3 mt-3"><div><span class="category-tag">{{ store.cat }}</span><h2 id="store-dialog-title" class="dialog-title">{{ store.name }}</h2><p class="muted-copy">{{ store.address }} • {{ store.dist }} km away</p></div><span class="rating rating-box"><i class="fa-solid fa-star"></i> {{ store.rating }} ({{ store.reviews }})</span></div>
+        <div class="store-detail-box"><p><strong>Hours:</strong> {{ store.hours }}</p><p><strong>Delivery:</strong> {{ store.delivery }} • Free over ₹499</p></div>
+        <p class="detail-label">Popular at this store:</p><div class="highlight-list">@for (highlight of store.highlights; track highlight) { <span>{{ highlight }}</span> }</div>
+        <a class="btn btn-brand w-100 mt-4" [href]="'ProductCatalog.html?cat=' + store.cat">Browse Store Catalog</a>
+      </div>
+    </section>
+  </div>
+}
+
+<!-- Service booking modal -->
+@if (activeOverlay() === 'booking' && selectedService(); as service) {
+  <div class="overlay-backdrop" role="presentation" (click)="closeOverlay()">
+    <section class="dialog-card booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-dialog-title" (click)="$event.stopPropagation()">
+      <div class="dialog-header"><span class="section-kicker">Book Local Service</span><button type="button" class="icon-button" (click)="closeOverlay()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <form class="dialog-body" (submit)="submitBooking($event)">
+        <div class="booking-summary"><p>{{ service.cat }} • {{ service.provider }}</p><h2 id="booking-dialog-title">{{ service.name }}</h2><strong>{{ formatPrice(service.price) }} • {{ service.duration }}</strong></div>
+        <div class="mb-3"><label for="booking-date" class="form-label">Preferred Date</label><input id="booking-date" class="form-control" type="date" required [value]="bookingDate()" (input)="bookingDate.set($any($event.target).value)" /></div>
+        <div class="mb-3"><label for="booking-slot" class="form-label">Time Slot</label><select id="booking-slot" class="form-select" [value]="bookingSlot()" (change)="bookingSlot.set($any($event.target).value)"><option>10:00 AM – 11:30 AM</option><option>01:00 PM – 02:30 PM</option><option>04:00 PM – 05:30 PM</option></select></div>
+        <div class="mb-4"><label for="booking-address" class="form-label">Neighborhood Address</label><input id="booking-address" class="form-control" type="text" required placeholder="Apt / Street in Indiranagar" [value]="bookingAddress()" (input)="bookingAddress.set($any($event.target).value)" /></div>
+        <button type="submit" class="btn btn-brand w-100">Confirm Service Booking</button>
+      </form>
+    </section>
+  </div>
+}
+
+<!-- Cart drawer -->
+@if (activeOverlay() === 'cart') {
+  <div class="overlay-backdrop drawer-backdrop" role="presentation" (click)="closeOverlay()"><aside class="side-drawer" role="dialog" aria-modal="true" aria-label="Your Local Cart" (click)="$event.stopPropagation()">
+    <div class="drawer-header"><h2>Your Local Cart</h2><button type="button" class="icon-button" (click)="closeOverlay()" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="drawer-content">@for (item of cartProducts(); track item.id) { <div class="drawer-product"><img [src]="item.product!.img" [alt]="item.product!.name" /><div><strong>{{ item.product!.name }}</strong><span>{{ formatPrice(item.product!.price * item.qty) }} ({{ item.qty }})</span></div></div> } @empty { <p class="empty-note text-center py-5">Cart is empty.</p> }</div>
+    <div class="drawer-footer"><div class="subtotal"><span>Subtotal</span><strong>{{ formatPrice(cartSubtotal()) }}</strong></div><button type="button" class="btn btn-brand w-100" (click)="checkout()">Checkout</button></div>
+  </aside></div>
+}
+
+<!-- Wishlist drawer -->
+@if (activeOverlay() === 'wishlist') {
+  <div class="overlay-backdrop drawer-backdrop" role="presentation" (click)="closeOverlay()"><aside class="side-drawer" role="dialog" aria-modal="true" aria-label="Saved Wishlist" (click)="$event.stopPropagation()">
+    <div class="drawer-header"><h2>Saved Wishlist</h2><button type="button" class="icon-button" (click)="closeOverlay()" aria-label="Close wishlist"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="drawer-content">@for (product of wishlistProducts(); track product.id) { <div class="drawer-product"><img [src]="product.img" [alt]="product.name" /><div><strong>{{ product.name }}</strong><span>{{ formatPrice(product.price) }}</span></div><button type="button" class="btn btn-brand btn-sm" (click)="addToCart(product.id)">Add</button></div> } @empty { <p class="empty-note text-center py-5">No saved items.</p> }</div>
+  </aside></div>
+}
+
+<!-- Mobile navigation drawer -->
+@if (activeOverlay() === 'mobile') {
+  <div class="overlay-backdrop drawer-backdrop mobile-backdrop" role="presentation" (click)="closeOverlay()"><aside class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" (click)="$event.stopPropagation()">
+    <div class="drawer-header"><strong class="mobile-brand">Bazaar<span>Local</span></strong><button type="button" class="icon-button" (click)="closeOverlay()" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
+    <a href="DiscoverMore.html">Discover More</a><a href="ProductCatalog.html">Product</a><a class="current" href="ExploreNearby.html">Explore Nearby</a><a href="TrendingMarketplace.html">Trending</a>
+  </aside></div>
+}
+
+@if (toastVisible()) { <div class="toast-message" role="status"><i class="fa-solid fa-circle-check"></i>{{ toastMessage() }}</div> }

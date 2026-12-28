@@ -44,8 +44,14 @@ export class HeaderComponent implements OnInit {
       },
       {
         menuId: 3,
-        menuName: 'News Feed',
-        routerLink: 'newsFeed',
+        menuName: 'Explore Nearby',
+        routerLink: 'explore-nearby',
+         access: logintype.customer,
+      },
+      {
+        menuId: 3,
+        menuName: 'Trending',
+        routerLink: 'trending',
          access: logintype.customer,
       },
     ];

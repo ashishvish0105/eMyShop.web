@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NewsFeedComponent } from './news-feed.component';
+import { ExploreNearbyComponent } from './explore-nearby.component';
 
-describe('NewsFeedComponent', () => {
-  let component: NewsFeedComponent;
-  let fixture: ComponentFixture<NewsFeedComponent>;
+describe('ExploreNearbyComponent', () => {
+  let component: ExploreNearbyComponent;
+  let fixture: ComponentFixture<ExploreNearbyComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NewsFeedComponent]
+      imports: [ExploreNearbyComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(NewsFeedComponent);
+    fixture = TestBed.createComponent(ExploreNearbyComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

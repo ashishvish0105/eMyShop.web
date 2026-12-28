@@ -3,6 +3,7 @@ import { ProductPageComponent } from '../../../features/storefront/product-page/
 import { MyAccountComponent } from '../../../modules/my-account/my-account.component';
 import { UserLayoutComponent } from './user-layout.component';
 import { cancellationPolicyRouteData, contactSeoRouteData, cookiePolicyRouteData, disclaimerPolicyRouteData, faqSupportRouteData, helpSupportRouteData, privacyPolicyRouteData, privacySecurityPolicyRouteData, refundPolicyRouteData, returnsSeoRouteData, sellerPolicyRouteData, shippingSupportRouteData, termsPolicyRouteData } from '../../../modules/support/support-route-data';
+import { DiscoverMoreComponent } from '../../../features/storefront/discover-more/discover-more.component';
 
 export  const UserLayoutRoutes: Routes = [
     {
@@ -15,19 +16,29 @@ export  const UserLayoutRoutes: Routes = [
           pathMatch: 'full',
         },
       {
-        path: 'product',
-        component:ProductPageComponent,
-        data: { staticInfo: 'Some Config Data' } // Static route data
-      },
-      {
         path: 'Product',
         redirectTo: 'product',
         pathMatch: 'full',
       },
+            {
+        path: 'product',
+        component:ProductPageComponent,
+        data: { staticInfo: 'Some Config Data' }
+      },
       {
-        path: 'newsFeed',
-        loadChildren: () =>
-          import('../../../modules/newsFeed/newsFeed.routes').then((module) => module.newsRoutes),
+        path: 'discover-more',
+        component:DiscoverMoreComponent,
+        data: { staticInfo: 'Some Config Data' }
+      },
+      {
+        path: 'trending',
+        loadComponent: () =>
+          import('../../../features/storefront/trending/trending.component').then((module) => module.TrendingComponent),
+      },
+            {
+        path: 'explore-nearby',
+        loadComponent: () =>
+          import('../../../features/storefront/explore-nearby/explore-nearby.component').then((module) => module.ExploreNearbyComponent),
       },
       {
         path: 'contact',
